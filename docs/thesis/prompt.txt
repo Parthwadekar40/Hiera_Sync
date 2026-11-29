@@ -1,361 +1,245 @@
-HIERASYNC AI — PROJECT REPORT: IMAGE LIST AND HOW TO MAKE EACH ONE
-==================================================================
+HIERASYNC AI — PROJECT REPORT: THE PICTURES THE REPORT STILL NEEDS
+===================================================================
 
-This file is the companion to HieraSync_Project_Report.docx. It lists every
-picture the report needs, where it sits, what it must contain, and the prompt
-to draw or generate it with. Nothing in the report was written to describe an
-image that does not exist here.
+Companion to HieraSync_Project_Report.docx, which is set out in the format of
+the report the guide approved: US Letter (8.5 x 11 in), Times New Roman 11 pt
+body at 1.5 spacing, left margin 64 pt / right 59 pt / top and bottom 57.6 pt,
+one continuous upper-roman folio in the footer from the cover page onwards,
+"CHAPTER NO. n" divider page before every chapter, section heads "n.n TITLE"
+in 12 bold with the number in Arial, sub-heads "n.n.n Title" in 11 bold italic,
+figure captions 10 pt italic centred below the picture, table titles 10 pt bold
+centred above a dotted 9 pt table, code extracts indented 2.3 cm in the body
+face, and references as "[n]" in Arial followed by the entry single-spaced.
 
-The report is generated from two files, so if you change one of these, re-run
-the builder instead of editing the Word file:
+Nothing in the report describes a picture that is not listed here. The empty
+boxes in the .docx are exactly the list below; nothing was filled in with a
+placeholder image, a fake screenshot or an invented scan.
 
-    /home/user/tools/thesis/thesis_vars.py     names, guide, abstract, references, appendices
-    /home/user/tools/thesis/thesis_content.md  the eight chapters
-    build it:  /home/user/tools/thesisenv/bin/python /home/user/tools/thesis/build_thesis.py
+The report is generated, so change the source and rebuild instead of editing
+many paragraphs by hand:
 
-Every figure below already has an SVG and a 300 dpi PNG in
-    docs/thesis/figures/     (dfd-level0, dfd-level1, use-case, sequence, er-diagram, flowchart)
-    docs/figures/            (fig1-architecture, fig2-data-model, fig3-state-machines,
-                              fig4-notification-flow, fig5-risk-bands)
-so the report you have now is complete. The three sections that follow say
-(a) how to redraw a diagram by hand if your guide wants it in a different
-style, (b) which screenshots you still have to take yourself, and (c) which
-scans have to be pasted into the appendix pages.
+    /home/user/tools/thesis/thesis_vars.py      cover names, guide, coordinator,
+        HOD, principal, session and course code, the vision/mission/PEO page,
+        the abstract, the acknowledgement, abbreviations, references, the
+        list-of-publication rows, the appendix slots, the user manual
+    /home/user/tools/thesis/thesis_content2.md  the eight chapters
+    build:  /home/user/tools/thesisenv/bin/python /home/user/tools/thesis/build_campus.py
+            THESIS_OUT=<where to save> to choose the output path
 
+The five markups the content file uses:
 
-------------------------------------------------------------------
-SECTION 1 — HOW THE FIGURES ARE MADE, AND HOW TO REDRAW ONE
-------------------------------------------------------------------
-
-The six diagrams in docs/thesis/figures/ are produced by
-    /home/user/tools/thesis/make_thesis_diagrams.py
-(matplotlib, one canvas per figure, a 0-100 data space on both axes with
-aspect="equal", and helpers named rect(), ellipse(), cyl(), actor(), arr()).
-Edit the label lists at the top of the figure's block and run the file again;
-the SVG and the PNG are both rewritten, and re-running build_thesis.py picks up
-the new PNG. The SVG is the editable original: open it in Inkscape or Figma if
-you want to move boxes by hand, and export from there at 300 dpi.
-
-House rules the figures already follow, and which your redrawn version must
-keep so that they look like one set inside the report:
-
-* 12 pt minimum text height after scaling to 14-15 cm wide; the captions in the
-  report are 10 pt, so a diagram smaller than that reads as a smudge.
-* black ink on white, one grey (#F3F4F6) for "this is what the system refuses"
-  boxes, no colour, no drop shadows, no gradients, no 3-D.
-* straight lines, 0.9 pt, arrowheads on one end only, dashed = "this step never
-  reaches the browser".
-* labels in the same words as the report uses: "the desk", "activity",
-  "the responsible person", "marker on the record". Do not introduce new names
-  in a figure; a reviewer cross-checks them.
-* one figure, one idea. If a diagram needs a legend of more than four entries,
-  split it.
-
-
-FIG. - 1.1  HieraSync AI at a glance: four layers and one optional external service
-    File: fig1-architecture.png (docs/figures/)   Width in the report: 14.5 cm
-    Where: end of §1.1 PROJECT BACKGROUND, after the paragraph that ends
-           "...while a model answer cannot."
-    Contents, left to right, four boxes plus a side column:
-        Browser client — "React 19, 16 screens, one fetch wrapper"
-        API server — "FastAPI, 18 route modules, 83 operations, role checks"
-        Domain rules — "risk, ranking, dates, reminders (pure functions)"
-        Storage — "Firestore, 16 collections   |   in-memory double"
-        Side column, outside the frame, grey: "Gemini 1.5 flash — optional,
-        keyed, prose only"
-    Arrows: client -> server "JSON + bearer token", server -> rules "read,
-    write", rules -> storage "documents", storage -> server "query results",
-    dashed arrow server -> side column "one call per summary, 20 s timeout".
-    Caption under it, exactly: Fig. - 1.1: HieraSync AI at a glance: four layers
-    and one optional external service
-
-FIG. - 3.1  System architecture: the four layers of the application
-    File: fig1-architecture.png (same art as 1.1 on purpose: the college
-    report is allowed to reuse the paper's figure, and the caption changes)
-    Where: end of §3.2 SYSTEM ARCHITECTURE.
-    If you would rather not repeat it, redraw 3.1 with the request path only:
-    "browser -> /api/v1 -> route module -> dependency (token, profile, role)
-    -> Firestore collection", with the 18 route names listed down the middle.
-
-FIG. - 3.2  Flow chart of creating a department activity
-    File: flowchart.png   Width: 10.5 cm (portrait; it is a tall figure)
-    Where: §3.4 FLOW CHART, after the paragraph ending "the two places where
-    the system refuses the write."
-    Nodes top to bottom, with the two refusals hanging off the right:
-        rounded: "HOD opens Calendar and clicks a date"
-        diamond: "Role is ADMIN or HOD?"          -> grey box "toast: only the
-                                                     desk may create"
-        diamond: "start_time < end_time?"          -> grey box "422: end time
-                                                     must be later"
-        rect:    "events/{id}.set(...)  date stored as ISO"
-        rect:    "notify_assignee? -> users.where(name == person)"
-        rect:    "trigger_notification (dedupe on title + message)"
-        rounded: "row visible to the department (GET /events)"
-    Everything is one column with two side branches; no swimlanes.
-
-FIG. - 5.1  Use cases and the role boundaries between them
-    File: use-case.png   Width: 13.5 cm
-    Where: §5.1.1 USE CASE DIAGRAM, after "the client hides the same actions,
-    but that is only so that nobody clicks a button that will refuse them."
-    A box labelled "HieraSync AI" containing thirteen ellipses, top to bottom:
-        Sign in / register
-        Create department
-        Request to join a department
-        Plan / reschedule activity
-        Set activity status
-        Assign and track tasks
-        Update progress on a task
-        Raise a task request
-        Approve request -> create task
-        Decide an approval
-        Read and clear notifications
-        View faculty analytics
-        Ask for an AI summary
-        Export calendar (.ics/.csv)      <- last one, fourteen in total if the
-                                            export is counted separately
-    Three stick figures outside: "Faculty / TA" (left, bottom), "HOD" (left,
-    top), "Principal / Admin" (right). Draw lines only for what each role may
-    do; the difference between the left two figures is the whole point of the
-    picture, so keep the missing lines visibly missing rather than shading them.
-
-FIG. - 5.2  Context data flow diagram, level 0
-    File: dfd-level0.png   Width: 12.5 cm
-    Where: §5.1.2, first figure.
-    Two external boxes on the left ("Faculty / TA", "HOD / Principal"), one
-    rounded box in the middle ("HieraSync AI — System (0)"), one box on the
-    right ("Firebase Firestore + Auth"). Arrows in from the left carry
-    "tasks, requests, progress updates" and "activity, approval decision";
-    arrows out carry "reminders, notifications" and "ranked lists, exports".
-    The right-hand arrow is labelled "documents, tokens".
-
-FIG. - 5.3  Level 1: six processes against ten of the sixteen stores
-    File: dfd-level1.png   Width: 15 cm — the widest figure in the report
-    Where: §5.1.2, second figure. The caption says ten of the sixteen on
-    purpose; the other six are real but add lines, not information. If your
-    guide wants all sixteen drawn, add them and change the caption in
-    thesis_content.md, then rebuild.
-    Six circles in two columns:
-        P1 Users & Auth (login, JWT, role check)
-        P2 Departments & join approval (code, status)
-        P3 Tasks & events (create, update, risk score)
-        P4 Approvals & task requests (decisions)
-        P5 Notifications & scheduler (reminders)
-        P6 Analytics, reports, AI summaries, search
-    Ten cylinders down the right edge:
-        D1 users, D2 departments, D3 events, D4 tasks, D5 task_requests,
-        D6 approvals, D7 notifications, D8 activity_logs, D9 department_goals,
-        D10 task_comments
-    Labelled edges worth keeping: P1 -> P4 "token ok", P4 -> P5 "decision
-    notifies", P3 -> D7 "assignment", P5 -> Faculty "reminder".
-
-FIG. - 5.4  The sixteen collections, their keys and their references
-    File: fig2-data-model.png   Width: 15 cm
-    Where: §5.1.2, third figure.
-    Four panels of four cards, one card per collection, each card holding the
-    collection name, its document id and two or three fields. The four
-    references held by display name rather than id are marked with a dotted
-    underline — that marking is the part a reviewer will ask about.
-
-FIG. - 5.5  Entity-relationship view of the coordination records
-    File: er-diagram.png   Width: 15 cm
-    Where: §5.1.2, fourth figure, after the paragraph starting "Read as an
-    entity-relationship diagram, the same structure gives the cardinalities".
-    Twelve boxes in a 3 x 4 grid, each with the entity name, a rule, then the
-    attributes:
-        DEPARTMENTS  code (PK) · name · hod_id (FK)
-        USERS        id (PK) · name · email · role · designation · status
-        JOIN_REQUESTS id (PK) · faculty_id (FK) · department_id (FK) · status
-        EVENTS       id (PK) · title · date · type · person · location · status ·
-                     priority
-        TASKS        id (PK) · title · deadline · assigned_id (FK) · progress ·
-                     priority
-        TASK_REQUESTS id (PK) · requester_id (FK) · status · created_task_id (FK)
-        APPROVALS    id (PK) · title · priority · requested · assigned · status
-        NOTIFICATIONS id (PK) · user_id (FK) · title · type · priority · is_read
-        COMMENTS / ATTACHMENTS  id (PK) · task_id (FK) · author_id (FK) · mentions[]
-        GOALS        id (PK) · title · owner_id · start / target date
-        MILESTONES   id (PK) · goal_id (FK) · order · status · due_date
-        ACTIVITY_LOGS id (PK) · user_id (FK) · action · category · timestamp
-    Cardinalities to write on the lines: DEPARTMENTS 1-N USERS "manages /
-    belongs to"; USERS 1-N JOIN_REQUESTS "raises"; DEPARTMENTS 1-N
-    JOIN_REQUESTS "into"; USERS 1-N TASKS "assigned to"; USERS 1-N
-    TASK_REQUESTS "requests"; TASK_REQUESTS 0..1 - 0..1 TASKS "converted into".
-
-FIG. - 5.6  Sequence: sign in, create an activity, notify, sweep
-    File: sequence.png   Width: 13.5 cm
-    Where: §5.1.3, after "The dashed steps are the ones that never reach a
-    browser, which is the point of showing them."
-    Six lifelines: Login form, auth router, users store, events router,
-    notifications, scheduler. Ten messages in this order:
-        POST /auth/login (email, password)
-        find_user_by_email (case-insensitive)
-        profile + bcrypt hash            [return]
-        JWT (sub = email) -> header      [return]
-        POST /events (activity, notify_assignee)
-        check_role([ADMIN, HOD])
-        trigger_notification(assignee)
-        sweep: today <= date <= today+2, no marker     [dashed]
-        update {reminded_at}                           [dashed]
-        bell shows new item                            [dashed]
-
-FIG. - 5.9  The three state machines the department runs on
-    File: fig3-state-machines.png   Width: 15 cm
-    Where: §5.2.2, after the paragraph about the CSV writer.
-    Three lanes, ten states, eight rails and two note panels:
-        activity   PLANNED -> ONGOING -> COMPLETED -> ARCHIVED   (any state may
-                   be moved back one step by the desk; the rail is drawn as a
-                   dashed arc under the lane)
-        task       PENDING -> IN PROGRESS -> AWAITING APPROVAL -> COMPLETED
-                   (a task whose requires_approval is false skips the middle
-                   state — that jump is the note panel)
-        request    PENDING -> APPROVED | REJECTED, and APPROVED writes
-                   created_task_id, which is the arrow that leaves the lane.
-
-FIG. - 5.12  The risk model drawn as score bands, with worked examples
-    File: fig5-risk-bands.png   Width: 14 cm
-    Where: §5.2.3, after the paragraph about parsing progress defensively.
-    A horizontal 0-100 bar with three bands (LOW 5-40, MEDIUM 41-70,
-    HIGH 71-95), the clamp ends marked as thick ticks at 5 and 95, and four
-    worked scenarios plotted as dots with their arithmetic written beside them:
-        closed task                        0   LOW   (returned before the rules)
-        4 days left, 20% progress, low     —  MEDIUM
-        1 day left, 30% progress, high, 5  —  HIGH
-        overdue by 9 days                  95  HIGH  (clamped, not 115)
-    The numbers marked "—" are the ones you must compute from the code with the
-    date of the day you draw it; the score of a live task depends on today.
-
-FIG. - 5.17  Fan-out and the two idempotence mechanisms
-    File: fig4-notification-flow.png   Width: 15 cm
-    Where: §5.2.5, after the paragraph about the scheduler.
-    Three rows of five steps: event happens -> helper called -> lookup
-    recipient -> write one document -> read it in the bell; the two guards are
-    drawn as small diamonds on the write step: "same user + title + message
-    already there? stop" and "reminded_at on the record? stop".
+    #CH1 TITLE                    divider page + chapter opener, goes in INDEX
+    ##1.1 TITLE                   section head (printed in caps)
+    ###5.1.1 Title                sub-head (printed as written)
+    [[FIGURE file.png | 3.2 | caption | 443]]     file, number, caption, width in pt
+    [[SCREENSHOT 5.10]] what to shoot ... Caption: Figure 5.10 the caption.
+    [[TABLE Table 4.1 title | A | B | C]]         then one row per line, split by |
+    [[SRCFILE path | function | lines | note]]    a real excerpt, read from the repo
+    [[TODO]] text                                 a yellow box only you can fill
+    [[PAGEBREAK]]
 
 
 ------------------------------------------------------------------
-SECTION 2 — SCREENSHOTS YOU HAVE TO TAKE (NOTHING HERE CAN BE DRAWN)
+SECTION 1 — SCREENSHOTS YOU HAVE TO TAKE (14 BOXES)
 ------------------------------------------------------------------
 
 Run the system first. Both ways are fine; use the second one if the college
 network is the problem, because it needs nothing but a laptop:
 
-    real data:   cd backend && python -m uvicorn app.main:app --reload
-                 cd frontend && npm run dev            ->  http://localhost:5173
-    offline demo: same two commands, with HIERASYNC_STORAGE=memory set before
-                 the backend one; GET /health then answers that the in-memory
-                 double is live, and the sample accounts are created for you.
+    real data:    cd backend && python -m uvicorn app.main:app --reload
+                  cd frontend && npm run dev          ->  http://localhost:5173
+    offline demo: the same two commands with HIERASYNC_STORAGE=memory set
+                  before the backend one; GET /api/v1/health then says the
+                  in-memory double is live and sample data is seeded.
 
 Settings for every shot, so the set looks like one session:
+
     window 1440 x 900, browser zoom 100 %, address bar visible, no bookmarks
-    bar, dark mode off, the same signed-in account wherever the role allows it.
-    Save as PNG named like the figure (screenshot-05-activity-modal.png), then
-    in Word use Insert > Picture at the marked box and set the width to 15 cm.
+    bar, dark mode off, the same signed-in account wherever the role allows it
+    PNG, named after the figure (figure-5-10-activity-modal.png)
+    in Word, click in the dashed box and Insert > Picture, then set the width
+    to 15.5 cm (440 pt), which is the widest the text block takes, centred.
+    Delete the dashed box afterwards: the caption line under it is already in
+    the report and must stay.
 
-Shot 1  §5.2.1, after "...a stranger receives a refusal."             (Fig. 5.7)
-        The register screen with the role dropdown open, and next to it the
-        sign-in screen showing the "no account with this email address" message
-        — the two failure messages are a claim in §5.2.1, so take both.
-Shot 2  §5.2.1, after the bootstrap paragraph                         (Fig. 5.8)
-        The department screen holding the eight-character invite code, and the
+  1. Figure 5.7   §5.2.1, after "...a stranger receives a refusal."
+        Register screen with the role dropdown open, and beside it the sign-in
+        screen showing the "no account with this email address" message. The
+        two failure messages are a claim in §5.2.1, so take both.
+
+  2. Figure 5.8   §5.2.1, after the cold-start paragraph
+        The department screen holding the eight-character invite code, then the
         desk's pending-join queue with one request in it.
-Shot 3  §5.2.2, after the CSV paragraph, before "###5.2.3"           (Fig. 5.10)
-        The activity modal, mid-edit: date typed as "05 August 2026" in the
-        field, type, responsible person, venue, and the four-stage status rail.
-Shot 4  §5.2.2, beside shot 3                                        (Fig. 5.11)
-        The month view of the calendar on a week that has real activities, with
-        the day rail at the left and the type filter set to one type only.
-Shot 5  §5.2.3, after the risk-bands figure, before "###5.2.4"       (Fig. 5.13)
-        The task board as the desk sees it: all rows, the risk column visible.
-Shot 6  §5.2.3, beside shot 5                                        (Fig. 5.14)
-        The task list as a faculty member sees it: three rows, one expanded so
-        that the reason sentences ("Only 1 days remaining.", "Faculty workload
-        is high (5 active tasks).") are readable. This is the screenshot that
-        proves §3.3, so make the text legible even if you have to crop close.
-Shot 7  §5.2.4, just before "###5.2.5"                                (Fig. 5.15)
-        The approvals desk with the ranked pending items and one dialog open
-        showing the approve / reject / comment controls.
-Shot 8  §5.2.4, beside shot 7                                        (Fig. 5.16)
-        The request-to-task conversion: the request row, then the task created
-        from it with the same title and assignee, side by side.
-Shot 9  §5.2.5, after the notification-flow figure                   (Fig. 5.18)
+
+  3. Figure 5.10  §5.2.2, after the export paragraph
+        The activity modal mid-edit: the date typed as "05 August 2026" in the
+        field, the type, the responsible person, the venue, and the four-stage
+        status rail visible.
+
+  4. Figure 5.11  §5.2.2, beside shot 3
+        The month view on a week that has real activities: day rail at the
+        left, one activity type filtered on.
+
+  5. Figure 5.13  §5.2.3, after the risk-bands figure
+        The task board as the desk sees it: all rows, the risk column readable.
+
+  6. Figure 5.14  §5.2.3, beside shot 5
+        The task list as one faculty member sees it: three rows, one expanded so
+        the reason sentences ("Only 1 days remaining.", "Faculty workload is
+        high (5 active tasks).") can be read. This shot is the evidence for
+        §3.3, so crop close rather than shrink the window.
+
+  7. Figure 5.15  §5.2.4, before §5.2.5
+        The approvals desk with the pending items in order and one dialog open
+        over it, showing approve / reject / comment.
+
+  8. Figure 5.16  §5.2.4, beside shot 7
+        A task request row and the task it created, same title and assignee,
+        side by side.
+
+  9. Figure 5.18  §5.2.5, after the notification-flow figure
         The notifications page with one filter applied and the bell showing the
-        unread count, and, next to it, GET /health in the browser — the two
-        together are the evidence for §6.1's claim about the read sweep.
-Shot 10 §5.2.6, just before "###5.2.7"                                (Fig. 5.19)
-        The AI summary screen twice, once with no GEMINI_API_KEY in the
-        environment and once with it, so that the source line differs. If only
-        one is possible, take that one and say so in the caption.
-Shot 11 §5.2.7, at the end of the section                              (Fig. 5.20)
+        unread count, plus GET /api/v1/health in a second tab: the two together
+        are what §6.1 and §6.2 claim about the read sweep.
+
+ 10. Figure 5.19  §5.2.6, before §5.2.7
+        The weekly summary screen twice, once with GEMINI_API_KEY in the
+        environment and once without, so the source line differs. If only one
+        is possible, take that one and say so in the caption.
+
+ 11. Figure 5.20  §5.2.7, at the end of the section
         The analytics table with the four computed columns and the empty
-        "average completion time" column visible — the empty column is a point
+        "average completion time" column in frame. The empty column is a point
         the report makes, so do not crop it off.
-Shot 12 §6.1, the only figure that belongs to that chapter            (Fig. 6.1)
-        The exported .ics opened in an external calendar (Google Calendar's
-        import preview is enough) showing the same week as shot 4 (Fig. 5.11).
 
-Each box in the report already carries the number and the caption to use, in the
-college form: "Fig. - n.n: short title", 10 pt bold, centred under the picture.
+ 12. Figure 6.1   §6.1
+        The exported .ics opened in Google Calendar, Outlook or Apple Calendar,
+        showing the same week as shot 4. This is the test that the export is a
+        standard file and not a private format.
 
+ 13. Figure 6.2   §6.1
+        The dashboard after signing in as the desk, on the department's own
+        records, with the four placeholder figures still visible so that a
+        reviewer can ask about them (they are explained in §6.4).
 
-------------------------------------------------------------------
-SECTION 3 — PAPER, CERTIFICATES AND RECEIPTS (PASTE, DO NOT DRAW)
-------------------------------------------------------------------
-
-The report has a marked box for each of these. Scan at 300 dpi, portrait A4,
-keep the whole sheet including the seal, and do not crop the margins: a
-cut-off letterhead is what makes a certificate look invented. Insert each scan
-at the box, set the width to 15.5 cm, and delete the yellow box once the
-picture is in place. The last page of the Word file is a checklist that lists
-every remaining box; it says "delete this page before binding" on it.
-
-    Cover page     college logo, square PNG about 500 x 500 px, transparent or
-                   white background, from the institute letterhead.
-    Certificate    signed and stamped certificate (one page).
-    Appx. I        similarity report: first page with the percentage, then every
-                   matching-source page.
-    Appx. II       manuscript first page, plus covering letter or acceptance.
-    Appx. III      publication / conference certificate.
-    Appx. IV       competition certificate; copyright acknowledgement, if any.
-    Appx. V        PPT handouts, six slides per page, the version submitted.
-    Appx. VII      registration / allotment letter signed by the guide; internal
-                   review marking sheets; no-dues and library clearance;
-                   semester fee receipt; bonafide certificate; purchase and
-                   payment receipts for anything paid for the project (invoice
-                   and payment proof on the same side); participation
-                   certificates for anything cited in the text; an organisation's
-                   permission letter if real data or a real workflow was used.
-    Appx. VIII     the pages §2.4 is written from: the register pages for the two
-                   terms, the shared calendar sheet printed as it was, one blank
-                   and one filled note form, and the dated notes of the discussion
-                   with the Head of Department. These are photographs of paper, so
-                   shoot them flat and straight rather than scanning them at an
-                   angle; blank out names that are not part of the project.
-
-If one of these does not exist, delete that page and its line in the index.
-The report deliberately claims nothing it cannot show a sheet for.
+ 14. Figure 6.3   §6.1, the evidence for §2.4
+        The register pages and the shared calendar sheet the needs analysis was
+        written from, photographed as they were handed over, one spread per
+        shot. If only one shot is possible, take the register page that shows a
+        status column missing.
 
 
 ------------------------------------------------------------------
-SECTION 4 — IF YOU WANT A MODEL TO DRAW THE DIAGRAMS INSTEAD
+SECTION 2 — THE ELEVEN DIAGRAMS THAT ARE ALREADY IN THE REPORT
 ------------------------------------------------------------------
 
-The pictures above are better drawn as boxes and lines than generated, and the
-generator already does that. If you would rather re-generate a version, paste
-this kind of prompt into an image model and expect to fix the text by hand —
-the labels are what matter, so keep them exactly as listed in the report:
+These are real pictures, already inserted; the report has no invented content in
+them and they can be redrawn if the guide wants a different style.
 
-    "A clean black-and-white technical diagram on a plain white background,
-    drawn like a figure in an engineering textbook: thin black outlines, no
-    colour, no shading, no isometric view, no decorative icons. Four rounded
-    rectangles in a row connected by one-way arrows, each labelled in small
-    black sans-serif text: 'Browser client / React 19, 16 screens', 'API
-    server / FastAPI, 18 route modules', 'Domain rules / risk, ranking, dates',
-    'Storage / Firestore, 16 collections'. A fifth box sits outside the row at
-    the right, drawn in light grey and connected with a dashed arrow, labelled
-    'Gemini 1.5 flash / optional, keyed, prose only'. Landscape, generous
-    margins, nothing else in the frame."
+    Figure 3.2  fig1-architecture.png      four layers and the one optional service
+    Figure 3.4  flowchart.png              creating a department activity
+    Figure 5.1  use-case.png               use cases and the role boundaries
+    Figure 5.2  dfd-level0.png             context diagram
+    Figure 5.3  dfd-level1.png             six processes and ten stores
+    Figure 5.4  fig2-data-model.png        the sixteen collections and their keys
+    Figure 5.5  er-diagram.png             entity-relationship view
+    Figure 5.6  sequence.png               sign in, create, notify, sweep
+    Figure 5.9  fig3-state-machines.png    activity, request and task rails
+    Figure 5.12 fig5-risk-bands.png        the score bands with worked examples
+    Figure 5.17 fig4-notification-flow.png fan-out and the two idempotence marks
 
-Swap the box labels for the lists in Section 1 to get the other figures, and
-for a DFD or an ER diagram ask instead for "cylinders for data stores" or
-"three-part boxes with attributes" so it keeps the notation the report uses.
+The six analysis diagrams in docs/thesis/figures/ come from
+    /home/user/tools/thesis/make_thesis_diagrams.py
+(matplotlib, one canvas per figure, a 0-100 data space on both axes with
+aspect="equal", helpers named rect(), ellipse(), cyl(), actor(), arr()).
+Edit the label lists at the top of the figure's block, run the file, rebuild the
+report: the PNG is picked up by name from docs/thesis/figures/ or docs/figures/.
+The SVG beside each PNG is the editable original; open it in Inkscape or Figma
+to move boxes by hand and export at 300 dpi.
+
+House rules the set already keeps, which a redrawn version has to keep so that
+the figures still look like one set:
+
+* 12 pt minimum text height once the picture is 15.5 cm wide; the captions are
+  10 pt, so a smaller diagram reads as a smudge in print.
+* black ink on white, one grey (#F3F4F6) for "this is what the system refuses",
+  no colour, no shadows, no gradients, no 3-D.
+* straight lines 0.9 pt, arrowheads on one end, dashed = "never reaches browser".
+* the words the report uses: "the desk", "activity", "the responsible person",
+  "marker on the record". A figure that introduces a new name will be asked
+  about, because a reviewer cross-checks captions against the text.
+* one figure, one idea; a legend of more than four entries means split it.
+
+
+------------------------------------------------------------------
+SECTION 3 — SCANS AND SIGNATURES (PASTE, DO NOT DRAW)
+------------------------------------------------------------------
+
+Cover, top-left block:      the college logo, 3.3 x 3.7 cm, centred where the
+                            dashed box sits. The approved sample uses the round
+                            emblem, not the letterhead.
+Page II, above the vision:  the institute letterhead image, 17.1 x 3.2 cm.
+Certificate (page III):     print the page, get it signed and stamped on the
+                            reverse, scan the signed page back in and paste it
+                            over the same page. The signature grid and the
+                            External Examiner block are left empty on purpose.
+Declaration (page IV):      four names are set; the date line is "Date: __ / __
+                            / 2026" and is written by hand after printing.
+
+Then the appendices, one side per box, each box already saying what goes there:
+
+    APPENDIX I     the similarity report, first page with the percentage, then
+                   every matching-source page. Attach it as issued; do not
+                   remove the pages that look bad.
+    APPENDIX II    the manuscript (docs/RESEARCH_PAPER.md, formatted for the
+                   venue) plus the covering letter or the acceptance mail. If
+                   nothing has been accepted by the submission date, delete this
+                   appendix and its line in the INDEX rather than leaving it in.
+    APPENDIX III   publication and conference certificates, one per side, in the
+                   order of the list on the LIST OF PUBLICATION page.
+    APPENDIX IV    competition or hackathon certificates, and the copyright or
+                   patent acknowledgement if one exists.
+    APPENDIX V     the review presentation as handouts, six slides to a page, in
+                   the order it was presented — the file that went to the
+                   department, not a later edit of it.
+    APPENDIX VI    the user manual, which is written text plus the shots listed
+                   above; no scan needed.
+    APPENDIX VII   registration or allotment letter signed by the guide, the two
+                   internal review marking sheets, no-dues and library
+                   clearance, the current semester fee receipt, the bonafide
+                   certificate, then receipts for anything paid (invoice and
+                   payment proof together, one pair per side), participation
+                   certificates for anything cited in the report, and any letter
+                   from an organisation permitting the use of its real workflow.
+    APPENDIX VIII  the needs-analysis record §2.4 is based on: the register pages
+                   for the two terms, the shared calendar sheet printed with its
+                   own column widths, one blank and one filled room/leave note,
+                   and our dated notes of the discussion with the Head of
+                   Department with his initials.
+
+Delete the rows in the front-matter list of publications that have no paper
+behind them, and delete the last page of the .docx (the FILL-IN CHECKLIST)
+before binding. Every box above is one of the yellow dashed boxes in the body:
+search the document for "[ " to jump between them.
+
+
+------------------------------------------------------------------
+SECTION 4 — WHAT THE REPORT DELIBERATELY DOES NOT CLAIM
+------------------------------------------------------------------
+
+Before the print-out is argued about in a viva, it helps to know which numbers
+are real. 18 route modules, 83 OpenAPI operations, 16 Firestore collections,
+16 routed screens, 10 roles, 91 automated cases and 244 assertions, the
+35-read sweep with 28 successes and 7 not-found responses and no server error:
+those were counted off the repository and the suites, and §6.2 says how to
+re-run them on your own laptop.
+
+The four dashboard figures (a productivity percentage, an efficiency percentage
+on the summary screen, the productivity figure again under analytics, and the
+fixed greeting) are literals in the response builders and are named as such in
+§6.4. There was no user study, no performance test at scale and no evaluation of
+the model's prose, so the report contains no hours-saved figure, no "X users
+found" sentence and no BLEU-style score; §2.4 is a documentary study of the
+department's own papers, not a questionnaire, and the papers are in Appendix VIII
+so that the sentences in it can be checked. If the department later supplies the
+two counts asked for in §2.4's yellow box, put them in and delete the box.

@@ -10,10 +10,10 @@ the department's own list before the report is printed.
 """
 
 STUDENTS = [
-    "ATUL GUPTA  (CM23019)",
-    "TANVI BEER  (CM23020)",
-    "TANISH KESHARWANI  (CM23021)",
-    "PARTH WADEKAR  (CM23040)",
+    "Mr. Atul Gupta  (CM23019)",
+    "Ms. Tanvi Beer  (CM23020)",
+    "Mr. Tanish Kesharwani  (CM23021)",
+    "Mr. Parth Wadekar  (CM23040)",
 ]
 
 V = {
@@ -34,8 +34,19 @@ V = {
     "course": "“PROJECT–I (PROJCM701)”",
     "semester": "VII Semester",
     "session": "SESSION 2026-2027",
+    # the line under the institute block on the CERTIFICATE page
+    "session_line": "SESSION 2026-2027",
+    # the year range under the institute block on the cover
+    "year_line": "2026-2027",
     "year": "2026",
     "date_line": "______ / ______ / ________",
+    # "Date:   <dots>" on the declaration page; the dots line up with the gaps
+    # the approved sample leaves between the two slashes
+    "date_dots": "      /      / 2026",
+    # names exactly as the certificate sentence reads them, no roll numbers
+    "students_and": "Mr. Atul Gupta, Ms. Tanvi Beer, Mr. Tanish Kesharwani and Mr. Parth Wadekar",
+    # one line per signature on the declaration page
+    "students_signed": ["Mr. Atul Gupta", "Ms. Tanvi Beer", "Mr. Tanish Kesharwani", "Mr. Parth Wadekar"],
     "department_line": "DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING (AI & ML)",
     "institute_short": "S. B. Jain Institute of Technology, Management & Research, Nagpur",
     "logo_px": "a square PNG of the institute emblem, about 500x500 px, from the letterhead",
@@ -165,8 +176,9 @@ V = {
             "it, because the reviewers mark against the handout they were given.",
         ],
         "APPENDIX VI": [
-            "This manual is written as a short task list rather than as a tour of the interface. Each task "
-            "below was performed on the running system while the screenshots were taken.",
+            "This manual is written as a numbered task list rather than as a tour of the interface. Every "
+            "step below was performed on the running system, and the boxes mark the screens that need a "
+            "screenshot taken; the shot list in docs/thesis/prompt.txt gives the settings to use.",
         ],
         "APPENDIX VII": [
             "This appendix collects the administrative papers the department asks to see with the report. "
@@ -209,60 +221,199 @@ V = {
         ],
     },
 
-    # rows on the list-of-publication page: what exists, not what is planned
+    # the list on the LIST OF PUBLICATION / PARTICIPATION / COPYRIGHT page:
+    # Sr. No. | Title | Event / Journal / Diary No. | Date | Remark.
+    # Only rows with a paper behind them may survive into the printed copy.
     "publications": [
-        ["1", "Extended version of this report, target: an open-access conference on educational technology",
-         "Paper", "In preparation", "Appx. II"],
-        ["2", "Smart India Hackathon, institution round", "Participation", "Attach proof", "Appx. IV"],
+        ["1", "HieraSync AI: Smart Academic Workflow and Event Management System "
+              "(extended manuscript of this report)",
+         "No venue confirmed; target is an open-access conference on educational technology",
+         "\u2014", "In preparation, Appx. II"],
+        ["2", "Smart India Hackathon, institution round",
+         "Unstop / institute innovation cell", "\u2014", "Attach the entry mail, Appx. IV"],
     ],
 
+    # which appendix holds the user manual, so the builder writes it as a manual
+    "manual_appendix": "APPENDIX VI",
+
+    # --------------------------------------------------------------------------
+    # The user manual, in the order the approved sample uses: numbered topics, a
+    # paragraph or a bullet list under each, and a screenshot box where the screen
+    # has to be shown. Each entry is (heading, [(kind, payload), ...]) where kind
+    # is "p" paragraph, "b" bullets, "s" sub-heading, "x" see-the-main-report line
+    # and "t" the box a screenshot is pasted into.
+    # --------------------------------------------------------------------------
     "user_manual": [
-        ("Task 1. Create an account",
-         "Open the register page and give a name, an email address, a password and the role. The account is "
-         "written into the department database and, in the hosted version, into the identity service as well. "
-         "Until a department approves it the account is PENDING and only the department screen answers. "
-         "A wrong password and an unknown address give two different messages on purpose, so that a person "
-         "can tell which one to fix."),
-        ("Task 2. Start a department",
-         "The first department is claimed by whoever creates it: the screen returns an eight-character "
-         "invite code and the account becomes the head of that department. This exception exists so that a "
-         "fresh installation is not locked out of itself."),
-        ("Task 3. Ask to join a department",
-         "Enter the invite code on the join screen. The desk sees the request in its pending queue and either "
-         "approves it, which writes the department name on the profile and activates the account, or rejects "
-         "it. Both decisions send one notification."),
-        ("Task 4. Plan an activity",
-         "From the calendar, pick a date, set the type, the responsible faculty member, the venue, whether it "
-         "runs all day, and the status. A timed activity must end after it starts; the form says so and "
-         "refuses the save otherwise."),
-        ("Task 5. Move an activity",
-         "Drag the activity onto another day, or open it and edit the date. The write is applied on screen "
-         "first and rolled back with a message if the server refuses it, so the calendar never shows something "
-         "that was not saved."),
-        ("Task 6. Take the calendar out",
-         "Use the export button for the range on screen. The .ics file opens in Google Calendar, Outlook or "
-         "Apple Calendar; the CSV holds the same nine columns for a report."),
-        ("Task 7. Assign work",
-         "The desk creates a task with an assignee, a deadline, a priority, an effort estimate and subtasks. "
-         "The assignee receives a notification and the action is recorded in the audit log."),
-        ("Task 8. Work on a task",
-         "A faculty member sees their own tasks only, each carrying a risk score, a level and the sentences "
-         "that produced it. Progress is moved with the slider and the subtask boxes; a completed task that "
-         "needs approval stays open until the desk accepts it."),
-        ("Task 9. Ask for work to be done",
-         "Anyone may raise a task request. The desk opens it with the proposed task fields already filled in; "
-         "approving it creates the real task and links the two records in both directions."),
-        ("Task 10. Decide an approval",
-         "The desk approves or rejects a request with a comment. The requester is notified and can see the "
-         "decision, the timestamp and the comment on their own row."),
-        ("Task 11. Read the notifications",
-         "The bell and the notifications page show your own messages and the department-wide ones. They can "
-         "be filtered by type, priority and read state, marked one at a time or all at once, and opened "
-         "straight into the screen they refer to."),
-        ("Task 12. Look at the numbers",
-         "The desk opens the analytics screen for the per-faculty table: on-time rate, completion rate, "
-         "current progress, workload balance and the combined figure, each with the arithmetic that reached "
-         "it. The column for average completion time is empty because completion is not timestamped."),
+        ("1. Overview", [
+            ("p", "HieraSync AI is a web application that helps a department plan its activities, assign the "
+                  "work those activities need, move the approvals that hang over both, and see the state of "
+                  "it all on one screen. It runs in a browser on a laptop or a phone, and nothing has to be "
+                  "installed. The pages a person sees depend on the role on their account, and the server "
+                  "applies the same rule again before it answers."),
+            ("p", "For a demonstration the internal address is enough; for use the department should be given "
+                  "the hosted HTTPS URL."),
+            ("t", "The sign-in screen as a first-time user sees it, with the demo hint line visible."),
+        ]),
+        ("2. Aim", [
+            ("p", "To give one department a single place where an activity, a task or a request is a record "
+                  "with an owner, a status and a history, and where every number on the screen can be "
+                  "re-derived from those records."),
+        ]),
+        ("3. Objectives", [
+            ("b", ["Plan activities on a calendar that accepts a date typed in human form and exports the "
+                   "week in a format other calendar software accepts.",
+                   "See whether a task is at risk, with the reason for the score next to the number.",
+                   "See where an approval has reached, who is holding it, and how long it has been there.",
+                   "Keep the department informed without burying anyone in messages."]),
+        ]),
+        ("4. The screens", [
+            ("s", "4.1 Sign in and register"),
+            ("p", "Register with a name, an institute e-mail address, a password and a role. The account is "
+                  "written into the department database and stays PENDING until a department approves it, "
+                  "which is why only the join screen answers for a new account. A wrong password and an "
+                  "unknown address give two different messages on purpose."),
+            ("s", "4.2 Department and invite code"),
+            ("p", "The first department is claimed by whoever creates it; the screen returns an eight-character "
+                  "invite code and that account becomes the desk. Anyone else enters the code, waits for the "
+                  "desk, and gets one notification when the request is decided."),
+            ("s", "4.3 Calendar of activities"),
+            ("p", "Month, week and day views. Click a day to plan, drag an activity to move it, filter by type "
+                  "and by person, and change the status along planned, ongoing, completed, archived. An "
+                  "activity saved with an empty calendar gets eight sample rows so the screen can be shown to "
+                  "a reviewer; those rows are real documents and can be edited or deleted."),
+            ("s", "4.4 Tasks and the board"),
+            ("p", "The desk sees every open task with a risk score, a level and the sentences that produced "
+                  "it. A faculty member sees their own list, ranked. Progress moves with the slider and the "
+                  "subtask boxes; a task that needs approval before it closes stays open until the desk accepts "
+                  "it."),
+            ("s", "4.5 Requests and approvals"),
+            ("p", "Anyone may raise a task request. The desk opens it with the proposed task fields already "
+                  "filled in; approving it creates the real task and links the two records both ways. The "
+                  "approvals desk holds the other kind of row, a leave or purchase note, with a comment and a "
+                  "timestamp on each decision."),
+            ("s", "4.6 Notifications and reminders"),
+            ("p", "The bell and the notifications page show the caller\u2019s own messages plus the "
+                  "department-wide ones. Filter by type, priority and read state, mark one or all as read, and "
+                  "open a row straight into the screen it refers to. The scheduled sweep runs each morning and "
+                  "every six hours and writes a marker on the activity, so it cannot notify twice."),
+            ("s", "4.7 Goals, comments and files"),
+            ("p", "A goal is split into ordered milestones with their own deadlines. Comments hang off a task "
+                  "and a mention in one queues a message for the person named. Attachments are stored on the "
+                  "API host and listed with their name, size and uploader."),
+            ("s", "4.8 Analytics"),
+            ("p", "The desk table computes, for each faculty member, an on-time rate, a completion rate, the "
+                  "mean progress across open work and a workload balance score, combined as 0.35, 0.30, 0.20 "
+                  "and 0.15. The column for average completion time is empty because completion is not "
+                  "timestamped; that is on purpose."),
+            ("s", "4.9 Assistant"),
+            ("p", "Six screens: a week summary, a today list, the desk\u2019s action queue, an approval "
+                  "suggestion, a notification summary and an open question box. Five of them read the database "
+                  "and compute. The one that can call a language model does so only for the wording of a "
+                  "summary, and still answers without a key."),
+        ]),
+        ("5. Software required", [
+            ("b", ["Python 3.11 with pip; Node.js 20.19 or newer.",
+                   "A browser, with location and camera permission only if a future feature needs them.",
+                   "Firebase project with a Firestore database, for the hosted mode only.",
+                   "A Google Gemini API key, for the summary rewrite only; the project runs without one."]),
+        ]),
+        ("6. Hardware required", [
+            ("b", ["Any laptop with 8 GB of memory for development and demonstration.",
+                   "No beacons, no sensors, no server of our own, no mobile application to install.",
+                   "The hosted deployment fits a free cloud tier at department size."]),
+        ]),
+        ("7. Flowchart", [
+            ("x", "See Figure 3.4 of the main report."),
+        ]),
+        ("8. Steps to run the project", [
+            ("b", ["git clone the project and open the backend folder.",
+                   "python -m venv .venv, activate it, then pip install -r requirements.txt.",
+                   "cp .env.example .env and fill in the values; leave FIRESTORE_PROJECT_ID empty for demo "
+                   "mode, which uses the in-memory storage and needs no cloud account at all.",
+                   "uvicorn app.main:app --reload --port 8000 from the backend folder.",
+                   "npm install and npm run dev from the frontend folder; the Vite dev server proxies /api to "
+                   "port 8000, so the browser stays on one origin.",
+                   "For the built client: npm run build, then start the server without --reload; it mounts "
+                   "the dist folder itself when one exists.",
+                   "Open http://localhost:5173 (or the server\u2019s address) and register the first "
+                   "account, which becomes the desk."]),
+            ("p", "Two checks are worth running before a review: GET /api/v1/health, which states which "
+                  "storage is live, and the test suites, backend pytest and the client\u2019s node "
+                  "test, which need no credentials and no network."),
+        ]),
+        ("9. Output and observations", [
+            ("p", "A first run should show: the calendar populated with sample activities on an empty database, "
+                  "a risk score with its reason sentences on every open task, one notification per activity "
+                  "created, the exported file opening in a calendar client we do not control, and the "
+                  "readiness endpoint naming the storage in use."),
+            ("t", "The calendar on a week with real activities, and beside it the readiness endpoint in a "
+                   "second tab."),
+        ]),
+        ("10. Project outcome", [
+            ("b", ["CO1 Apply: model a department\u2019s coordination work as records with state, owners and "
+                   "history.",
+                   "CO2 Apply: enforce role-based access on the server and keep the client in agreement.",
+                   "CO3 Design: build and test a date and calendar policy that survives two independent "
+                   "clients.",
+                   "CO4 Analyze: compute explainable priority and risk, and defend the choice against a model "
+                   "that decides.",
+                   "CO5 Create: use a language model at a stated boundary with the system correct without it.",
+                   "CO6 Communicate: deliver the project with version control, generated documentation and an "
+                   "in-repo test suite."]),
+        ]),
+        ("11. PO and PSO mapping", [
+            ("x", "See Table 7.1 of the main report."),
+        ]),
+        ("12. Future scope", [
+            ("b", ["A measured comparison against the manual process, and a System Usability Scale study.",
+                   "Membership and ownership by identifier instead of display name.",
+                   "Pagination and the two composite indexes the queries want.",
+                   "A model that proposes a schedule while the deterministic checker holds the veto."]),
+        ]),
+        ("13. Limitations", [
+            ("b", ["One department\u2019s shape of a workflow; the next one will ask for fields that do not "
+                   "exist.",
+                   "No database security rules ship with the repository, so the API is the only door.",
+                   "Reads stream whole collections and filter in Python: fine at twenty accounts, the first "
+                   "thing to change at two thousand.",
+                   "Four figures on the dashboards are placeholders and are labelled as such."]),
+        ]),
+        ("14. Achievement details", [
+            ("b", ["Repository with 83 documented operations, 91 automated cases and 244 assertions, all "
+                   "passing offline.",
+                   "The extended manuscript at docs/RESEARCH_PAPER.md, not yet submitted to a venue.",
+                   "Fill competition, copyright and certificate rows here as the papers arrive."]),
+        ]),
+        ("15. How to plan an activity", [
+            ("p", "Open the calendar, click the day, and fill the title, the type, the responsible person, the "
+                  "venue and the status. A timed activity must end after it starts; the form says so and "
+                  "refuses the save otherwise. The date may be typed as 05 August 2026 or picked from the "
+                  "field, and either way it is stored as YYYY-MM-DD."),
+        ]),
+        ("16. How the desk assigns work", [
+            ("p", "Create a task on the board with an assignee, a deadline and a priority, or approve a task "
+                  "request and let the system build the task from it. The assignee receives one notification. "
+                  "Approving a request twice is refused, so a dialog left open cannot create a duplicate."),
+        ]),
+        ("17. Troubleshooting", [
+            ("b", ["Sign-in says the address is not registered: try the address in lower case, since profiles "
+                   "written before the normalisation exist with capitals.",
+                   "The calendar is empty on a fresh project: create the department once, and the sample "
+                   "activities are written on the first read.",
+                   "A save appears to do nothing: check the network tab for a redirect, and confirm the "
+                   "request is going to the bare collection path.",
+                   "Nothing is scheduled: the sweep prints a line when the job is registered, and "
+                   "scripts/reminder_sweep.py runs it by hand.",
+                   "The summary screen reads simulated: that is the no-key path, and it is the correct answer "
+                   "when GEMINI_API_KEY is not set."]),
+        ]),
+        ("18. Privacy note for users", [
+            ("p", "What is stored about a person is their name, their institute e-mail address, their role, "
+                  "their department and the work they own. Passwords are stored only as bcrypt hashes and are "
+                  "never returned by any route. No location, no device identifier, no third-party analytics "
+                  "call. Nothing about a person leaves the system by e-mail, because the mail helper in the "
+                  "repository is never called."),
+        ]),
     ],
 
     # --------------------------------------------------------- abbreviations
