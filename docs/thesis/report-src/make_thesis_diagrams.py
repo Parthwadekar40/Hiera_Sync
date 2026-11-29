@@ -96,7 +96,7 @@ for name, y in ents:
             fontsize=5.8, ha="center", va="top", style="italic")
 cloud = rect(ax, 76, 42, 22, 16, "Firebase\nFirestore\n+ Auth", size=6.8)
 arr(ax, R(sysb), L(cloud), "documents,\ntokens", size=6.2)
-fig.savefig(OUT / "dfd-level0.svg"); fig.savefig(OUT / "dfd-level0.png", dpi=300); plt.close(fig)
+fig.savefig(OUT / "dfd-level0.svg"); fig.savefig(OUT / "dfd-level0.png", dpi=600); plt.close(fig)
 
 # ------------------------------------------------------------------ DFD level 1
 fig, ax = canvas(7.6, 4.4)
@@ -132,7 +132,7 @@ arr(ax, R(P["P1"]), L(P["P4"]), "token ok", size=5.6)
 arr(ax, B(P["P4"]), T(P["P5"]), "decision\nnotifies", size=5.6)
 arr(ax, R(P["P3"]), (D["D7"][0], D["D7"][1] + D["D7"][3]), "assignment", rad=-0.2, size=5.6)
 arr(ax, (P["P5"][0], P["P5"][1]), (ext_f[0] + ext_f[2] / 2, ext_f[1]), "reminder", rad=0.3, size=5.6)
-fig.savefig(OUT / "dfd-level1.svg"); fig.savefig(OUT / "dfd-level1.png", dpi=300); plt.close(fig)
+fig.savefig(OUT / "dfd-level1.svg"); fig.savefig(OUT / "dfd-level1.png", dpi=600); plt.close(fig)
 
 # ------------------------------------------------------------------ use case
 fig, ax = canvas(7.0, 5.2)
@@ -176,7 +176,7 @@ connects(a2, None, ["Sign in / register", "Plan / reschedule activity", "Assign 
                     "Create department"])
 connects(a3, None, ["Sign in / register", "Create department", "View faculty analytics",
                     "Decide an approval"])
-fig.savefig(OUT / "use-case.svg"); fig.savefig(OUT / "use-case.png", dpi=300); plt.close(fig)
+fig.savefig(OUT / "use-case.svg"); fig.savefig(OUT / "use-case.png", dpi=600); plt.close(fig)
 # ------------------------------------------------------------------ sequence
 fig, ax = canvas(7.6, 4.2)
 lanes = ["Login form", "auth router", "users store", "events router", "notifications", "scheduler"]
@@ -201,7 +201,7 @@ for a, b, label, y in seq:
     back = b < a
     x1, x2 = xs[a], xs[b]
     arr(ax, (x1, y), (x2, y), label, size=5.8, dy=1.2, dashed=("sweep" in label or "bell" in label))
-fig.savefig(OUT / "sequence.svg"); fig.savefig(OUT / "sequence.png", dpi=300); plt.close(fig)
+fig.savefig(OUT / "sequence.svg"); fig.savefig(OUT / "sequence.png", dpi=600); plt.close(fig)
 
 # ------------------------------------------------------------------ ER diagram
 fig, ax = canvas(7.4, 4.6)
@@ -248,7 +248,7 @@ for a, b, ca, cb, lab in links:
     ax.text(p2[0] + 0.8, p2[1] + 1.0 if yb < ya else p2[1] - 2.4, cb, fontsize=5.6, color=INK)
     ax.text((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2 + 0.8, lab, fontsize=5.3,
             color=INK, style="italic", ha="center")
-fig.savefig(OUT / "er-diagram.svg"); fig.savefig(OUT / "er-diagram.png", dpi=300); plt.close(fig)
+fig.savefig(OUT / "er-diagram.svg"); fig.savefig(OUT / "er-diagram.png", dpi=600); plt.close(fig)
 
 # ------------------------------------------------------------------ activity flowchart
 fig, ax = canvas(6.0, 5.0)
@@ -270,7 +270,7 @@ arr(ax, B(d2), T(p1), "yes", size=6)
 arr(ax, B(p1), T(p2), "", size=6)
 arr(ax, B(p2), T(d3), "", size=6)
 arr(ax, B(d3), T(end), "", size=6)
-fig.savefig(OUT / "flowchart.svg"); fig.savefig(OUT / "flowchart.png", dpi=300); plt.close(fig)
+fig.savefig(OUT / "flowchart.svg"); fig.savefig(OUT / "flowchart.png", dpi=600); plt.close(fig)
 
 print("wrote:")
 for f in sorted(OUT.glob("*.png")):

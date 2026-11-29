@@ -284,6 +284,15 @@ npm run test:utils             # 9 cases over date parsing, overlap detection an
 change in behaviour fails with the name of the contract that moved. `docs/figures/` carries the paper's
 figures (editable SVG + 300 dpi PNG) and `docs/tables/` its tables as CSV.
 
+A third check reads the whole documented surface instead of the behaviours: it signs one desk account in,
+takes every `GET` operation out of the OpenAPI description the app generates, and calls all 35 of them.
+Only a `5xx` fails it; the `404`s are the parameterised routes whose identifier no record has.
+
+```bash
+cd backend && python scripts/api_surface_sweep.py        # table + tally, non-zero on any 5xx
+cd backend && python scripts/api_surface_sweep.py --json # machine-readable
+```
+
 ## Repository Layout
 
 ```

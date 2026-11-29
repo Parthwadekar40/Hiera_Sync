@@ -795,8 +795,8 @@ cd frontend && npm run test:utils      # 9 pass, 0 fail in ~0.2 s
 
 | Asset | Cases | Asserts | Establishes |
 |---|---|---|---|
-| `tests/test_api_surface.py` | 41 (27 functions) | 60 | `/health` mode reporting; 83 operations and the prefix set; five routes 401 without a token; canonical paths answer with no redirect and no history; `PUT` bodies survive; email normalisation on write and legacy-case read fallback; duplicate registration refused; the two distinct 401 messages; `sub`-is-email roundtrip through `GET /auth/me`; self-registration trusts `role` (documented finding); the shared default password `Sbjit@123`; employee search; three 403 gates; notification scoping to `{self,'department'}`; bulk-read mutating shared rows; helper dedupe vs. raw REST write; lazy settings document; the three placeholder constants; the export URL that is never written |
-| `tests/test_workflows.py` | 41 (40 functions) | 138 | desk-only event writes; ISO normalisation for four input shapes; inverted time range → 422; explicit field clearing; first-read seeding of 8 editable documents; type/person/window filters; assignment reminder reaches the named account and `/remind` answers 400 without an owner; 404 instead of 500 for a missing activity; approval round-trip with requester notification; idempotent second decision; owner annotation vs. stranger 403 vs. withdrawal; queue filter and newest-first order; request→task conversion with the task title, assignee, `created_task_id`, `reviewed_by` and the 400 on retry; per-requester visibility; owner cancel cannot approve; rejection reason + notification; task creation notifies and writes the audit log; faculty task list is assignment-scoped; risk attached on read; milestone CRUD reachable by the desk only; five risk-model cases pinning cap 95, floor 5, closed-work zero, stacking of near-deadline+stall (75 vs 50) and the workload delta (exactly 20); graceful default on junk dates |
+| `tests/test_api_surface.py` | 39 (27 functions) | 60 | `/health` mode reporting; 83 operations and the prefix set; five routes 401 without a token; canonical paths answer with no redirect and no history; `PUT` bodies survive; email normalisation on write and legacy-case read fallback; duplicate registration refused; the two distinct 401 messages; `sub`-is-email roundtrip through `GET /auth/me`; self-registration trusts `role` (documented finding); the shared default password `Sbjit@123`; employee search; three 403 gates; notification scoping to `{self,'department'}`; bulk-read mutating shared rows; helper dedupe vs. raw REST write; lazy settings document; the three placeholder constants; the export URL that is never written |
+| `tests/test_workflows.py` | 43 (40 functions) | 138 | desk-only event writes; ISO normalisation for four input shapes; inverted time range → 422; explicit field clearing; first-read seeding of 8 editable documents; type/person/window filters; assignment reminder reaches the named account and `/remind` answers 400 without an owner; 404 instead of 500 for a missing activity; approval round-trip with requester notification; idempotent second decision; owner annotation vs. stranger 403 vs. withdrawal; queue filter and newest-first order; request→task conversion with the task title, assignee, `created_task_id`, `reviewed_by` and the 400 on retry; per-requester visibility; owner cancel cannot approve; rejection reason + notification; task creation notifies and writes the audit log; faculty task list is assignment-scoped; risk attached on read; milestone CRUD reachable by the desk only; five risk-model cases pinning cap 95, floor 5, closed-work zero, stacking of near-deadline+stall (75 vs 50) and the workload delta (exactly 20); graceful default on junk dates |
 | `frontend/tests/calendar-utils.test.mjs` | 9 | 46 | `toISODate` accepts ISO/human/junk-prefixed forms and never renders "Invalid Date"; relative-day wording; upcoming/overdue respect status; double-booking detection; the all-day exclusive `DTEND`; ICS escaping, CRLF termination and folding; `foldICSLine` folds only what it must; CSV quoting of separators and embedded quotes |
 | `GET /health`, `/openapi.json` | — | — | the persistence mode and the operation count asserted above are readable by any reviewer without the source |
 
@@ -1166,6 +1166,13 @@ SWEEPEOF
 
 Expected on the current tree: `35` operations, `{200: 28, 404: 7}`, `5xx: none`.
 
+The same check is committed as `backend/scripts/api_surface_sweep.py`, which differs in one respect: it reads a
+real identifier from the seeded collection when one exists, so the parameterised routes that do have a record
+answer `200` instead of `404`. Its expected output is `{200: 29, 404: 6}`, `5xx: none`, and it exits non-zero on
+any `5xx`. Which of the two splits a reviewer sees therefore depends on the sample data, not on the code; the
+invariant both variants assert is that no read operation raises. Run it from `backend/` with
+`python scripts/api_surface_sweep.py` (add `--json` for machine-readable output).
+
 **Environment the reported numbers came from.** CPython 3.11.2 on Linux;
 `pip install -r requirements.txt` resolved to fastapi 0.141.1, pydantic 2.13.5,
 pydantic-settings 2.15.0, firebase-admin 7.5.0, google-cloud-firestore 2.30.0,
@@ -1174,7 +1181,11 @@ email-validator 2.3.0, uvicorn 0.53.0, pytest 9.1.1. Frontend: Node 22 with
 React 19.2.7, Vite 8.1.1, Tailwind 4.3.3, `@fullcalendar/react` 6.1.15 and
 plugins 6.1.21, TypeScript 6.0.2. Because `requirements.txt` is unpinned,
 a later resolution may differ; the suites assert behaviour, not versions, so
-they should stay green — and if they do not, §6.1 is the number to update.
+they should stay green — and if they do not, §6.1 is the number to update. One
+later resolution has been tried since: CPython 3.11 with fastapi 0.165.0,
+firebase-admin 7.8.0, google-cloud-firestore 2.34.1 and pytest 9.x reproduced
+all 91 cases, 244 assertions and the sweep above, which is the evidence that the
+numbers here do not depend on a frozen environment.
 
 ## Appendix C — Feature comparison (as described by each source)
 

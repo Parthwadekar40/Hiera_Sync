@@ -798,15 +798,22 @@ one so that anyone can open the repository and see the same thing.
 Two suites ship with the code, one command each, and neither needs a cloud account, an API key or a network.
 
 [[TABLE Table 5.1 The automated checks that ship with the project | Asset | Cases | Asserts | What it establishes
-tests/test_api_surface.py | 41 | 60 | readiness reporting, the endpoint count, paths that answer without a redirect, PUT bodies that survive, e-mail normalisation, the two distinct sign-in failures, the role gates, notification scoping, the duplicate guard, and the placeholder figures
-tests/test_workflows.py | 41 | 138 | desk-only activity writes, date normalisation for four input forms, the inverted-range refusal, field clearing, the seeded sample records, the three filters, reminders reaching the right account, approval round trips and idempotence, request-to-task conversion, assignment-scoped task lists, and five cases on the risk model including its floor, its cap and the workload term
+tests/test_api_surface.py | 39 | 60 | readiness reporting, the endpoint count, paths that answer without a redirect, PUT bodies that survive, e-mail normalisation, the two distinct sign-in failures, the role gates, notification scoping, the duplicate guard, and the placeholder figures
+tests/test_workflows.py | 43 | 138 | desk-only activity writes, date normalisation for four input forms, the inverted-range refusal, field clearing, the seeded sample records, the three filters, reminders reaching the right account, approval round trips and idempotence, request-to-task conversion, assignment-scoped task lists, and five cases on the risk model including its floor, its cap and the workload term
 frontend/tests/calendar-utils.test.mjs | 9 | 46 | date parsing across formats, relative day wording, upcoming and overdue against status, double-booking detection, the exclusive all-day end date, escaping and folding in the export, and CSV quoting]]
 
-All ninety-one cases pass, with two hundred and forty-four assertions, in under seven seconds on a laptop. A
-separate read-only sweep of all thirty-five GET operations under the API prefix, run against the in-memory mode
-with a signed-in desk account, returned twenty-eight successes and seven not-found responses, which are the
-parameterised routes given deliberately absent identifiers, and no server error. The script that performs the
-sweep is included with the project, so the sentence above can be checked rather than believed.
+All ninety-one cases pass, with two hundred and forty-four assertions, in under seven seconds on a laptop, from
+two commands: `python -m pytest -q` in the backend folder and `npm run test:utils` in the frontend folder.
+
+The read-only sweep of the interface is a script in the repository as well, `backend/scripts/api_surface_sweep.py`.
+It signs one desk account in through the real register and login routes, reads the GET operations out of the
+interface description the application generates, fills each path parameter with a real identifier when the seeded
+data has one and a random one otherwise, and calls all thirty-five of them. On a seeded in-memory database it
+answers twenty-nine with data and six with a not-found, and no operation returns a server error; the script
+exits non-zero if one ever does. The split between those two numbers moves by a pair either way when the sample
+data is different, which is why the claim worth checking here is the absence of a 5xx rather than the count of
+successes. Nothing in the sweep writes except the one account it creates, so it can also be run against the
+hosted deployment without editing a record.
 
 Three things were not done, and saying so is more useful than pretending. There was no user study, so nothing in
 this report says the system makes a department faster. There was no performance test at scale, because at
@@ -872,7 +879,7 @@ handed over, one spread per shot. Caption: Figure 6.3 The department's papers be
 
 Two numbers are worth restating because they are the only ones a reader can reproduce without our machines:
 ninety-one automated cases and two hundred and forty-four assertions, all passing offline, and thirty-five read
-operations answered with no server error. The interface description generated from the routes is what the
+operations answered by `backend/scripts/api_surface_sweep.py` with no server error. The interface description generated from the routes is what the
 eighty-three-operation count comes from, and the readiness endpoint states which storage is live, so both
 claims are readable without the source.
 

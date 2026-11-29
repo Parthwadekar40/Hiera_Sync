@@ -230,9 +230,10 @@ SECTION 4 — WHAT THE REPORT DELIBERATELY DOES NOT CLAIM
 Before the print-out is argued about in a viva, it helps to know which numbers
 are real. 18 route modules, 83 OpenAPI operations, 16 Firestore collections,
 16 routed screens, 10 roles, 91 automated cases and 244 assertions, the
-35-read sweep with 28 successes and 7 not-found responses and no server error:
-those were counted off the repository and the suites, and §6.2 says how to
-re-run them on your own laptop.
+35-read sweep answered with no server error: those were counted off the
+repository and the suites, and §5.4, §6.2 and README.md say how to re-run them
+on your own laptop (python -m pytest -q, npm run test:utils, and
+python scripts/api_surface_sweep.py, all offline).
 
 The four dashboard figures (a productivity percentage, an efficiency percentage
 on the summary screen, the productivity figure again under analytics, and the
