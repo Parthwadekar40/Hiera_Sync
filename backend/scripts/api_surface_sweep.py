@@ -46,12 +46,14 @@ PREFIX = "/api/v1"
 # reports a real 200 instead of a 404 for routes that do have a record
 LIST_PROBES = {
     "task_id": "/tasks",
-    "user_id": "/auth/employees",
     "event_id": "/events",
     "goal_id": "/goals",
     "department_id": "/departments",
     "request_id": "/task-requests",
     "approval_id": "/approvals",
+    # the employee list is the only route that hands out account identifiers
+    "employee_id": "/auth/employees",
+    "user_id": "/auth/employees",
 }
 
 

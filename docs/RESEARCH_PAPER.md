@@ -1168,7 +1168,7 @@ Expected on the current tree: `35` operations, `{200: 28, 404: 7}`, `5xx: none`.
 
 The same check is committed as `backend/scripts/api_surface_sweep.py`, which differs in one respect: it reads a
 real identifier from the seeded collection when one exists, so the parameterised routes that do have a record
-answer `200` instead of `404`. Its expected output is `{200: 29, 404: 6}`, `5xx: none`, and it exits non-zero on
+answer `200` instead of `404`. Its expected output is `{200: 30, 404: 5}`, `5xx: none`, and it exits non-zero on
 any `5xx`. Which of the two splits a reviewer sees therefore depends on the sample data, not on the code; the
 invariant both variants assert is that no read operation raises. Run it from `backend/` with
 `python scripts/api_surface_sweep.py` (add `--json` for machine-readable output).

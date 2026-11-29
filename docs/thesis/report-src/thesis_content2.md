@@ -809,8 +809,8 @@ The read-only sweep of the interface is a script in the repository as well, `bac
 It signs one desk account in through the real register and login routes, reads the GET operations out of the
 interface description the application generates, fills each path parameter with a real identifier when the seeded
 data has one and a random one otherwise, and calls all thirty-five of them. On a seeded in-memory database it
-answers twenty-nine with data and six with a not-found, and no operation returns a server error; the script
-exits non-zero if one ever does. The split between those two numbers moves by a pair either way when the sample
+answers thirty with data and five with a not-found, and no operation returns a server error; the script exits
+non-zero if one ever does. The split between those two numbers moves by a pair either way when the sample
 data is different, which is why the claim worth checking here is the absence of a 5xx rather than the count of
 successes. Nothing in the sweep writes except the one account it creates, so it can also be run against the
 hosted deployment without editing a record.
