@@ -90,7 +90,7 @@ for ln in lines:
         new = f"{ch}.{tseq}"
         if re.fullmatch(r"\d+\.\d+", m.group(1)):
             tab_map[m.group(1)] = new
-        out.append(f"[[TABLE Table {new}{m.group(2)}")
+        out.append(f"[[TABLE Table \x01{new}{m.group(2)}")   # sentinel: a title must not be remapped twice
         continue
     out.append(ln)
 text = "\n".join(out) + "\n"
@@ -106,6 +106,7 @@ text = re.sub(r"@FIG:([A-Za-z0-9._\-]+)",
 # captions inside figure markers sometimes restate the number; they must not
 text = re.sub(r"(\[\[FIGURE [^\n]*?\| \d+\.\d+ \| [^\n]*?)Figure \d+\.\d+", r"\g<1>the figure", text)
 
+text = text.replace("\x01", "")   # now the numbers in the titles are final
 MD.write_text(text)
 print("figures per chapter:", {c: text.count(f"| {c}.") for c in "12345678" if True})
 for c in "12345678":

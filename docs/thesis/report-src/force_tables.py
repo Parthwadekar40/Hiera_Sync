@@ -1,10 +1,13 @@
 #!/usr/bin/env python
 """One pass: every table gets its header on one line and one row per line."""
 import pathlib, re
-MD = pathlib.Path("/home/user/Hiera_Sync/docs/thesis/report-src/thesis_content2.md")
-NCOLS = {"1.1":3,"3.1":4,"3.2":4,"3.3":3,"3.4":4,"3.5":5,"4.1":3,"4.2":4,"4.3":2,
-         "5.1":4,"5.2":4,"5.3":4,"5.4":3,"6.1":3,"6.2":6,"6.3":4,"6.4":4,"6.5":5,
-         "6.6":3,"7.1":3,"7.2":15,"8.1":3,"2.1":4,"2.2":5}
+import os
+MD = pathlib.Path(os.environ.get("THESIS_CONTENT",
+                       "/home/user/Hiera_Sync/docs/thesis/report-src/thesis_content2.md"))
+NCOLS = {"1.1":3,"2.1":4,"2.2":5,"3.1":4,"3.2":4,"3.3":3,"3.4":4,"3.5":5,
+         "4.1":3,"4.2":4,"4.3":2,"5.1":4,"5.2":4,"5.3":4,"5.4":3,
+         "6.1":3,"6.2":6,"6.3":4,"6.4":4,"6.5":4,"6.6":5,"6.7":3,
+         "7.1":3,"7.2":15,"8.1":3}
 def cells(t): return [c.strip() for c in t.split("|")]
 def fold(a,b):
     if not cells(a)[-1] or not cells(b)[0]:

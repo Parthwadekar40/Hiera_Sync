@@ -530,7 +530,7 @@ def plates():
                       [["08:00", "reminder", "Guest lecture is in 2 days", "no"],
                        ["yesterday", "approval", "Your request was approved", "yes"]])),
            ("row", ["filters: type | priority | unread     actions: mark one, mark all, open the screen"], 18),
-           ("grid", ["GET /api/v1/health", "\"storage\": \"memory\"", "\"sample_data\": true"]),
+           ("grid", ["GET /health", "\"status\": \"ok\"", "\"database\": \"memory\""]),
            ("note", "the right-hand block is the readiness answer the same page is built on")],
           foot_="own rows + the department channel; bodies are written by our code, never by a model")
 
@@ -610,21 +610,23 @@ def risk_chart():
 
 
 def health_figure():
-    fig, ax = canvas(400, 132)
-    title(ax, 12, "What the server says about itself")
-    lines = ["GET /api/v1/health",
-             "  {",
-             '    "status": "ok",',
-             '    "storage": "memory",        # or "firestore"',
-             '    "sample_data": true,',
-             '    "model": "absent"            # no key is not an error',
-             "  }"]
-    y = 34
-    for ln in lines:
-        ax.text(24, y, ln, fontsize=8.6, family="monospace", va="center")
-        y += 13.4
-    foot(ax, 200, y + 6, "the mode is reported, never inferred by the reader - which is what lets a "
-                         "reviewer trust a demo", 384)
+    """What the one unversioned route answers, printed as it came back."""
+    h = MEAS.get("health", {})
+    body = h.get("body", {})
+    fig, ax = canvas(340, 190)
+    ax.text(8, 12, "GET /health", fontsize=8.4, fontweight="bold", va="center")
+    ax.add_patch(rect(8, 22, 324, 118, lw=0.8))
+    lines = ["{"]
+    for k, v in body.items():
+        sv = "null" if v is None else ('"%s"' % v)
+        lines.append(f'    "{k}": {sv},')
+    lines[-1] = lines[-1].rstrip(",")
+    lines.append("}")
+    ax.text(18, 36, "\n".join(lines), fontsize=8.0, va="top", linespacing=1.55, family="DejaVu Sans")
+    ax.text(170, 158, "no key, no project, no cloud call: the mode it is running in is what the "
+                      "application reports,\nso a reader is never left guessing whether the numbers "
+                      "came from a demonstration. Measured " + str(h.get("measured_on", "")) + ".",
+            fontsize=7.2, ha="center", va="center", style="italic", linespacing=1.5)
     save(fig, "cf6-6-health.png")
 
 
@@ -657,7 +659,7 @@ def procedure_figure():
     steps = [("1", "cd backend\npython -m pytest -q", "82 cases"),
              ("2", "cd frontend\nnpm run test:utils", "9 cases"),
              ("3", "python scripts/\napi_surface_sweep.py", "35 reads, no 5xx"),
-             ("4", "open /api/v1/health\nand /docs", "mode + 83 operations")]
+             ("4", "open /health\nand /docs", "mode + 83 operations")]
     x = 12
     for n, cmd, res in steps:
         box(ax, x, 34, 22, 44, n, size=9.5, bold=True)

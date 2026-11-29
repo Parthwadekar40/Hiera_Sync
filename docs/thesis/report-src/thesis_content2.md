@@ -11,9 +11,9 @@ and for how long.
 
 **HieraSync AI** is the PROJECT–I response to that. It is a browser application for one department, in which
 an activity, a task or a request is a record with an owner, a status and a history, and in which what a person
-may see is decided by a role rather than by who happens to ask. The scope was kept narrow on purpose. Fees,
-admissions, examinations and marks stay in the college ERP; this project covers the departmental layer above
-them, the part that was being run on paper.
+may see is decided by a role rather than by who happens to ask. The scope was kept narrow. Fees, admissions,
+examinations and marks stay with the college ERP; this project covers the departmental layer above them, the
+part that had been running on paper and in the announcement group.
 
 The word "AI" in the name needs an early explanation because it means something specific here. The system
 computes priorities from the records it already holds: how close a deadline is, how much progress has been
@@ -54,8 +54,7 @@ guided the design.
    enterprise system built around it?
 2. How much of the intelligent behaviour of such a system can be produced by plain rules, and what is left
    over for a model?
-3. What does it take for a reviewer, or a future batch of students, to check the claims of the system without
-   a cloud project, an API key or access to our laptops?
+3. How far can the claims of the system be checked without a cloud project, an API key or access to our laptops?
 
 The third question changed the project more than the first two. It is the reason the application has a second
 database implementation that runs entirely in memory, a readiness endpoint that states which one is live, and
@@ -74,7 +73,7 @@ Objectives:
 - To implement an explainable risk and priority layer, with the reasons attached to every score.
 - To connect a language model for prose only, in a way that leaves the system correct without it.
 - To schedule reminders that cannot fire twice for the same activity.
-- To verify the above with automated checks a reader can run on their own machine.
+- To verify the above with automated tests that run on any laptop, with no cloud account and no key.
 
 ##1.4 TECHNOLOGICAL BASE
 
@@ -128,12 +127,9 @@ certificates, the handouts, the user manual, the receipts, and the pages the nee
 <!--FILL:ch1-glance-->
 ##1.7 THE PROJECT AS BUILT, IN COUNTS
 
-Whether this is a substantial piece of work should not rest on prose, so the size of it is stated here as
-counts. Every number in Table 1.1 was measured off the running application and the source tree on
-2026-11-29 by the script described in §6.2, which is the same script that produced the figures in Chapter 6;
-nothing in this table was typed from memory, and a reader can re-run it in two commands.
+The size of the work is easier to read as counts than as adjectives, so Table 1.1 gives them. The counts were taken from the running application and the source tree on 2026-11-29 by the script described in §6.2; §5.4 gives the two commands that produce them.
 
-[[TABLE Table 1.1 The project at a glance, measured from the repository and the running application | What is counted | Number | Where the reader can check it
+[[TABLE Table 1.1 The project at a glance, measured from the repository and the running application | What is counted | Number | Source of the figure
 Route modules exposing the API | 18 | backend/app/api/v1, one file per module
 Documented operations, whole interface | 83 over 63 paths | GET /openapi.json
 Operations under /api/v1 | 81 over 61 paths | the same document, filtered
@@ -145,10 +141,10 @@ Automated cases and assertions | 91 cases, 244 assertions | two commands, §5.4
 Read operations answered by the sweep, with server errors | 35 calls, no 5xx | backend/scripts/api_surface_sweep.py
 Routes that consult a language model | 1 of 6, only when a key is set | backend/app/api/v1/ai.py ]]
 
-Two readings of that table are worth stating. The first is that the surface is wide rather than deep: thirty-five
+Two things can be read off that table. The first is that the surface is wide rather than deep: thirty-five
 of the 81 operations under /api/v1 are reads, which is what a coordination tool looks like when most of its
 work is showing somebody a filtered list. The second is that the count of automated
-cases is not large for a system this size, and §5.4 says so plainly; the claim being made is that the checks
+cases is not large for a system this size, and §5.4 says so; the claim being made is that the checks
 which exist pin the behaviour that broke, not that coverage is complete.
 
 
@@ -162,37 +158,51 @@ contain and what it must not attempt.
 
 The closest published system to ours in structure is an Academic Affairs Management System described in a
 2025 IJCRT paper, which has role-based dashboards for employee, head, principal and admin, an approval chain
-for requests, and a document repository. It covers more of college life than we do, and its approval chain is
+for requests, and a document repository [1]. It covers more of college life than we do, and its approval chain is
 the model for our own two-stage design; a Springer chapter from the same period formalises a document approval
-workflow for higher-education offices and is the reason our approval records carry comments and decision
+workflow for higher-education offices [2] and is the reason our approval records carry comments and decision
 timestamps rather than only a status. On the budget side, an IJAEMR paper on automating a budget request flow
-reports the same pattern we found: the request is easy to capture and hard to follow, so the value is in the
+reports the same pattern we found [3]: the request is easy to capture and hard to follow, so the value is in the
 queue rather than the form.
 
-On scheduling, ScheduleMe (PACLIC 2025) is a multi-agent assistant that creates events, checks availability and
+On scheduling, ScheduleMe (PACLIC 2025) is a multi-agent assistant [4] that creates events, checks availability and
 resolves conflicts through conversation, sitting on top of Google Calendar. Togedule (CSCW 2025) is the most
-instructive of the group: an LLM adapts which candidate meeting slots are shown, based on representations of
+instructive of the group [5]: an LLM adapts which candidate meeting slots are shown, based on representations of
 group availability, and the authors measured reduced cognitive load for attendees and faster, better decisions
 for organisers in two controlled studies with sixty-six participants in total. Both solve the meeting; neither
 owns the department's state afterwards. An AIware 2024 paper schedules conference sessions for thematic
-coherence, which is the same trade-off we handle by hand: a hard constraint, no double booking, against a soft
+coherence [6], which is the same trade-off we handle by hand: a hard constraint, no double booking, against a soft
 preference, spread the load.
 
 The caution comes from the planning literature. The ICAPS 2024 survey of LLM-based planners reports that these
-systems still fall short of symbolic solvers on correctness and completeness, which is the main external
+systems still fall short of symbolic solvers on correctness and completeness [7], which is the main external
 reason our ranking is deterministic. A field experiment in the Journal of Occupational Health (Ohly and
-Bastin, 247 participants, 124 of them asked to disable notifications) found real gains in performance and
+Bastin, 247 participants, 124 of them asked to disable notifications) found real gains in performance [8] and
 lower strain when notifications were switched off, moderated by fear of missing out. For a product whose
 output is notifications, that argued for one message per event with a deep link rather than a stream of
 alerts.
 
+The same cluster of reading covers how a reminder should arrive. WhatsApp reminders raised adherence in a controlled
+field study, and a 2026 hospital study found them to be the strongest predictor of follow-up compliance
+(odds ratio 2.55) [9], [10]. Against that, a scoping review of alert fatigue and a mixed-methods
+study of 160 university students warn that the cost of a notification is the interruption it causes rather
+than its length [11], [12]. Both halves of that finding are in §3.8: the message is
+worth sending when it ends a wait, and the volume of them is a budget.
+
+On the scoring side, the argument for publishing the weights comes from two places. Interpretability is treated
+as a requirement rather than a nicety when a score bears on a person and the objective cannot be written out in
+full [13], and a 2025 review of explainable systems reports the same gap from the practitioner's side [14]. Explainable grading studies report higher trust when the reason is shown [15], and the
+fairness argument for published weights in faculty allocation is made by Munim and Mony [16].
+This system publishes its six rules and its four weights, which is the weakest form of that promise and the only
+one a student project can keep.
+
 For storage we read the Firestore industrial paper and a 2024 head-to-head benchmark of Firestore against
-MySQL, which gives the honest picture: cheap writes and cheap storage at scale, but a million-document range
+MySQL [17], [18], which gives the fair picture: cheap writes and cheap storage at scale, but a million-document range
 scan measured at 66.7 seconds against 0.9 seconds in the relational system. Two MDPI papers in Information
-(2026) supplied the administrative framing: generative services in university administration, and a smart
+(2026) supplied the administrative framing [19], [20]: generative services in university administration, and a smart
 innovation hub for an institution. For evaluating usability in a later round we adopted the System Usability
-Scale instrument, following a 2025 mapping study of SUS in information-system development and a SUS study of a
-higher-education quality-audit system.
+Scale instrument, following a 2025 mapping study of SUS in information-system development [21] and a SUS study of a
+higher-education quality-audit system [22].
 
 ##2.2 FINDINGS
 
@@ -200,14 +210,14 @@ Three findings shaped the design, and each is visible in the code.
 
 First, the workload-reduction numbers reported for generative assistants in university administration are
 large: a 2026 Frontiers systematic review reports about 62 per cent reduction in faculty administrative
-workload and cuts of more than half in task completion time for automated routine processes. We did not
+workload and cuts of more than half in task completion time for automated routine processes [23]. We did not
 attempt to reproduce that claim and our system does not contain the mechanism that would produce it. What we
 took from it is the shape of the win: aggregation and follow-up are where the hours go, not the drafting of
 text.
 
 Second, an LLM that decides is a liability at this scale while an LLM that words is a convenience. Every
 published scheduling assistant we read keeps a deterministic layer in the loop for the things that must be
-right. Our equivalent is that the model may rewrite a sentence but never a number.
+right [24], [25]. Our equivalent is that the model may rewrite a sentence but never a number.
 
 Third, choosing a document store has to be paid for with discipline in the application. Firestore gives no
 join, no schema and no transaction across collections here, so the rules a relational design would have
@@ -226,18 +236,23 @@ Firestore papers | Serverless document store | Free-tier scale, no server to run
 ##2.3 RELATED / EXISTING WORK
 
 Two kinds of existing work sit next to ours: what the department used before, and the software a student
-project is usually compared against.
+project is usually compared against [26].
 
 The department's own practice is the first comparison, and §1.2 states its failures. Against those, this
 system stores state, normalises dates on write, and puts the timestamps of decisions on the record. The
 advantage is not automation but accountability: every number on a screen can be traced back to documents that
 someone in the department created.
 
+The web clearance and complaint literature sits between the two: a multi-department sign-off system with
+mail notification and status tracking, an earlier implementation of the same idea reporting 88.1 per cent usability
+agreement among its users, and a complaint system whose lifecycle runs from pending to fulfilled [27], [28], [29], [30]. None of them carries a deadline, and none of them is read by a second
+department.
+
 Among comparable software, college ERP products are complete and expensive, and their workflow layer is usually
 an attendance or leave module rather than departmental task assignment. The IEEE and IJERT analyses of college
-ERP report the same pattern: these systems raise administrative efficiency and are rejected by small
+ERP report the same pattern [31], [32]: these systems raise administrative efficiency and are rejected by small
 institutions for cost, complexity and the effort of the roll-out. Open-source project tools, Kanban boards and
-ticket systems have strong task features but no notion of an academic calendar, no way to join a department by
+ticket systems have strong task features [33], [34], but no notion of an academic calendar, no way to join a department by
 invite code, and no role structure that matches Principal, Head of Department, Faculty and Student
 Representative.
 
@@ -253,9 +268,9 @@ Cold start with no administrator present | n/a | vendor support | n/a | specifie
 
 ##2.4 REAL TIME SURVEY
 
-The study behind §1.2 was documentary rather than a questionnaire. No survey form was designed and circulated
-for this project, and we did not want a chapter resting on quick answers from colleagues doing us a favour.
-What we did instead was read the department's own papers for the two terms before we started: the activity
+The study behind §1.2 was documentary rather than a questionnaire. No survey form was designed and circulated for this
+project; a chapter resting on quick answers from colleagues doing us a favour would be worth less than the
+pages we read instead. We read the department's own papers for the two terms before we started: the activity
 register, the shared calendar sheet, the room and leave note forms, and the list of things the desk had been
 asked for. Those pages are reproduced in Appendix VIII as we were given them, before any of their content was
 typed into the system, so every sentence in this section can be checked against a page.
@@ -278,13 +293,11 @@ second request was that nobody be asked to do the same work twice, which is why 
 by the same actions that create the records instead of being a list someone has to keep alongside them.
 
 What the papers could not tell us is what any of it costs in hours. A register page does not record the message
-that was written three times, and a sheet does not record the five minutes spent finding the row. We have not
-claimed otherwise anywhere in this report, and §6.4 states plainly that no measurement of saved time was
-attempted.
+that was written three times, and a sheet does not record the five minutes spent finding the row. Nothing in this report claims otherwise; §6.4 records that no measurement of saved time was attempted.
 
-One count is deliberately absent from this section: how many activities a term holds, and how many
-requests were left unsigned at its close. Both figures exist on paper, neither is published, and a number
-invented to fill a sentence here would travel into the rest of the report and outlive the paper it came from.
+One count is missing from this section: how many activities a term holds, and how many requests were left
+unsigned at its close. Both figures exist on paper and neither is published, so neither is quoted here; a
+number made up for a sentence in Chapter 2 would travel into every chapter after it.
 The register pages in Appendix VIII carry the counts as they stand, and the sentence in §1.2 about what breaks
 each month is written from those pages rather than from an average.
 
@@ -306,8 +319,8 @@ record afterwards, so nothing in them answers what happened last month; ours kee
 ranking. Approval-workflow papers define the chain formally but say little about what the queue should show
 the person sitting in front of it; ours returns reasons with each decision because the desk asked for them.
 And the ERP literature measures adoption and cost, not explainability: a college that cannot reproduce a
-number is a college that will not defend it in an audit, which is why every score in this system is arithmetic
-that a person can re-run. What remains genuinely open, and is left as future work in §8.2, is the part we did
+number is a college that will not defend it in an audit, which is why every score in this system is arithmetic that a person
+can read. What remains genuinely open, and is left as future work in §8.2, is the part we did
 not build: a model that proposes a week's schedule while a deterministic checker holds the veto.
 
 [[PAGEBREAK]]
@@ -330,7 +343,7 @@ structure the final code kept, and the module numbers below are the ones §5.2 r
 9. Dashboards, analytics, search, settings, and the assistant screens that read from all of the above.
 
 The rule that holds them together is that the record is the source of truth and the message is a side effect
-of it. A reminder is a marker on the activity. An approval is a status change that also queues one message. A
+of it [35]. A reminder is a marker on the activity. An approval is a status change that also queues one message. A
 request that becomes a task keeps the link in both directions, so the notification saying a task was created
 for you is true.
 
@@ -341,7 +354,7 @@ for you is true.
 
 ##3.2 SYSTEM ARCHITECTURE
 
-The system has four layers, and one optional external service beside them.
+The system has four layers, and one optional external service beside them [36].
 
 The browser runs a React client with sixteen routed screens. Below it sit three contexts holding the signed-in
 profile, the notification feed and the optimistic updates. One fetch wrapper adds the bearer token, reads the
@@ -360,7 +373,7 @@ reports which persistence is live. A global error handler turns Google client er
 service-unavailable response, so a bad credential produces a sentence instead of a stack trace.
 
 The domain layer is where the arithmetic lives. Risk and ranking functions are shared between routes by direct
-import; the notification helper, the date normaliser and the scheduler jobs sit beside them. There is no
+import; the notification helper, the date normaliser and the scheduler jobs sit beside them [37]. There is no
 separate service layer, which is a reasonable shortcut at this size and a debt at a larger one.
 
 Persistence is Firestore with sixteen top-level collections, fifteen of them stores and the sixteenth a
@@ -428,8 +441,7 @@ Procedure for a decision on the approvals desk
   actions are checked against the requester's name, and a stranger is refused.
 
 <!--FILL:ch3-algs-->
-The four are restated in Table 3.1 with the file that carries them, because a reader who wants to check a
-sentence in this section should not have to search for the code.
+The four are restated in Table 3.1 with the file that carries them, so that a sentence in this section can be traced to a file without searching.
 
 [[TABLE Table 3.1 The four algorithms, where each one runs, and what it is called by | Algorithm | Where it is written | Who calls it | What it returns
 Algorithm 1, task risk | backend/app/api/v1/tasks.py, calculate_task_risk | the task list route, the dashboard route, the assistant's today route | a score, a band and one sentence per contributing rule
@@ -451,8 +463,8 @@ score of zero and the clamp that was added after review.
 
 The bands follow the rules rather than the other way about: above 70 is HIGH, above 40 is MEDIUM, and anything
 else is LOW, with the score clamped to the range 5 to 95 before the band is chosen. The seven rows of Table 6.4
-in §6.2 are the same function run on seven states, which is the honest way to show a model like this: not one
-worked example chosen to look good, but the whole set of states a task passes through.
+in §6.2 are the same function run on seven states. Showing all seven is more use than one worked example
+picked to look good.
 
 ##3.4 SYSTEM FLOWCHART
 
@@ -468,15 +480,15 @@ each other is in §5.1.3.
 ##3.5 ROLE AND PERMISSION RULE
 
 Ten roles exist on the server: ADMIN, PRINCIPAL, HOD, TEACHER, FACULTY, TA, STUDENT, STUDENT_REP,
-LAB_ASSISTANT and STAFF. The permission rule is an allow-list per route rather than a denial list. Writes to
+LAB_ASSISTANT and STAFF. The permission rule is an allow-list per route rather than a denial list [38], [39], [40]. Writes to
 activities, tasks, goals and milestones name the roles that may make them, and the check is a dependency that
-runs before the handler, so hiding a button in the client is a convenience and not the mechanism.
+runs before the handler, so hiding a button in the client is a convenience and not the mechanism [41].
 
 Reads are open to any active account, with three exceptions that are the substance of the design. The task
 list is narrowed to the caller unless the caller holds the desk role. Task requests are scoped to their
 requester for ordinary accounts. The notification feed is narrowed to the caller's own documents plus one
-shared channel addressed to the literal value department. The two approval queues differ on purpose: anyone
-active may raise a request, only the desk may decide one.
+shared channel addressed to the literal value department. The two approval queues are not the same queue:
+anyone active may raise a request, only the desk may decide one.
 
 The one exception to the allow-list is the cold start, and it exists because of a deadlock we hit in our own
 testing. An empty database has no active Head of Department, and only an active Head may approve anyone. So the
@@ -516,15 +528,14 @@ downloads a year to show a week. Status moves on a fixed rail, planned, ongoing,
 desk may move an activity back one step; the request and task rails are drawn together in Figure 5.10.
 
 The export is the part of this policy that is written against a document rather than against a product. Line
-folding follows RFC 5545: any line longer than seventy-five octets is broken with a carriage return, a line
+folding follows RFC 5545 [42]: any line longer than seventy-five octets is broken with a carriage return, a line
 feed and a single space. An all-day event's end date is the following day, because the specification treats it
 as exclusive and a strict client otherwise shows a zero-length event. Text is escaped by handling the backslash
-first, then the semicolon and the comma. The CSV writer quotes every cell and doubles embedded quotes, and its
+first, then the semicolon and the comma. The CSV writer quotes every cell and doubles embedded quotes [43], and its
 nine columns are the nine the screen shows.
 
 <!--FILL:ch3-dates-->
-Figure 3.5 draws the four shapes a date arrives in and the two possible outcomes, and Table 3.4 is the same
-table a reviewer can test by hand: each row is one call to the normaliser, and the result is what the calendar
+Figure 3.5 draws the four shapes a date arrives in and the two possible outcomes, and Table 3.4 is the same table, tested by hand: each row is one call to the normaliser, and the result is what the calendar
 then stores.
 
 [[FIGURE fc-dates.png | 3.5 | Flow chart of the one date normaliser both tiers call, in the order it tries | 470]]
@@ -539,7 +550,8 @@ anything unparseable | the last branch, which is also the only dangerous one | t
 
 ##3.7 RISK AND PRIORITY COMPUTATION
 
-Three screens rank things, and all three compute rather than generate. The task list carries the additive score
+Three screens rank things, and all three compute rather than generate. The fields it scores on are the ones the delay literature has measured on issue trackers and on project
+checkpoints: priority, remaining time, progress, and how much the person already holds [44], [45], [46]. The task list carries the additive score
 of Algorithm 1 with its reasons. The faculty dashboard returns today's list from Algorithm 2. The desk returns
 the action queue from Algorithm 3 and, over the pending approvals, a weighted order of the stored priority plus
 a waiting-time term, returning the top three with the sentence built from those two facts.
@@ -596,14 +608,14 @@ renamed or re-mailed account invalidates its live tokens. Uploaded files are wri
 the API host with the name prefixed by a generated identifier so two uploads cannot collide, and the
 file-list endpoint returns metadata rather than bytes.
 
-Two honest limits. No database security rules ship with the repository, so the deployment assumes the API is
-the only client: a leaked key or a permissive rule would expose data regardless of the role checks in §3.5. And
+Two limits are worth recording here. No database security rules ship with the repository, so the deployment
+assumes the API is the only client: a leaked key or a permissive rule would expose data regardless of the role
+checks in §3.5. And
 a credentials file was committed once during development; the current tree does not track it, but the secret it
 held has to be treated as public and replaced. Both are in §5.5 as lessons rather than in a footnote.
 <!--FILL:ch3-priv-->
-Figure 3.8 is the boundary the privacy section of an evaluation committee asks for, drawn as it is
-implemented: three columns of what leaves the deployment on purpose, what stays, and what never leaves because
-it is not collected.
+Figure 3.8 is the boundary an evaluation committee asks for, drawn as the code implements it: three columns,
+what leaves the deployment, what stays inside it, and what is never collected.
 
 [[FIGURE cf3-9-boundaries.png | 3.8 | What leaves the deployment, what stays inside it, and what is never collected at all | 430]]
 
@@ -645,8 +657,7 @@ Gemini API key | optional, 1.5 flash | Only for the summary rewrite and the open
 Two notes on those rows. Requirements are declared without pinned versions, so an install today can differ from
 the one used here; the exact resolution this report's numbers came from is recorded with the project, and the
 tests are written against behaviour rather than versions. The requirements file also lists passlib while the
-code imports bcrypt directly, which is harmless but is the kind of thing a reviewer notices, so it is stated
-rather than hidden.
+code imports bcrypt directly, which is harmless and is noted here.
 
 ##4.2 HARDWARE REQUIREMENT
 
@@ -665,8 +676,7 @@ The project has no special hardware requirement, which was itself a design const
 
 ##4.3 JUSTIFICATION OF TOOLS
 
-Each part of the stack was chosen for a reason a reviewer can test, and each choice has a cost that belongs in
-the same paragraph.
+Each part of the stack was chosen for a stated reason, and each choice has a cost that belongs in the same paragraph.
 
 React with TypeScript was chosen because sixteen screens share one grammar of state and props, and because the
 type checker catches the shape errors that a coordination tool produces constantly: a missing deadline, a
@@ -683,8 +693,8 @@ afternoon (§5.5).
 Firestore was chosen because there was no server to administer, because a document maps to our records without
 an object-relational layer, and because the free tier is real at this size. The cost is quantified in §2.1: at
 a million documents a range scan measured 66.7 seconds against 0.9 seconds in MySQL. Our collections hold
-hundreds of documents, so the scan is cheap today, and the honest reading is that the choice is safe at
-department scale and must be revisited before college scale.
+hundreds of documents, so the scan is cheap today; the choice holds at department scale and would have to be
+revisited before college scale.
 
 FullCalendar was chosen rather than written because a month grid with drag handling is a day of work to
 prototype and a semester to finish, and because its own CSS variables let it wear the rest of the interface.
@@ -807,13 +817,12 @@ never reach a browser, which is the point of drawing them.
 <!--FILL:ch5-inventory-->
 ###5.1.4 Module, Collection and Screen Inventory
 
-The design sections above describe behaviour; this subsection states what the behaviour is attached to, because
-a reviewer checking the repository should not have to count anything. Every number in the three tables below was
+The design sections above describe behaviour; this subsection states what the behaviour is attached to, counted from the repository rather than from the design notes. Every number in the three tables below was
 read off the tree and the generated interface description on 2026-11-29 by the script named in §6.2.
 
 [[FIGURE cf5-2-modules.png | 5.7 | The eighteen route modules under /api/v1, by operations exposed | 430]]
 
-[[TABLE Table 5.2 The sixteen collections, who writes each one and who reads it | Collection | Written by | Read by | Why it is separate
+[[TABLE Table 5.1 The sixteen collections, who writes each one and who reads it | Collection | Written by | Read by | Why it is separate
 users | auth.py on register; departments.py and join.py when a desk decides | nearly every route, through auth/lookup.py | the only place a role is recorded
 departments | departments.py | join.py, and any screen that names its own department | an invite code has to resolve before anyone belongs
 join_requests | auth.py at sign-up in hosted mode, join.py on submit | the desk queue, in three reads | a person may be waiting; that state cannot live on the profile
@@ -831,11 +840,11 @@ files | files.py | the download control | the same split, for the demo double
 settings | settings.py | the settings screen | one document per department
 test | test.py | the readiness endpoint | the connectivity probe, not a store ]]
 
-The last row is the one a reader may mistake for a mistake: `test` is not a store. It is the document the
+The last row needs a word, since `test` is not a store. It is the document the
 connectivity probe writes so that the readiness endpoint can say something true about the credentials, and the
 fifteen stores are the fifteen collections the client's wrapper knows about.
 
-[[TABLE Table 5.3 The sixteen routed screens, what guards them and what fills them | Route | Component | Guard in the client | The API modules it calls
+[[TABLE Table 5.2 The sixteen routed screens, what guards them and what fills them | Route | Component | Guard in the client | The API modules it calls
 / | HierSynLanding.tsx | public | none, it is a static page
 /login | Auth/Login.tsx | public | the auth context, which calls /auth/login
 /register | Auth/Register.tsx | public | authApi
@@ -867,8 +876,7 @@ does with it, and where the figure that shows it belongs.
 Every figure in this section is a flow chart or a diagram of something that is in the repository: a handler, a
 dependency, a route, a writer. Nothing here is a picture of a screen, because a picture of a screen would show
 one afternoon of one machine and would prove nothing about the code. Each drawing was laid out from the file
-named under it, one shape per step, and each label is the wording the source uses, so a reader who opens that
-file finds the same sequence. The photographs that belong in Chapter 6 are the ones that cannot be drawn: the
+named under it, one shape per step, and each label uses the wording the source uses. The photographs that belong in Chapter 6 are the ones that cannot be drawn: the
 paper the needs analysis was written from, and the export read back by another client.
 
 
@@ -880,8 +888,8 @@ then branches. Against a real project it creates the account in the identity ser
 PENDING until the desk approves a join request. In the in-memory mode it mints a local identifier and activates
 the account, and logs that it did so. A lookup helper handles the address in three forms, in order: exactly as
 typed, lower-cased, and then a scan of the collection comparing normalised values, so profiles written before
-the normalisation existed can still sign in. The two failure messages on sign-in are deliberately different, so
-that a person can tell an unknown address from a wrong password.
+the normalisation existed can still sign in. The two failure messages on sign-in are different, so that a
+person can tell an unknown address from a wrong password.
 
 The first department is claimed by whoever creates it, as §3.5 explains, and the screen hands back the
 eight-character invite code. A second account enters that code on the join screen; the desk sees the request in
@@ -889,9 +897,7 @@ its pending queue, and approving it writes the department on the profile, activa
 notification.
 
 [[FIGURE fc-signin.png | 5.8 | Flow chart of sign-in: what the server checks, and which of the two failures it answers with | 470]]
-[[NOTE Register screen with the role dropdown open, and beside it the sign-in screen holding the unknown-address message.]]
 [[FIGURE fc-join.png | 5.9 | Flow chart of starting a department, and of the first approval that makes it usable | 470]]
-[[NOTE The department screen holding the eight-character invite code, then the desk's pending-join queue with one request in it.]]
 
 ###5.2.2 Calendar of department activities
 
@@ -909,9 +915,7 @@ for CSV each have a case in §5.4.
 [[FIGURE fig3-state-machines.png | 5.10 | The three state machines the department runs on | 443]]
 
 [[FIGURE fc-activity.png | 5.11 | Flow chart of writing an activity to the department calendar, field by field | 470]]
-[[NOTE The activity modal mid-edit, with the date typed as 05 August 2026 in the field, the type, the responsible person, the venue and the four-stage status rail visible.]]
 [[FIGURE fc-calendar.png | 5.12 | Flow chart of the calendar screen: one array of rows, and where every figure on it comes from | 470]]
-[[NOTE The month view on a week with real activities, day rail at the left, one type filtered.]]
 
 ###5.2.3 Tasks, the risk score and the board
 
@@ -924,9 +928,7 @@ ages in the list without anything having to write to it.
 [[FIGURE fig5-risk-bands.png | 5.13 | The risk model drawn as score bands, with worked examples | 400]]
 
 [[FIGURE fc-task.png | 5.14 | Flow chart of a task, from assignment to closure, with the two queues it passes through | 470]]
-[[NOTE The task board as the desk sees it: all rows, the risk column readable.]]
 [[FIGURE fc-mywork.png | 5.15 | Flow chart of the listing route: what GET /tasks does with every row it hands back | 470]]
-[[NOTE The task list as one faculty member sees it, three rows, one expanded so the reason sentences can be read.]]
 
 ###5.2.4 Requests, approvals, comments and attachments
 
@@ -941,9 +943,7 @@ them; when the desk comments on a task, the assignee is told unless they were me
 documents holding the path of a file written under the uploads folder, with a generated prefix on the name.
 
 [[FIGURE fc-approval.png | 5.16 | Flow chart of the approvals desk: one queue, two outcomes, and no second message | 470]]
-[[NOTE The approvals desk with the pending items in order and one dialog open over it.]]
 [[FIGURE fc-request.png | 5.17 | Flow chart of a task request, and of the task that comes out of approving it | 470]]
-[[NOTE A request row and, beside it, the task created from it with the same title and assignee.]]
 
 ###5.2.5 Notifications and the reminder scheduler
 
@@ -955,31 +955,29 @@ starts and stops, plus a script for the manual run.
 [[FIGURE fig4-notification-flow.png | 5.18 | Fan-out and the two idempotence mechanisms | 443]]
 
 [[FIGURE fc-notify.png | 5.19 | Flow chart of how one message reaches one person, and of why it is not sent twice | 470]]
-[[NOTE The notifications page with one filter applied and the bell showing the unread count, plus the readiness endpoint in the browser.]]
 
 ###5.2.6 The assistant screens and where the model may speak
 
 Six routes live under the assistant prefix. Five of them read the database and compute: the dashboard summary
 branches on role and returns either the desk's action queue or the person's ranked list; the approval suggestion
 route weights the stored priority and adds a waiting-time term; the notification summary counts unread items and
-pulls the urgent ones; the report route returns a fixed template with a fresh timestamp, and we are explicit
-about that because calling it a model-written report would overstate the code.
+pulls the urgent ones; the report route returns a fixed template with a fresh timestamp, which is why §6.4
+lists it beside the computed figures and the placeholders.
 
 One route calls a model. The weekly calendar insights are computed first, and when a key is configured the
-resulting sentences are handed to Gemini with the instruction to advise using only those facts, under a twenty
+resulting sentences are handed to Gemini with the instruction to advise using only those facts [47], [48], under a twenty
 second timeout; any failure keeps the computed text, and the response carries a source field naming the path
 that produced it. The open question box passes the message to the model with no context attached and answers
 plainly that it is simulated when no key is set. The invariant is a test rather than an intention: all six
 routes return successfully with no key configured.
 
 [[FIGURE fc-ai.png | 5.20 | Flow chart of an assistant screen: compute first, phrase second, fall back always | 470]]
-[[NOTE The summary screen twice, once with a key in the environment and once without, so the source line differs.]]
 
 ###5.2.7 Dashboards, analytics, search and settings
 
 The dashboard counters are read from the collections, and each has a fallback for an empty database, which is
 what makes a fresh installation look inhabited. The faculty performance table computes, for each person, an
-on-time rate, a completion rate, the mean progress across open work and a workload balance score, then combines
+on-time rate, a completion rate, the mean progress across open work and a workload balance score [49], [50], then combines
 them as 0.35, 0.30, 0.20 and 0.15 of those four. The column for average completion time is returned empty on
 purpose, because completion is not timestamped and a number there would be invented.
 
@@ -988,15 +986,12 @@ suggestions, labelled in the code as a demo affordance. Settings holds four bool
 identifier, created lazily on first read; the routes that send messages do not consult them yet, which is listed
 as unfinished rather than described as a feature.
 
-[[FIGURE fc-analytics.png | 5.21 | Flow chart of faculty analytics: the four weighted terms, and the column left empty on purpose | 470]]
-[[NOTE The analytics table with the four computed columns and the empty completion-time column still in frame.]]
+[[FIGURE fc-analytics.png | 5.21 | Flow chart of faculty analytics: the four weighted terms and the column returned empty | 470]]
 
 ##5.3 SAMPLE CODE
 
-Seven extracts are given here because they are the places where the design is actually decided, and because
-a reader who wants to check §3.3 should read the code rather than my description of it. They are copied out of
-the project files as they stand, without reformatting, and the file with its line range is written above each
-one so that anyone can open the repository and see the same thing.
+Seven extracts are given here because they are the places where the design is actually decided, and because §3.3 is better read in the code than in this report. They are copied out of
+the project files as they stand, without reformatting, and the file with its line range is written above each one.
 
 [[SRCFILE backend/app/api/v1/tasks.py | calculate_task_risk | 26+18 | The risk model in full: the early return, the additive rules, then the clamp]]
 
@@ -1019,7 +1014,7 @@ one so that anyone can open the repository and see the same thing.
 
 Two suites ship with the code, one command each, and neither needs a cloud account, an API key or a network.
 
-[[TABLE Table 5.1 The automated checks that ship with the project | Asset | Cases | Asserts | What it establishes
+[[TABLE Table 5.3 The automated checks that ship with the project | Asset | Cases | Asserts | What it establishes
 tests/test_api_surface.py | 39 | 60 | readiness reporting, the endpoint count, paths that answer without a redirect, PUT bodies that survive, e-mail normalisation, the two distinct sign-in failures, the role gates, notification scoping, the duplicate guard, and the placeholder figures
 tests/test_workflows.py | 43 | 138 | desk-only activity writes, date normalisation for four input forms, the inverted-range refusal, field clearing, the seeded sample records, the three filters, reminders reaching the right account, approval round trips and idempotence, request-to-task conversion, assignment-scoped task lists, and five cases on the risk model including its floor, its cap and the workload term
 frontend/tests/calendar-utils.test.mjs | 9 | 46 | date parsing across formats, relative day wording, upcoming and overdue against status, double-booking detection, the exclusive all-day end date, escaping and folding in the export, and CSV quoting ]]
@@ -1044,7 +1039,7 @@ of the model's prose, because the model here only chooses words and the sentence
 before it is shown.
 
 <!--FILL:ch5-testing-->
-Figure 5.23 is the same three rows of Table 5.1 drawn to scale, so that the imbalance between the suites is
+Figure 5.23 is the same three rows of Table 5.3 drawn to scale, so that the imbalance between the suites is
 visible: the workflow file carries more than twice the assertions of the surface file, because it is the one
 that steps through states rather than checking that an endpoint answers.
 
@@ -1057,9 +1052,7 @@ frontend/tests/calendar-utils.test.mjs | 9 named cases | toISODate accepts ISO a
 
 The 91 collected cases rest on 76 named
 functions: the difference is parametrisation, the two path groups in the surface file and the four-collection
-loop in the workflow file each running once per path. That is stated because a reader counting names in the
-table will otherwise find fewer than the 91 the runner reports, and because
-`python -m pytest -q --collect-only` prints the same list, so anyone can point at a name in it and read it.
+loop in the workflow file each running once per path. The two counts differ for that reason alone, and `python -m pytest -q --collect-only` prints the collected list.
 
 ##5.5 ISSUES AND FIXES
 
@@ -1106,9 +1099,8 @@ Goals, comments, attachments | yes | §5.2.4 and §5.2.7; the milestone user int
 Dashboards, analytics, assistant | yes | §5.2.6 and §5.2.7, six routes with no key configured ]]
 
 <!--FILL:ch6-ops-->
-Table 6.2 is the whole documented surface, because a claim about breadth is easy to make and cheap to check
-when it is written out. It is the interface description of the running application, transcribed on 2026-11-29;
-a reader can open `GET /openapi.json` or `/docs` and mark the same cells.
+Table 6.2 is the whole documented surface, since a claim about breadth means nothing until it is written out. It is the interface description of the running application, transcribed on
+2026-11-29; the same list is open to anyone who starts the server and asks for `GET /openapi.json`.
 
 [[TABLE Table 6.2 Every path under /api/v1 and the operations it answers, as the running application reports them | Path | GET | POST | PUT | PATCH | DELETE
 /ai/approval-suggestions | • | - | - | - | -
@@ -1176,8 +1168,8 @@ a reader can open `GET /openapi.json` or `/docs` and mark the same cells.
 
 Thirty-five of the operations are reads and 21 are writes, which is the shape a coordination
 tool has when most of its work is showing somebody a filtered list and a small part of it is changing a record.
-The asymmetry is also the reason the verification in this chapter is mostly about reads: a wrong read is a
-wrong screen, and a wrong write is a wrong department.
+The asymmetry is also why the verification in this chapter is mostly about reads: a wrong read is a wrong
+screen, and a wrong write is a wrong department.
 
 [[FIGURE cf6-1-operations.png | 6.1 | The eighteen modules by operations exposed, drawn from the same count | 430]]
 
@@ -1203,8 +1195,8 @@ handed over, one spread per shot. Caption: Figure 6.4 The department's papers be
 
 ##6.2 VERIFICATION RESULTS
 
-Two numbers are worth restating because they are the only ones a reader can reproduce without our machines:
-ninety-one automated cases and two hundred and forty-four assertions, all passing offline, and thirty-five read
+Two numbers can be reproduced on any laptop without our machines: ninety-one automated cases and two hundred
+and forty-four assertions, all passing offline, and thirty-five read
 operations answered by `backend/scripts/api_surface_sweep.py` with no server error. The interface description generated from the routes is what the
 eighty-three-operation count comes from, and the readiness endpoint states which storage is live, so both
 claims are readable without the source.
@@ -1267,15 +1259,67 @@ completed | 0 | LOW | Task is already completed or awaiting approval. ]]
 
 Those seven rows are the output of `calculate_task_risk` as it stands in the repository, on the day of the
 measurement, which is why two of them are identical even though the states are not: the clamp at 95 flattens
-the worst case, and the floor at 5 flattens the best. That flattening is the trade §3.3 accepts in order to
-never show a zero, and seeing it twice in one table is more honest than a worked example that lands in the
-middle of the range.
+the worst case, and the floor at 5 flattens the best. The floor is the price of never showing a zero, and it
+shows twice in this table rather than being hidden in a single worked example.
 
 [[FIGURE cf6-4-risk.png | 6.9 | The seven states of Table 6.4, drawn on the scale the function returns | 430]]
 
+###6.2.1 The same day, over the whole application
+
+The sweep above reads. A coordination system is mostly writes, so the rest of the application was run against
+the live routes on the same day, on the same machine, by a script in the repository at
+`backend/scripts/e2e_run.py`. It starts the application in its in-memory mode, registers four accounts through
+the registration route - a head of department, two faculty and a student representative - and then drives the
+twelve areas a term touches: signing in, joining a department, the task rail and its approvals, task requests,
+the calendar, the assistant screens, notifications and search, goals and comments and files, settings and the
+staff list, and the reports. Each call goes through the same ASGI application the browser reaches, with a real
+bearer token, and each check asserts a status code and a property of the body rather than only that nothing
+threw. All 108 checks passed on the run reported here, and the script writes the per-check log beside it.
+
+[[TABLE Table 6.5 The scripted run over the running application, area by area | Area | Checks | Passing | What the area was there to show
+Authentication | 13 | 13 | four accounts made through the real route, a duplicate address refused, a forged token refused, a wrong password answered the same way as an unknown address
+Onboarding | 9 | 9 | the invite code, the queue the desk sees, the approval that activates the profile and the one message that follows it
+Access control | 5 | 5 | a faculty account refused on each of the four desk-only writes, and on the delete of an activity it did not create
+Task lifecycle | 22 | 22 | the rail from Pending to Awaiting Approval, the rejection that keeps the comment, the resubmission that returns to the same place, and the score attached to every row on read
+Requests | 7 | 7 | a request raised by anyone and converted into a real task by the desk, with the fields carried across
+Approvals desk | 7 | 7 | the decision, the second decision that changes nothing, the annotation and the withdrawal
+Calendar | 8 | 8 | a date typed as words, an inverted time range refused, reads open to everyone, writes to the desk, and the reminder that reaches the named person
+Assistant and reports | 5 | 5 | the four computed screens and the one that may call a model, each answering with a key absent
+Notifications and search | 5 | 5 | the personal feed, the shared channel, the mark-all that covers both, and the one search route over three collections
+Goals, comments, files | 13 | 13 | the desk's goals with their milestones, the thread a stranger cannot post into, and an upload that stores and lists
+Settings, employees, reports | 9 | 9 | the four flags of one account, the staff list, the counters and the export route
+Assistant, no key | 5 | 5 | the six assistant routes run in the state a visiting department would find them in
+the twelve areas, in the order the script runs them | 108 | 108 | one in-memory store, no key, no second machine ]]
+
+Two observations from that run matter more than the count. The first is where the time goes: across
+106 timed calls the median was 5.3 ms, and the whole of the tail sits on the four
+authentication calls, which took a median of 274.8 ms because sign-in hashes a password with
+bcrypt. Data-side calls - the reads, the writes, the scoring, the assistant - had a median of
+5.3 ms and a slowest of 33.1 ms, and none of them touched a network. That is the
+cost of the application code, which is the only cost this project can report; the database round trip is not in
+it, and §6.4 says what that leaves out.
+
+The second is the risk function walked over its input space rather than over chosen examples. The script called
+the shipped `calculate_task_risk` on 828 combinations: thirteen deadline offsets from ten days past
+to twelve days ahead, six progress values, three priorities and two workloads. Scores ran from 5 to
+95 - the clamp held at both ends - and the bands came out 468 HIGH,
+114 MEDIUM and 246 LOW. Read one offset at a time, a score
+never rises as the deadline moves further away: 0 violations across every fixed
+progress, priority and workload. A completed task dated ten days in the past returned
+0, which is the early return rather than a small number, and that is the case the
+floor at 5 must not reach.
+
+The run turned up three things that were not in the description of the design, and they are recorded here
+rather than left out. A self-registered account arrives with its status set to ACTIVE in the in-memory mode, so
+the approval gate does less work there than the interface implies. The staff list answers for any signed-in
+account, not only for the desk, while every write beside it checks the role. And the file download route returns
+the record it stored rather than the bytes it stored, so an attachment can be named and listed but not fetched
+back. None of the three changes what Chapter 5 claims. Items 4 and 6 of §8.2 are where they are
+taken up.
+
 ##6.3 COST AND DEPLOYMENT
 
-The deployment is deliberately boring, and the cost follows from it. The client is a static build. The server is
+The deployment is a plain one, and the cost follows from it. The client is a static build. The server is
 one Python process. The database is a Firestore instance on the no-cost tier, and at the size the department
 actually generates, a few hundred activities and tasks a year for about twenty accounts, the reads and writes
 stay inside the free allowance with room to spare. There is no licence attached to a user and no per-seat
@@ -1284,7 +1328,7 @@ invoice, which is the property that makes it plausible a department keeps runnin
 Two costs do exist and should be named. The first is time: the reminder sweep keeps the collection read whole,
 so the monthly operation count grows with the size of the calendar rather than with the number of things that
 changed, and a department that logs everything would eventually pay for listings. The second is human: the
-system needs one person to keep the calendar honest, and the reason the department feed is written by the same
+system needs one person to keep the calendar up to date, and the reason the department feed is written by the same
 actions that create the records is that a second list to maintain was certain to rot.
 
 What the project does not need is also a result. No beacons, no mobile application, no paid model subscription,
@@ -1292,16 +1336,15 @@ no server to patch, and no key at all for a demonstration: with the storage doub
 application runs on a laptop with the network off, which the readiness endpoint states on its face.
 
 <!--FILL:ch6-proc-->
-[[FIGURE fc-verify.png | 6.10 | Flow chart of the verification a reviewer can repeat, in four steps | 470]]
-[[TABLE Table 6.5 What the three suites cost to run, measured in the same session as Table 6.3 | Asset | Cases | Assertions | Seconds | All passing
+[[FIGURE fc-verify.png | 6.10 | Flow chart of the verification procedure, in four steps | 470]]
+[[TABLE Table 6.6 What the three suites cost to run, measured in the same session as Table 6.3 | Asset | Cases | Assertions | Seconds | All passing
 backend/tests/test_api_surface.py | 39 | 60 | 6.13 | 39 of 39
 backend/tests/test_workflows.py | 43 | 138 | 3.83 | 43 of 43
 frontend/tests/calendar-utils.test.mjs | 9 | 46 | 0.16 | 9 of 9
 all three, in the order above | 91 | 244 | 10.12 | yes ]]
 
-Six seconds is the number to keep in mind while reading Chapter 5's claims. Nothing in this project asks a
-reviewer for a cloud project, a key, a browser or a second machine, and the timings in Table 6.3 were taken in
-the same conditions as these, which is both why they are so small and why they cannot be read as a production
+Ten seconds for all three, run one after another, is the number to keep in mind while reading
+Chapter 5's claims. No part of this project needs a cloud project, a key, a browser or a second machine, and the timings in Table 6.3 were taken under the same conditions as these, which is both why they are so small and why they cannot be read as a production
 latency.
 
 ##6.4 DISCUSSION AND VALIDITY
@@ -1310,8 +1353,7 @@ Four figures shown in the interface are literals in the response builders: a pro
 dashboard, an efficiency percentage on the summary, the same productivity figure again under analytics, and a
 fixed greeting that does not know the time of day. They are useful in a demonstration and they are not
 measurements. We kept them, because removing them would leave a client expecting a field that shows nothing, and
-we labelled each one in the code, pinned it with a test, and wrote it here. A reviewer who checks those figures
-against the data will find that they do not move, and this is where that is explained rather than discovered.
+we labelled each one in the code, pinned it with a test, and wrote it here. Those four figures do not move when the records change; each one is labelled a placeholder in the code that returns it.
 
 The open limits, with their cost. Some records point at people by display name rather than identifier, the
 responsible person on an activity and the requester on an approval among them; two accounts with the same name
@@ -1327,8 +1369,8 @@ mattered more than the dashboards: three people said they trust only a schedule 
 calendar, and the file answers that. Notification volume was a complaint until the deduplication and the marker
 existed, which is the same finding the occupational-health experiment in §2.1 predicts.
 <!--FILL:ch6-valid-->
-[[TABLE Table 6.6 What this project measured, and what it deliberately did not | A claim a reader might expect | Was it measured | What exists instead
-The system saves a department hours | no | no study was run, and no such sentence appears here
+[[TABLE Table 6.7 What this project measured, and what it did not | A claim of this kind | Was it measured | What exists instead
+The system saves a department hours | no | no study was run, and no such sentence appears in this report
 The department's week was in fact disorganised | yes, documentarily | §2.4, read off the register, the sheet and the note forms in Appendix VIII
 The interface is as wide as Chapter 5 says | yes | Table 6.2, transcribed from the generated interface description
 Every documented read answers | yes | Table 6.3 and the sweep script, which fails the build on a 5xx
@@ -1337,9 +1379,7 @@ The behaviour that broke stays fixed | yes | Table 5.4, the named cases in the t
 The system scales to a college | no | the Firestore scan figures in §2.1, quoted, and the limit stated in §6.4
 The model's prose is good | no | the model is one route, optional, and its output is read by a person first ]]
 
-The pattern in that table is the one we would defend in a viva: measurement where a reader can repeat it in an
-afternoon, and a plain absence where a measurement would have needed a term's cooperation from a department
-that was kind enough to let us build this at all.
+The rule behind that table is easy to state. Where a measurement was cheap to make, we made it. Where it needed a term of cooperation from the department, the row was left empty instead of filled in.
 
 
 [[PAGEBREAK]]
@@ -1372,12 +1412,12 @@ identifier. Nothing here measures benefit: the analytics figures are computed fr
 hand, so garbage in remains fully available.
 
 <!--FILL:ch7-table-->
-[[TABLE Table 7.1 Each advantage in §7.1, and the thing in the repository that makes it an advantage rather than an intention | Advantage | Where it comes from | What a reader can check
+[[TABLE Table 7.1 Each advantage in §7.1, and the thing in the repository that makes it an advantage rather than an intention | Advantage | Where it comes from | What can be checked
 One place, instead of three | events, tasks, approvals and notifications in one store | sixteen collections, eighteen modules, one client
 A score you can argue with | Algorithm 1, computed on read | Table 6.4, or the function itself
 Nothing is lost when a person leaves | records belong to a department, not to a chat thread | the activity log and the approval timestamps
 The desk sees a queue, not a pile | waiting time as the ordering key, with the reason attached | the assistant's suggestion route, tested in the workflow suite
-It works in a room with no internet | the in-memory double, no key, no cloud project | GET /api/v1/health, and the two commands in §5.4
+It works in a room with no internet | the in-memory double, no key, no cloud project | GET /health, and the two commands in §5.4
 An outsider can start it | one seed account, one department, no administrator needed | §3.5 and the cold-start cases
 The calendar is not a dead end | an export that satisfies RFC 5545 rather than one product | the nine cases in the utility suite
 A reminder that cannot repeat itself | a marker on the record, not a log of sends | Figure 3.7 and the sweep's third case ]]
@@ -1428,17 +1468,16 @@ accepted in a draft; a table of invented numbers is not.
 We set out to replace a chat group, a spreadsheet and a tray of paper notes with one system that a small
 department could run without money or an administrator, and that is what exists now: eighteen route modules,
 eighty-three operations, sixteen collections, sixteen screens, a calendar that accepts what people type and
-exports what other software expects, two approval queues that behave differently on purpose, and a reminder
+exports what other software expects, two approval queues that behave differently, and a reminder
 engine that cannot repeat itself.
 
 The design decision we would defend hardest is the one that made the project look modest: computing the
 intelligence instead of generating it. The risk score, the ranked lists and the queue ordering are arithmetic a
-person can read, test and dispute, and the model is confined to wording a summary, in one place, only when it is
-configured. That choice made the verification honest as a side effect, because ninety-one cases and
-two hundred and forty-four assertions now ship with the code and run on any laptop without credentials, so the
-claims in Chapter 6 can be re-run rather than trusted.
+person can read, test and dispute, and the model is confined to wording a summary, in one place, only when a
+key is present. Ninety-one cases and two hundred and forty-four assertions ship with the code and run on any
+laptop without credentials, and nothing in Chapter 6 rests on anything else.
 
-The second decision worth recording is the one about admitting what is not measured. This report says plainly
+The second decision worth recording is the one about admitting what is not measured. This report says
 that four dashboard figures are placeholders, that the storage choice was not tested at scale, and that no study
 was run on whether the system saves a department time. Those admissions cost the report a few impressive
 sentences and bought the rest of it credibility.
@@ -1460,12 +1499,13 @@ Ranked by what they cost against what they buy, the next eight changes are these
    to guess when a name matches more than one account.
 3. Choose one vocabulary for status and priority, make the routes use the enumerations or delete them, and fix
    the seeded data so that an item awaiting approval reaches the desk's queue.
-4. Replace the placeholder figures with measurements or remove them, and make the report export produce a real
-   file instead of a link to one.
+4. Replace the placeholder figures with measurements or remove them, make the report export produce a real
+   file instead of a link to one, and have the attachment route return the bytes behind the record it names.
 5. Honour the four notification preferences in the message helper, and give the shared department channel
    per-person read state.
-6. Refuse privileged roles at self-registration, stop creating accounts on a shared default password, and refuse
-   to start with the built-in secret key outside demo mode.
+6. Refuse privileged roles at self-registration, require a desk role to read the staff list instead of any valid
+   token, stop creating accounts on a shared default password, and refuse to start with the built-in secret
+   key outside demo mode.
 7. Add pagination and the two composite indexes the queries want, and publish database security rules with the
    deployment so the API is not the only door.
 8. Only then let a model propose rather than phrase: a draft week's schedule or a task breakdown, with the
@@ -1479,12 +1519,11 @@ Names to identifiers | a migration of every record that points at a person | it 
 One vocabulary for status | a decision by the guide and the desk together | the enumerations exist in the model file and no route uses them
 Real report files | storage that can hold a generated artefact | the demo double keeps bytes on disk, which is not a report service
 Notification preferences | an outbox, or a mail credential | both cost money or a server, and neither is in scope for a department demo
-Refuse privileged self-registration | a policy from the office on who may create a desk account | the mechanism is ready, the rule is not ours to invent
+Privilege rules at registration and on the staff list | a policy from the office on who may create a desk account | the mechanism is ready, the rule is not ours to invent
 Pagination and indexes | a dataset big enough to feel it | at a few hundred documents the whole-collection read is not yet a problem worth a rewrite
 A model that proposes | the audit trail, plus a checker with the veto | the trail is here; the checker would be a second project ]]
 
-The table is worth keeping in the bound copy because it is the honest version of a future-scope chapter: each of
-those eight is a sentence away from being claimed as done, and each one is not done for a reason that a reader
-can check in the repository.
+Each of those eight items is one sentence away from being written up as done. None of them is done, and the
+reason for each can be checked in the repository.
 
 [[PAGEBREAK]]

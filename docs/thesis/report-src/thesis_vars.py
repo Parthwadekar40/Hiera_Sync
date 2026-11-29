@@ -342,7 +342,7 @@ V = {
                    "the dist folder itself when one exists.",
                    "Open http://localhost:5173 (or the server\u2019s address) and register the first "
                    "account, which becomes the desk."]),
-            ("p", "Two checks are worth running before a review: GET /api/v1/health, which states which "
+            ("p", "Two checks are worth running before a review: GET /health, which states which "
                   "storage is live, and the test suites, backend pytest and the client\u2019s node "
                   "test, which need no credentials and no network."),
         ]),
@@ -459,79 +459,68 @@ V = {
     # ----------------------------------------------------------- references
     "references": {
         "Papers": [
-            "López-Galisteo, A. J., “Optimizing University Administrative Services with Generative AI”, "
-            "Information, 17(6):587, 2026.",
-            "Albalawi, O. H., “Smart Innovation Hub: An AI-Enabled Information System for Higher Education”, "
-            "Information, 17(6):588, 2026.",
-            "Song, J., Ashktorab, Z., Malone, T. W., “Togedule: Scheduling Meetings with Large Language "
-            "Models and Adaptive Representations of Group Availability”, Proceedings of the ACM on "
-            "Human-Computer Interaction, 9(4:CSCW2), 2025. https://doi.org/10.1145/3757513",
-            "Pampattiwar, K., Adiyodi, A., Agrahara, M., Gamnani, P., “ScheduleMe: A Multi-Agent System for "
-            "Calendar Management”, PACLIC 2025. https://aclanthology.org/2025.paclic-1.27/",
-            "Emu, M., Ahmed, T., Choudhury, S., “Automated Scheduling for Thematic Coherence in "
-            "Conferences”, AIware 2024. https://doi.org/10.1145/3664646.3665085",
-            "Pallagani, V., et al., “On the Prospects of Incorporating Large Language Models in Automated "
-            "Planning and Scheduling”, ICAPS 2024 Extension. https://arxiv.org/abs/2401.02500",
-            "Velásquez-Angamarca, V., et al., “A Formal Document Approval Workflow for Business Process in "
-            "Higher Education Institutions”, Lecture Notes in Networks and Systems, Springer, 2026. "
-            "https://doi.org/10.1007/978-3-032-12879-9_8",
-            "Naik, S., Gururaja, S., “Machine Learning-Based Prediction System for Optimized Faculty Exam "
-            "Duty Allocation”, International Journal of Engineering Research & Technology, 14(01), 2026.",
-            "Guerreiro, R., Santos, G., Santos, A. S., Tereso, A. P., “Allocation Model for Workload "
-            "Balance: A Case Study”, in Networks and Information Systems, Springer, 2025. "
-            "https://doi.org/10.1007/978-3-031-78934-2_10",
-            "Ohly, S., Bastin, L., “Effects of task interruptions caused by notifications on performance "
-            "and strain”, Journal of Occupational Health, 65(1):e12408, 2023. "
-            "https://doi.org/10.1002/1348-9585.12408",
-            "“Institutional approaches to generative AI management in higher education: a systematic "
-            "review”, Frontiers in Education, 2026. https://doi.org/10.3389/feduc.2026.1814426",
-            "“System Usability Scale in Information System Application Development: A Systematic Mapping "
-            "Study”, International Journal of Advances in Technology and Interdisciplinary Sciences, 2(2), "
-            "2025. https://doi.org/10.57152/ijatis.v2i2.2275",
-            "Irawan, Y., Suryani, F. B., Wanabuliandari, S., Muzid, S. A., “SUS Model in Evaluating "
-            "Internal Quality Audit Systems at Higher Education”, JAIC, 9(2):511–516, 2025. "
-            "https://doi.org/10.30871/jaic.v9i2.9210",
-            "“Evaluation of NoSQL in the Energy Marketplace with GraphQL Optimization: A Comparative "
-            "Study”, 2024. https://arxiv.org/abs/2403.04935",
-            "“Securing Academic Social Platforms: Implementing Role-Based Access Control (RBAC) in "
-            "University-Based Digital Systems”, International Journal for Research in Trends and "
-            "Innovations, 10(5), 2025.",
-            "“Academic Affairs Management System for Educational Institutions Using MERN Stack (AAMS)”, "
-            "International Journal of Creative Research Thoughts, 13(10), 2025.",
-            "“Design and Development of College ERP Using Agile and Real-Time Data Analytics”, IEEE "
-            "International Conference on ICT in Business Industry & Government (ICTBIG), 2024.",
-            "Juatchon, M. R. V., Nacino, J. Z., “Optimizing Budget Request Flow Through WU-P Automate”, "
-            "International Journal of Advances in Engineering, Management and Science, 11(2), 2025.",
-            "Kulkarni, A., Deshpande, N., “Workflow Automation in Academic Administration: A Case "
-            "Study of Document Movement in Universities”, International Journal of Engineering Trends and "
-            "Technology, 71(9), 2023.",
-            "Google Cloud, “Firestore: The NoSQL Serverless Database for Mobile, Desktop and Web "
-            "Applications”, product paper, 2024.",
+            "Academic Affairs Management System (AAMS) for Educational Institutions Using MERN Stack, International Journal of Creative Research Thoughts, vol. 13, no. 10, Dec. 2025.",
+            "V. Velasquez-Angamarca and D. Arce-Cuesta, A Formal Document Approval Workflow for Business Process in Higher Education Institutions, in Lecture Notes in Networks and Systems, vol. 1747, Springer, 2026, doi: 10.1007/978-3-032-12879-9_8.",
+            "M. R. V. Juatchon and J. Z. Nacino, Optimizing Budget Request Flow Through WU-P Automate: Developing an Efficient Tracking and Approval System, International Journal of Advances in Engineering, Management and Science, vol. 11, no. 2, 2025.",
+            "O. Wijerathne, A. Nimasha and D. Fernando, ScheduleMe: Multi-Agent Calendar Assistant, in PACLIC 2025, arXiv:2509.25693.",
+            "J. Song, Z. Ashktorab and T. W. Malone, Togedule: Scheduling Meetings with Large Language Models and Adaptive Representations of Group Availability, Proceedings of the ACM on Human-Computer Interaction, vol. 9, no. CSCW2, 2025, doi: 10.1145/3757513.",
+            "M. Emu, T. Ahmed and S. Choudhury, Automated Scheduling for Thematic Coherence in Conferences, in ACM AIware 2024, doi: 10.1145/3664646.3665085.",
+            "V. Pallagani, B. C. Muppasani, K. Roy et al., On the Prospects of Incorporating Large Language Models in Automated Planning and Scheduling, in ICAPS 2024, arXiv:2401.02500.",
+            "S. Ohly and L. Bastin, Effects of Task Interruptions Caused by Notifications from Communication Applications on Strain and Performance, Journal of Occupational Health, vol. 65, no. 1, art. e12408, 2023, doi: 10.1002/1348-9585.12408.",
+            "C. Laurence et al., The Effect of WhatsApp-Based Reminders on Enhancing Knowledge and Adherence to Weekly Iron-Folic Acid Supplementation Among Adolescent Girls in Maluku, Indonesia, Frontiers in Digital Health, vol. 7, art. 1542006, 2025, doi: 10.3389/fdgth.2025.1542006.",
+            "A. R. Harun, Stanislaus, K. P. D. Rachmad and O. Bernadi, Pengaruh Reminder WhatsApp terhadap Kepatuhan Kontrol Pasien di Rumah Sakit Swasta, Jurnal Manajemen Bisnis dan Inovasi, Apr. 2026.",
+            "A. L. Joseph, E. M. Borycki and A. W. Kushniruk, Alert Fatigue and Errors Caused by Technology: A Scoping Review and Introduction to the Flow of Cognitive Processing Model, Knowledge Management and E-Learning, vol. 13, no. 4, pp. 500-521, 2021, doi: 10.34105/j.kmel.2021.13.027.",
+            "A. Y. Khanday, M. Muqeet and Z. Syed, Alert Fatigue and Smartphone Notifications: A Mixed-Methods Study of Attention Disruption and Mental Well-Being Among University Students, Asian Journal of Education and Social Studies, vol. 51, no. 12, pp. 988-999, Dec. 2025, doi: 10.9734/ajess/2025/v51i122743.",
+            "F. Doshi-Velez and B. Kim, Towards a Rigorous Science of Interpretable Machine Learning, arXiv:1702.08608, 2017.",
+            "S. Kabir, M. S. Hossain and K. Andersson, “A Review of Explainable Artificial Intelligence from the Perspectives of Challenges and Opportunities”, Algorithms, 18(9):556, 2025.",
+            "O. J. Alkhatib, M. E. Siddique, M. Q. Qureshi, S. Elsetouhy and F. E. Alessi Longa, Explainable AI for Automated Assessment: Improving Transparency and Trust in Computer-Assisted Grading Systems, Annual Methodological Archive Research Review, vol. 3, no. 11, 2025, doi: 10.63075/qp2e4m49.",
+            "M. A. Munim and M. J. I. Mony, Design of a Fair and Scalable Course Allocation Framework for University Faculty, International Journal of Computer Applications, vol. 187, no. 13, pp. 9-15, Jun. 2025, doi: 10.5120/ijca2025925077.",
+            "Google Research, Firestore: The NoSQL Serverless Database for the Application Developer, industry paper, ACM SIGMOD, 2023.",
+            "Evaluation of NoSQL in the Energy Marketplace with GraphQL Optimization: A Comparative Study, arXiv:2403.04935, 2024.",
+            "A. J. Lopez-Galisteo, Optimizing University Administrative Services with Generative AI: Evidence from Email Inquiry Reduction and Assistant Performance, Information, vol. 17, no. 6, art. 587, 2026, doi: 10.3390/info17060587.",
+            "O. H. Albalawi, Smart Innovation Hub: An AI-Enabled Information System for Challenge-Based Innovation and Capstone Project Matching in Higher Education, Information, vol. 17, no. 6, art. 588, 2026, doi: 10.3390/info17060588.",
+            "System Usability Scale in Information System Application Development: A Systematic Mapping Study, International Journal of Advances in Technology and Interdisciplinary Sciences, vol. 2, no. 2, 2025, doi: 10.57152/ijatis.v2i2.2275.",
+            "Y. Irawan, F. B. Suryani, S. Wanabuliandari and S. A. Muzid, System Usability Scale Model in Evaluating Internal Quality Audit Systems for Accreditation Process Optimization, Journal of Artificial Intelligence and Cybernetics, vol. 9, no. 2, pp. 511-516, 2025, doi: 10.30871/jaic.v9i2.9210.",
+            "Institutional Approaches to Generative AI Management in Higher Education: A Systematic Review, Frontiers in Education, 2026, doi: 10.3389/feduc.2026.1814426.",
+            "Z. Ji, N. Lee, F. Frieske et al., Survey of Hallucination in Natural Language Generation, ACM Computing Surveys, vol. 55, no. 12, art. 248, 2023, doi: 10.1145/3571730.",
+            "L. Huang, W. Yu, W. Ma et al., A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions, arXiv:2311.05232, 2023.",
+            "K. Shelke, Y. Khan and A. S. Kapse, Student Management System: A Web-Based Solution for Academic Administration, 2025.",
+            "I. Eweoya, A. O. Agbeyangi and J. M. Lukose, Streamlining Student Clearance in Higher Education: A Web-Based Solution, 2025.",
+            "A. Adamu, Online Clearance System, FUDMA Journal of Sciences, vol. 6, no. 2, pp. 283-291, Apr. 2022, doi: 10.33003/fjs-2022-0602-1756.",
+            "A. Bakode, P. Gupta, A. Shrivastava, A. Goutam and N. K. Rathore, Web Based Institute Complain Management System, International Journal of Multidisciplinary Research, vol. 8, no. 3, 2026.",
+            "A. Kulkarni and N. Deshpande, “Workflow Automation in Academic Administration: A Case Study of Document Movement in Universities”, International Journal of Creative Research Thoughts, 13(6), 2025.",
+            "Design and Development of College ERP Using Agile and Real-Time Data Analytics, in Proc. IEEE International Conference on ICT in Business, Industry & Government (ICBIC), 2024.",
+            "A. Pardeshi, P. Bari and L. Patil, Smart Campus Management System Using Modern Web and Networking Technologies, International Journal of Engineering Research and Technology, vol. 15, no. 2, 2026, doi: 10.5281/zenodo.18815064.",
+            "K. Tibole, N. Tidke, S. Nirmal, T. Tagde, K. Nasre and C. Chantare, College Task Management System for Web Technologies, International Journal of Research in Applied Science and Engineering Technology, 2026, doi: 10.22214/ijraset.2026.77796.",
+            "I. Eweoya, A. O. Agbeyangi and J. M. Lukose, TaskHive: A Web-Based Academic Project Management System for Higher Education, 2025.",
+            "M. Fowler, “Patterns of Enterprise Application Architecture”, Addison-Wesley, 2002.",
+            "L. Bass, P. Clements and R. Kazman, “Software Architecture in Practice”, 4th ed., Addison-Wesley, 2021.",
+            "S. Krug, “Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability”, 3rd ed., New Riders, 2014.",
+            "R. S. Sandhu, E. J. Coyne, H. L. Feinstein and C. E. Youman, Role-Based Access Control Models, IEEE Computer, vol. 29, no. 2, pp. 38-47, Feb. 1996, doi: 10.1109/2.485845.",
+            "D. Ferraiolo and D. Kuhn, Role-Based Access Controls, in Proc. 15th National Computer Security Conference, Baltimore, MD, USA, 1992, pp. 554-563.",
+            "D. Ferraiolo, R. Sandhu, S. Gavrila, D. R. Kuhn and R. Chandramouli, Proposed NIST Standard for Role-Based Access Control, ACM Transactions on Information and System Security, vol. 4, no. 3, pp. 224-274, Aug. 2001, doi: 10.1145/501978.501980.",
+            "Securing Academic Social Platforms: Implementing Role-Based Access Control (RBAC) in University-Based Digital Systems, International Journal for Research in Trends and Innovations, vol. 10, no. 5, May 2025.",
+            "Internet Calendaring and Scheduling Core Object Specification (iCalendar), RFC 5545, IETF, 2009.",
+            "Common Format and MIME Type for Comma-Separated Values (CSV) Files, RFC 4180, IETF, 2005.",
+            "M. Choetkiertikul, H. K. Dam, T. Tran and A. Ghose, Predicting Delays in Software Projects Using Networked Classification, in Proc. 30th IEEE/ACM International Conference on Automated Software Engineering, Lincoln, NE, USA, 2015, pp. 353-364, doi: 10.1109/ASE.2015.55.",
+            "A. Albychev, A. Chervyakov, N. Gazanova, D. Ilin and E. Nikulchev, Machine Learning Methods for Deadline Missing Prediction Using National Project Checkpoint Data, in Intelligent Systems, Springer, 2026, pp. 250-258, doi: 10.1007/978-3-032-04761-8_19.",
+            "P. Sahu, D. K. Bera, P. K. Parhi, M. Kandpal and R. R. Thakur, AI-Powered Delay Risk Prediction in Construction Projects: Leveraging Machine Learning, Deep Learning and Hybrid Models, International Journal of Construction Management, 2026, doi: 10.1080/15623599.2026.2619678.",
+            "P. Lewis, E. Perez, A. Piktus et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, in Advances in Neural Information Processing Systems 33, 2020, pp. 9459-9474.",
+            "S. Wu, Q. Liu, J. Liu et al., Retrieval-Augmented Generation for Natural Language Processing: A Survey, arXiv:2407.13193, 2024.",
+            "R. Guerreiro, G. Santos, A. S. Santos and A. P. Tereso, Allocation Model for Workload Balance: A Case Study, in Networks and Information Systems, Springer, 2025, doi: 10.1007/978-3-031-78934-2_10.",
+            "S. Naik and S. Gururaja, Machine Learning-Based Prediction System for Optimized Faculty Exam Duty Allocation, International Journal of Engineering Research and Technology, vol. 14, no. 1, 2026.",
         ],
         "Websites": [
-            "S. B. Jain Institute of Technology, Management & Research, Department of Computer Science and "
-            "Engineering (AI & ML): https://www.sbjit.edu.in/",
-            "Firebase, Cloud Firestore documentation: https://firebase.google.com/docs/firestore",
-            "FastAPI documentation: https://fastapi.tiangolo.com/",
-            "React documentation: https://react.dev/",
-            "Vite, build tool documentation: https://vite.dev/",
-            "FullCalendar documentation: https://fullcalendar.io/docs",
-            "RFC 5545, Internet Calendaring and Scheduling Core Object Specification: "
-            "https://www.rfc-editor.org/rfc/rfc5545",
-            "RFC 4180, Common Format and MIME Type for CSV: https://www.rfc-editor.org/rfc/rfc4180",
-            "Google Gemini API documentation: https://ai.google.dev/gemini-api/docs",
-            "APScheduler documentation: https://apscheduler.readthedocs.io/",
-            "BCP 47, Tags for Identifying Languages: https://www.rfc-editor.org/info/bcp47",
-        ],
-        "Books/Articles": [
-            "Martin Fowler, “Patterns of Enterprise Application Architecture”, Addison-Wesley, 2002.",
-            "Eric Evans, “Domain-Driven Design: Tackling Complexity in the Heart of Software”, "
-            "Addison-Wesley, 2003.",
-            "Steve Krug, “Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability”, "
-            "3rd ed., New Riders, 2014.",
-            "Donald Norman, “The Design of Everyday Things”, Revised ed., Basic Books, 2013.",
-            "Len Bass, Paul Clements, Rick Kazman, “Software Architecture in Practice”, 4th ed., "
-            "Addison-Wesley, 2021.",
+            "S. B. Jain Institute of Technology, Management & Research, Department of Computer Science and Engineering (AI & ML): https://www.sbjit.edu.in/",
+            "Firebase, Cloud Firestore documentation, https://firebase.google.com/docs/firestore, accessed 2026.",
+            "FastAPI documentation, https://fastapi.tiangolo.com/, accessed 2026.",
+            "React documentation, https://react.dev/, accessed 2026.",
+            "Vite build tool documentation, https://vite.dev/, accessed 2026.",
+            "FullCalendar documentation, https://fullcalendar.io/docs, accessed 2026.",
+            "Google Gemini API documentation, https://ai.google.dev/gemini-api/docs, accessed 2026.",
+            "Advanced Python Scheduler documentation, https://apscheduler.readthedocs.io/, accessed 2026.",
+            "P. Wadekar, A. Gupta, T. Beer and T. Kesharwani, Hiera_Sync: HieraSync AI source repository with the tests, the measurement scripts and this report, GitHub, https://github.com/Parthwadekar40/Hiera_Sync, 2026.",
+            "G. Team 10, HieraSync AI: Smart Academic Workflow and Event Management System, review presentation and poster, Department of Computer Science and Engineering (AI and ML), S. B. Jain Institute of Technology, Management and Research, Nagpur, 2026.",
         ],
     },
 }

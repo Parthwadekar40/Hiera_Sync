@@ -7,254 +7,1342 @@ again from a clean checkout, and the inventory of every picture in it, so no
 figure in the report is unexplained. Nothing in the .docx describes a picture
 that is not listed in Section 3.
 
-
 --------------------------------------------------------------------
 1. THE PROMPT THIS REPORT WAS BUILT FROM
 --------------------------------------------------------------------
-
-Written down as it was given, because the format of the report is somebody
-else's decision and the reasoning for each of the constraints is what a
-rebuild needs.
-
-  "Give me the project report for HieraSync AI in the format of this campus.pdf
-  file - that file is a senior's report that the guide approved, so copy the
-  way his document is made and the style of everything also. A4 is not
-  acceptable: use the paper size, the margins, the fonts, the heading style,
-  the caption style, the chapter divider pages, the page numbering, the
-  certificate page, the declaration, the acknowledgement, the index, the lists
-  of figures and tables, the references style and the appendices exactly as the
-  sample has them, and give me a direct download link.
-
-  Everything has to be true to this repository. Do not invent performance
-  numbers, hours saved, a user study, a survey, a scale test or any evaluation
-  of the model's output. If a number cannot be produced from the code or from a
-  run, it does not go in. Where something can only be supplied by the office -
-  the signed certificate, the similarity report, the scans - leave that one
-  space and nothing else.
-
-  Do not ask me for test results or observations; produce them yourself from the
-  repository and quote what the run returned.
-
-  Do not draw imaginary screens. I do not need pictures of a website, I need
-  content: add the flow charts, the DFDs, the ER diagram, the sequence diagram
-  and the other engineering diagrams, in the same style as the rest of the
-  document. Give the prompt file back with the thesis file."
 
 
 --------------------------------------------------------------------
 2. THE FORMAT, REPRODUCED IN FULL
 --------------------------------------------------------------------
 
-US Letter, 8.5 x 11 in. Margins: top 64 pt, right 59 pt, bottom 57.6 pt, left
-57.6 pt; footer 34 pt. Body Times New Roman 11 pt, 1.5 line spacing, justified,
-0.51 cm left indent with a 1.17 cm first-line indent, 7 pt after. Section heads
-"n.n TITLE" 12 pt bold with the number set in Arial; sub-heads "n.n.n Title"
-11 pt bold italic. Figure captions 10 pt italic, centred, below the picture;
-table titles 10 pt bold, centred, above a dotted 451 pt-wide table; source
-extracts indented 2.3 cm in the body face. One "CHAPTER NO. n" divider page
-before every chapter. One continuous upper-roman folio from the cover onwards.
-References as "[n]" in Arial, the entry single-spaced.
-
-Front matter in this order: cover, certificate, declaration, certificate of
-originality, approval, vision/mission/PEO, abstract, acknowledgement, index,
-list of figures, list of tables, list of abbreviations. Chapters 1 to 8 in the
-department's order. Then the appendices and the publication list.
-
-The page numbers are Word fields. Open the file once and press Ctrl+A then F9
-before printing, or the folios and the index page numbers stay where the
-generator left them.
-
 
 --------------------------------------------------------------------
-3. THE 43 FIGURES IN THE REPORT, AND WHERE EACH ONE COMES FROM
+3. THE FIGURES IN THE REPORT, NUMBERED AS THE DOCUMENT NUMBERS THEM
 --------------------------------------------------------------------
 
 Chapter 2
-  Fig. 2.1  cf6-7-needs.png        what the department's papers could and could
-                                   not answer, and the field that answers it now
+  Fig. 2.1  cf6-7-needs.png           What the department's papers
+                                       could and could not answer, and the
+                                       field that answers it now
 
 Chapter 3
-  Fig. 3.1  fig1-architecture.png  the four layers and the one optional service
-  Fig. 3.2  fc-risk.png            flow chart of Algorithm 1, the risk score
-  Fig. 3.3  flowchart.png          flow chart of creating a department activity
-  Fig. 3.4  cf3-5-roles.png        where a request is decided, and the scope rule
-  Fig. 3.5  fc-dates.png           flow chart of the date normaliser
-  Fig. 3.6  cf3-7-ranking.png      the three ranking screens, and what each computes
-  Fig. 3.7  fc-remind.png          flow chart of the reminder sweep and its markers
-  Fig. 3.8  cf3-9-boundaries.png   what leaves the deployment and what never does
+  Fig. 3.1  fig1-architecture.png     System architecture of HieraSync
+                                       AI
+  Fig. 3.2  fc-risk.png               Flow chart of Algorithm
+                                       1 as it is written: the early return,
+                                       the six additive rules, then the clamp
+  Fig. 3.3  flowchart.png             Flow chart of creating
+                                       a department activity
+  Fig. 3.4  cf3-5-roles.png           Where a request is
+                                       decided, and what a role is allowed to
+                                       see
+  Fig. 3.5  fc-dates.png              Flow chart of the
+                                       one date normaliser both tiers call, in
+                                       the order it tries
+  Fig. 3.6  cf3-7-ranking.png         Three screens rank things,
+                                       and all three of them compute
+  Fig. 3.7  fc-remind.png             Flow chart of the
+                                       reminder sweep, and of the two markers
+                                       that make re-running it harmless
+  Fig. 3.8  cf3-9-boundaries.png      What leaves the deployment,
+                                       what stays inside it, and what is never
+                                       collected at all
 
 Chapter 4
-  Fig. 4.1  cf4-3-stack.png        the stack, in five bands, with the resolved
-                                   versions the suites ran against
+  Fig. 4.1  cf4-3-stack.png           The stack the project
+                                       was built and verified with, in five
+                                       bands
 
 Chapter 5
-  Fig. 5.1  use-case.png           use cases and the role boundaries
-  Fig. 5.2  dfd-level0.png         context data flow diagram
-  Fig. 5.3  dfd-level1.png         level 1: six processes, ten stores
-  Fig. 5.4  fig2-data-model.png    the sixteen collections, keys and references
-  Fig. 5.5  er-diagram.png         entity-relationship view
-  Fig. 5.6  sequence.png           sign in, create an activity, notify, sweep
-  Fig. 5.7  cf5-2-modules.png      the eighteen route modules by operations
-  Fig. 5.8  fc-signin.png          flow chart of sign-in and its two failures
-  Fig. 5.9  fc-join.png            flow chart of starting a department
-  Fig. 5.10 fig3-state-machines.png the three state machines
-  Fig. 5.11 fc-activity.png        flow chart of writing an activity
-  Fig. 5.12 fc-calendar.png        flow chart of the calendar screen's numbers
-  Fig. 5.13 fig5-risk-bands.png    the score bands with worked examples
-  Fig. 5.14 fc-task.png            flow chart of a task to closure
-  Fig. 5.15 fc-mywork.png          flow chart of the task listing route
-  Fig. 5.16 fc-approval.png        flow chart of the approvals desk
-  Fig. 5.17 fc-request.png         flow chart of a request becoming a task
-  Fig. 5.18 fig4-notification-flow.png  fan-out and the two idempotence marks
-  Fig. 5.19 fc-notify.png          flow chart of one message to one person
-  Fig. 5.20 fc-ai.png           flow chart of an assistant screen
-  Fig. 5.21 fc-analytics.png     flow chart of faculty analytics
-  Fig. 5.22 fc-perms.png         flow chart of the permission chain
-  Fig. 5.23 cf5-4-suites.png       the three suites: cases and assertions
-  Fig. 5.24 cf5-5-defects.png      the four defects, and what each taught
+  Fig. 5.1  use-case.png              Use cases and the
+                                       role boundaries between them
+  Fig. 5.2  dfd-level0.png            Context data flow diagram,
+                                       level 0
+  Fig. 5.3  dfd-level1.png            Level 1 data flow
+                                       diagram, six processes and ten stores
+  Fig. 5.4  fig2-data-model.png       The sixteen collections, their
+                                       keys and their references
+  Fig. 5.5  er-diagram.png            Entity-relationship view of the
+                                       coordination records
+  Fig. 5.6  sequence.png              Sequence: sign in, create
+                                       an activity, notify, sweep
+  Fig. 5.7  cf5-2-modules.png         The eighteen route modules
+                                       under /api/v1, by operations exposed
+  Fig. 5.8  fc-signin.png             Flow chart of sign-in:
+                                       what the server checks, and which of
+                                       the two failures it answers with
+  Fig. 5.9  fc-join.png               Flow chart of starting
+                                       a department, and of the first approval
+                                       that makes it usable
+  Fig. 5.10 fig3-state-machines.png   The three state machines
+                                       the department runs on
+  Fig. 5.11 fc-activity.png           Flow chart of writing
+                                       an activity to the department calendar,
+                                       field by field
+  Fig. 5.12 fc-calendar.png           Flow chart of the
+                                       calendar screen: one array of rows, and
+                                       where every figure on it comes from
+  Fig. 5.13 fig5-risk-bands.png       The risk model drawn
+                                       as score bands, with worked examples
+  Fig. 5.14 fc-task.png               Flow chart of a
+                                       task, from assignment to closure, with
+                                       the two queues it passes through
+  Fig. 5.15 fc-mywork.png             Flow chart of the
+                                       listing route: what GET /tasks does
+                                       with every row it hands back
+  Fig. 5.16 fc-approval.png           Flow chart of the
+                                       approvals desk: one queue, two
+                                       outcomes, and no second message
+  Fig. 5.17 fc-request.png            Flow chart of a
+                                       task request, and of the task that
+                                       comes out of approving it
+  Fig. 5.18 fig4-notification-flow.pngFan-out and the two
+                                       idempotence mechanisms
+  Fig. 5.19 fc-notify.png             Flow chart of how
+                                       one message reaches one person, and of
+                                       why it is not sent twice
+  Fig. 5.20 fc-ai.png                 Flow chart of an
+                                       assistant screen: compute first, phrase
+                                       second, fall back always
+  Fig. 5.21 fc-analytics.png          Flow chart of faculty
+                                       analytics: the four weighted terms and
+                                       the column returned empty
+  Fig. 5.22 fc-perms.png              Flow chart of what
+                                       every protected request passes through,
+                                       in order
+  Fig. 5.23 cf5-4-suites.png          The three suites at
+                                       scale: named cases and assertions per
+                                       asset
+  Fig. 5.24 cf5-5-defects.png         The four defects that
+                                       made the system unusable, and what each
+                                       one taught
 
 Chapter 6
-  Fig. 6.1  cf6-1-operations.png   81 operations over 61 paths, from the document
-  Fig. 6.2  fc-export.png          flow chart of the .ics and .csv writer
-  Fig. 6.3  fc-dashboard.png       flow chart of where each dashboard figure comes from
-  Fig. 6.4  cf6-6-health.png       what GET /api/v1/health answers in demo mode
-  Fig. 6.5  cf6-2-sweep.png        the 35 reads by status
-  Fig. 6.6  cf6-3-latency.png      wall-clock time of every read
-  Fig. 6.7  cf6-5-payload.png      the fourteen largest responses, in bytes
-  Fig. 6.8  cf6-4-risk.png         the seven states of Table 6.4 on the score scale
-  Fig. 6.9  fc-verify.png          flow chart of the verification a reviewer repeats
+  Fig. 6.1  cf6-1-operations.png      The eighteen modules by
+                                       operations exposed, drawn from the same
+                                       count
+  Fig. 6.2  fc-export.png             Flow chart of exporting
+                                       the week the screen is showing
+  Fig. 6.3  fc-dashboard.png          Flow chart of the
+                                       desk's dashboard, and of where each
+                                       figure on the page comes from
+  Fig. 6.4  (supplied by the team, not drawn)The department's papers before
+                                       any of them were typed in
+  Fig. 6.5  cf6-6-health.png          What the application says
+                                       about itself when asked, in demo mode
+  Fig. 6.6  cf6-2-sweep.png           All thirty-five reads by
+                                       status: thirty answered, five refused
+                                       with a not-found, none failed
+  Fig. 6.7  cf6-3-latency.png         Wall-clock time of every
+                                       read in the sweep, in the order the
+                                       interface description lists them
+  Fig. 6.8  cf6-5-payload.png         The fourteen largest responses
+                                       in the sweep, in bytes
+  Fig. 6.9  cf6-4-risk.png            The seven states of
+                                       Table 6.4, drawn on the scale the
+                                       function returns
+  Fig. 6.10 fc-verify.png             Flow chart of the
+                                       verification procedure, in four steps
 
-Eighteen of these are flow charts of the code path, drawn from the file named in
-the caption under them; the bar charts and the tables in Chapter 6 are the output
-of the run described in Sec. 6.2. There is no picture of a screen anywhere in the
-report, and no diagram of a screen is claimed as one.
-
+Eighteen of these are flow charts of a code path; 14 are plots or bar charts of
+a
+run, and the rest are the engineering diagrams. There is no drawn picture of a
+screen
+anywhere in the report: the one photograph is of the department's own papers.
 
 --------------------------------------------------------------------
-4. REDRAWING ANYTHING, OR CHANGING THE DOCUMENT
+4. REBUILDING THE REPORT, AND THE PROMPT FOR EVERY DRAWING
 --------------------------------------------------------------------
 
-The report is generated, so the source is edited and the file rebuilt rather than
-the paragraphs being pushed about by hand:
+The report is generated, so the source is edited and the file rebuilt rather
+than the
+paragraphs being pushed about by hand:
 
-  docs/thesis/report-src/thesis_content2.md   the eight chapters, the 43 figure
-      slots, the 24 numbered tables and the 9 source extracts
-  docs/thesis/report-src/thesis_vars.py       the cover names, guide, coordinator,
-      HOD, principal, session and course code, the vision and PEO page, the
-      abstract, the acknowledgement, the abbreviations, the references, the
-      publication rows, the appendix slots and the user manual
-  docs/thesis/report-src/make_flowcharts.py   the 18 flow charts
-  docs/thesis/report-src/make_thesis_diagrams.py  the DFDs, the use-case, ER and
-      sequence diagrams, and the data model
-  docs/thesis/report-src/make_campus_figures.py the measurement charts in
-      Chapters 2, 3, 4, 5 and 6, from measurements.json
-  docs/thesis/report-src/measure_report_facts.py regenerates measurements.json
-      by reading the repository and running the suites
+  docs/thesis/report-src/thesis_content2.md   the eight chapters, figure slots,
+      numbered tables, source extracts
+  docs/thesis/report-src/thesis_vars.py       cover
+                                              names,
+                                              guide,
+                                              coordinator,
+                                              HOD,
+      principal, session, course code, vision page, abstract, acknowledgement,
+      abbreviations, references, publication rows, appendix slots, user manual
+  docs/thesis/report-src/make_flowcharts.py   the eighteen flow charts
+  docs/thesis/report-src/make_thesis_diagrams.py  DFDs, use-case, sequence, ER,
+      the activity flow chart
+  docs/thesis/report-src/make_campus_figures.py  the measurement charts, from
+      measurements.json
+  docs/thesis/report-src/measure_report_facts.py  regenerates measurements.json
+      from the repository and the suites
+  docs/thesis/report-src/cite_mark.py         citations
+                                              onto
+                                              the
+                                              sentences,
+                                              and
+                                              the
+      reference list out of refs.json
   build, in this order:
-      python renumber.py        renumbers every figure and table per chapter and
-                                rewrites the cross-references to follow
-      python force_tables.py    one table row per line, headers kept on one line
+      python renumber.py        renumbers figures and tables per chapter,
+      carrying
+                                the cross-references along
+      python force_tables.py    one table row per line
       python build_campus.py    writes the .docx
 
-The markup in the content file is five lines' worth:
+Figure numbers are never typed by hand, and no caption in the document is free
+to drift:
+renumber.py assigns them in document order.
 
-  #CH1 TITLE                  divider page plus chapter opener, indexed
-  ##1.1 TITLE / ###5.1.1 Title   section head (printed in caps) / sub-head
-  [[FIGURE file.png | 3.2 | caption | 470]]    file, number, caption, width in pt
-  [[TABLE Table 4.1 title | A | B | C]]        then one row per line, split by |
-  [[SRCFILE path | symbol | lines | note]]     a real excerpt, read from the repo
-  [[PAGEBREAK]]
-
-Figure numbers are never typed by hand: renumber.py assigns them in document
-order and carries every "Figure 5.12" in the prose along with them.
-
-The house rules the drawings keep, which a redrawn one has to keep too so the set
-still looks like one set:
+The house rules the drawings keep, which a redrawn one has to keep too so the
+set still
+looks like one set:
 
 * ANSI symbols only: an ellipse for a terminator, a rectangle for a process, a
-  diamond for a test with the branch words on the arrows, a parallelogram for
-  input or output, a lidded box for a store that is read or written.
+diamond
+  for a test with the branch words on the arrows, a parallelogram for input
+  or output,
+  a lidded box for a store that is read or written.
 * black ink on white, one grey fill for "this is what the system refuses"; no
-  colour, no shadow, no gradient, no 3-D, no rounded-and-glossy boxes.
-* 600 dpi PNG, and 7 pt minimum inside the drawing at the width the report places
-  it, which is 15.5 cm; a smaller label reads as a smudge in print.
-* one decision path per figure; a legend of more than four entries means split it.
+colour,
+  no shadow, no gradient, no 3-D, no rounded-and-glossy boxes.
+* 600 dpi PNG, and 7 pt minimum inside the drawing at the width the report
+places it,
+  which is 15.5 cm.
+* one decision path per figure; a legend of more than four entries means split
+it.
 * the words the report uses: "the desk", "activity", "the responsible person",
-  "marker on the record". A figure that invents a new noun gets asked about,
-  because a reviewer cross-checks captions against the text.
+"marker
+  on the record".
 * every label has to be findable in the file named under the figure. If it is a
-  number, it is a number the run printed.
+number,
+  it is a number the run printed.
+
+The blocks below are what each drawing has to carry. Paste the house rules, then one block,
+into whatever draws the picture; every label in a block is quoted from the program or the
+file that made the figure, so a redrawing that drops one has lost something.
+
+Fig. 3.1  fig1-architecture.png
+  System architecture of HieraSync AI
+Marks the drawing carries, in the order the SVG has them:
+  - SER · React 19 + Vite 8
+  - API APP · app/api/v1
+  - RMINISTIC DOMAIN LAYER
+  - ISTENCE
+  - outed screens
+  - ndar · Tasks
+  - ovals · Reports
+  - Layout
+  - bar · Navbar
+  - ectedRoute
+  - Context
+  - ficationContext
+  - mistic writes
+  - · 17 modules
+  - one client<T>()
+  - s/calendar.ts
+  -
+  - ster · login
+  - oyees
+  - ts · tasks
+  - ovals · requests
+  - ents · files
+  - analytics
+  - rts · settings
+  - ch · notifications
+  - ndencies
+  - current_user
+  - eck_role([...])
+  - & ranking
+  - ulate_task_risk
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 3.2  fc-risk.png
+  Flow chart of Algorithm 1 as it is written: the early return, the six
+  additive rules, then the clamp
+  Title inside the drawing: "Algorithm 1: the risk score of one task,
+  computed on read"
+Shapes, in the order the reader meets them:
+  - ellipse: a task is about to be listed
+  - diamond: status Completed or Awaiting Approval?
+  - rectangle: score 0, band LOW, one factor line, return
+  - diamond: does the deadline parse to a date?
+  - rectangle: no date: treat it as ten days out
+  - diamond: is the date earlier than today?
+  - rectangle: add 90, write the overdue sentence
+  - diamond: two days left or fewer? else five or fewer?
+  - rectangle: add 50, or 30, naming the days
+  - diamond: under half done with three days or fewer?
+  - rectangle: add 25, quoting the progress
+  - diamond: priority recorded as High, or the person holds more than three
+  tasks?
+  - rectangle: add 15, and 20 for the workload
+  - rectangle: clamp the total into the range 5 to 95
+  - rectangle: above 70 HIGH, above 40 MEDIUM, otherwise LOW
+  - parallelogram: the score, the band, and the sentences under the row
+Arrows, with the branch word where a test has two answers:
+  - "a task is about to be listed" to "status Completed or Awaiting
+  Approval?"
+  - "status Completed or Awaiting Approval?" to "score 0, band LOW, one
+  factor line, return" [yes]
+  - "status Completed or Awaiting Approval?" to "does the deadline parse to a
+  date?" [no]
+  - "does the deadline parse to a date?" to "no date: treat it as ten days
+  out" [no]
+  - "does the deadline parse to a date?" to "is the date earlier than today?"
+  [yes]
+  - "no date: treat it as ten days out" to "is the date earlier than today?"
+  - "is the date earlier than today?" to "add 90, write the overdue sentence"
+  [yes]
+  - "is the date earlier than today?" to "two days left or fewer? else five
+  or fewer?" [no]
+  - "add 90, write the overdue sentence" to "two days left or fewer? else
+  five or fewer?"
+  - "two days left or fewer? else five or fewer?" to "add 50, or 30, naming
+  the days" [yes]
+  - "two days left or fewer? else five or fewer?" to "under half done with
+  three days or fewer?" [no]
+  - "add 50, or 30, naming the days" to "under half done with three days or
+  fewer?"
+  - "under half done with three days or fewer?" to "add 25, quoting the
+  progress" [yes]
+  - "under half done with three days or fewer?" to "priority recorded as
+  High, or the person holds more than three tasks?" [no]
+  - "add 25, quoting the progress" to "priority recorded as High, or the
+  person holds more than three tasks?"
+  - "priority recorded as High, or the person holds more than three tasks?"
+  to "add 15, and 20 for the workload" [yes]
+  - "priority recorded as High, or the person holds more than three tasks?"
+  to "clamp the total into the range 5 to 95" [no]
+  - "add 15, and 20 for the workload" to "clamp the total into the range 5 to
+  95"
+  - "clamp the total into the range 5 to 95" to "above 70 HIGH, above 40
+  MEDIUM, otherwise LOW"
+  - "above 70 HIGH, above 40 MEDIUM, otherwise LOW" to "the score, the band,
+  and the sentences under the row"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 3.3  flowchart.png
+  Flow chart of creating a department activity
+  The activity path in the order the routes take it: start, the desk opens
+  the create form; validate title, type, dates and responsible person; a
+  test, is the range in order, with no leading to 422 the range is inverted;
+  normalise the dates to ISO; a test, is a person named, with no going back
+  to the form; write the events document; queue one notification for the
+  responsible person; a test, is remind_me set, with yes handing the record
+  to the scheduler's window; end, the activity is on the calendar.  Style:
+    black ink on white, no colour, no shadow, no gradient, no 3-D; one
+  decision path; every label above present; 7 pt at 15.5 cm.
+
+Fig. 3.5  fc-dates.png
+  Flow chart of the one date normaliser both tiers call, in the order it
+  tries
+  Title inside the drawing: "The date normaliser both tiers call, in the
+  order it tries"
+Shapes, in the order the reader meets them:
+  - ellipse: a value arrives for a date field
+  - diamond: empty, or only spaces?
+  - rectangle: leave the field unset - not today
+  - diamond: does it match YYYY-MM-DD?
+  - parallelogram: use the string as it stands
+  - diamond: does it read as a human date, e.g. 05 August 2026?
+  - diamond: does it match one of the five typed patterns?
+  - rectangle: the order day-first or month-first is fixed in code
+  - rectangle: use today, and log that the value was unparseable
+  - rectangle: convert to ISO
+  - ellipse: one stored shape, so a range filter can be used
+Arrows, with the branch word where a test has two answers:
+  - "a value arrives for a date field" to "empty, or only spaces?"
+  - "empty, or only spaces?" to "leave the field unset - not today" [yes]
+  - "empty, or only spaces?" to "does it match YYYY-MM-DD?" [no]
+  - "does it match YYYY-MM-DD?" to "use the string as it stands" [yes]
+  - "does it match YYYY-MM-DD?" to "does it read as a human date, e.g. 05
+  August 2026?" [no]
+  - "does it read as a human date, e.g. 05 August 2026?" to "does it match
+  one of the five typed patterns?" [no]
+  - "does it read as a human date, e.g. 05 August 2026?" to "convert to ISO"
+  [yes]
+  - "does it match one of the five typed patterns?" to "use today, and log
+  that the value was unparseable" [no]
+  - "does it match one of the five typed patterns?" to "the order day-first
+  or month-first is fixed in code" [yes]
+  - "the order day-first or month-first is fixed in code" to "convert to ISO"
+  - "convert to ISO" to "one stored shape, so a range filter can be used"
+  - "use today, and log that the value was unparseable" to "one stored shape,
+  so a range filter can be used"
+  - "leave the field unset - not today" to "one stored shape, so a range
+  filter can be used"
+  - "use the string as it stands" to "one stored shape, so a range filter can
+  be used"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 3.7  fc-remind.png
+  Flow chart of the reminder sweep, and of the two markers that make
+  re-running it harmless
+  Title inside the drawing: "The reminder sweep, and the two markers that
+  make it idempotent"
+Shapes, in the order the reader meets them:
+  - ellipse: APScheduler fires at 08:00, then every six hours
+  - lidded box: the events collection is read once
+  - diamond: is the date between today and today plus two days?
+  - diamond: has remind_me_at been stamped?
+  - rectangle: queue the reminder at normal priority
+  - rectangle: stamp the marker on the activity, not in a log
+  - diamond: is the date in the past and the activity not Completed?
+  - diamond: has overdue_notified_at been stamped?
+  - rectangle: queue the overdue message at raised priority
+  - rectangle: stamp the second marker
+  - rectangle: write nothing for this row
+  - parallelogram: the run returns how many messages it queued
+Arrows, with the branch word where a test has two answers:
+  - "APScheduler fires at 08:00, then every six hours" to "the events
+  collection is read once"
+  - "the events collection is read once" to "is the date between today and
+  today plus two days?"
+  - "is the date between today and today plus two days?" to "has remind_me_at
+  been stamped?" [yes]
+  - "is the date between today and today plus two days?" to "is the date in
+  the past and the activity not Completed?" [no]
+  - "has remind_me_at been stamped?" to "queue the reminder at normal
+  priority" [no]
+  - "has remind_me_at been stamped?" to "is the date in the past and the
+  activity not Completed?" [yes, already sent]
+  - "queue the reminder at normal priority" to "stamp the marker on the
+  activity, not in a log"
+  - "stamp the marker on the activity, not in a log" to "is the date in the
+  past and the activity not Completed?"
+  - "is the date in the past and the activity not Completed?" to "has
+  overdue_notified_at been stamped?" [yes]
+  - "is the date in the past and the activity not Completed?" to "the run
+  returns how many messages it queued" [no]
+  - "has overdue_notified_at been stamped?" to "queue the overdue message at
+  raised priority" [no]
+  - "has overdue_notified_at been stamped?" to "write nothing for this row"
+  [yes]
+  - "queue the overdue message at raised priority" to "stamp the second
+  marker"
+  - "stamp the second marker" to "the run returns how many messages it
+  queued"
+  - "write nothing for this row" to "the run returns how many messages it
+  queued"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.1  use-case.png
+  Use cases and the role boundaries between them
+  Actors in a column on the left: Faculty / TA, HOD (desk), Principal /
+  Admin, Student representative, Department admin. A rectangle round the use
+  cases is the system boundary. Inside it: sign in and pick up a profile;
+  join a department by code; create an activity; edit or delete an activity;
+  mark an activity complete; record progress on a task; raise a task request;
+  raise a leave or purchase request; approve or reject at the desk; view the
+  queue; receive a reminder; open the calendar; export .ics and .csv; ask the
+  assistant; view analytics; set notification preferences. A line joins each
+  actor to what it may reach, and the desk's approvals never cross into the
+  student representative's set.  Style: black ink on white, no colour, no
+    shadow, no gradient, no 3-D; one
+  decision path; every label above present; 7 pt at 15.5 cm.
+
+Fig. 5.2  dfd-level0.png
+  Context data flow diagram, level 0
+  One process in the middle, a rounded rectangle, "HieraSync AI System (0)".
+  Three entities on the left, Faculty / TA, HOD (desk), Principal / Admin,
+  each with an arrow in (tasks, requests, progress updates; assignments,
+  decisions; governance, final sign-off) and a dashed arrow back (reminders,
+  notifications; queue, analytics; reports). One cylinder on the right,
+  Firebase Firestore + Auth, joined by an arrow labelled documents, tokens.
+    Style: black ink on white, no colour, no shadow, no gradient, no 3-D; one
+  decision path; every label above present; 7 pt at 15.5 cm.
+
+Fig. 5.3  dfd-level1.png
+  Level 1 data flow diagram, six processes and ten stores
+  Six numbered processes: 1.0 Authenticate and resolve role; 2.0 Register or
+  join a department; 3.0 Write and read the calendar; 4.0 Assign, progress
+  and close a task; 5.0 Decide a request or an approval; 6.0 Notify, remind
+  and summarise. Ten stores drawn as open-ended bars: D1 users, D2
+  departments, D3 members, D4 events, D5 tasks, D6 task_requests, D7
+  approvals, D8 notifications, D9 comments and files, D10 goals. Arrows carry
+  the record names the report uses, and the words the code uses: activity,
+  task, marker on the record, one message per person.  Style: black ink on
+    white, no colour, no shadow, no gradient, no 3-D; one
+  decision path; every label above present; 7 pt at 15.5 cm.
+
+Fig. 5.4  fig2-data-model.png
+  The sixteen collections, their keys and their references
+Marks the drawing carries, in the order the SVG has them:
+  - TITY & ACCESS
+  - rtments · uid · code (8 chars, unique) · hod_id · is_hod
+  - s · key = uid · email normalised · hashed_password · role
+  - values) · department_id · status PENDING|ACTIVE
+  - _requests · faculty_id · department_id · department_code
+  - us Pending/Approved/Rejected
+  - ings · key = uid · 4 booleans (stored, never read — §6.4)
+  - DINATION (the workflow core)
+  - ts · 12 schema fields · date stored ISO · status 4-state
+  - rson (display name) · reminded_at · overdue_notified_at
+  - gned_id (+ ⚠ assigned name fallback) · ai_priority_score
+  - us PENDING/APPROVED/REJECTED/CANCELLED
+  - ovals · requested · assigned (both ⚠ names) · priority
+  - us Pending/Approved/Rejected · reviewed_at
+  - DETAIL & AUDIT
+  - _comments · task_id · author_id/name · content · mentions[]
+  - s · safe_filename (uuid prefix) · file_path under ./uploads
+  - bytes live on the API host, not in Firestore
+  - ten only by create_task — read as the latest 5
+  - VERY & GOALS
+  - rity · target_route · icon · is_read · status
+  - us NOT_STARTED/…
+  - leted_at (full CRUD in the API, read-only in the UI)
+  - · one probe document for POST /test/firebase
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.5  er-diagram.png
+  Entity-relationship view of the coordination records
+  Eleven entity boxes with the key underlined: users, departments,
+  department_members, events, tasks, task_requests, approvals, notifications,
+  comments, files, goals. Cardinalities as 1 and N at each end, 0..1 where
+  the far side is optional. users 1:N department_members N:1 departments;
+  departments 1:N events 1:N tasks; users 1:N tasks as the responsible
+  person; task_requests 1:1 approvals; events 1:N notifications; tasks 1:N
+  comments and 1:N files; users 1:N goals. One dashed line marks the
+  reference held by display name rather than identifier, which §5.5 records
+  as known debt.  Style: black ink on white, no colour, no shadow, no
+    gradient, no 3-D; one
+  decision path; every label above present; 7 pt at 15.5 cm.
+
+Fig. 5.6  sequence.png
+  Sequence: sign in, create an activity, notify, sweep
+  Five lifelines: Browser, Auth router, Activity router, Store, Scheduler.
+  Messages in order: POST /auth/login; 200 with a token and a role; POST
+  /events carrying the token; check_role on the token; PUT events/{id}; a new
+  document; one notification row for the responsible person; 200 with the
+  record; then the scheduler waking, reading the window, writing the reminder
+  marker and the overdue flag, and queuing one message per person; the
+  browser refetching the feed. No arrow is drawn for a reply the code does
+  not send.  Style: black ink on white, no colour, no shadow, no gradient, no
+    3-D; one
+  decision path; every label above present; 7 pt at 15.5 cm.
+
+Fig. 5.8  fc-signin.png
+  Flow chart of sign-in: what the server checks, and which of the two
+  failures it answers with
+  Title inside the drawing: "Sign-in: what the server checks, and what it
+  answers"
+Shapes, in the order the reader meets them:
+  - ellipse: the address and the password are posted
+  - rectangle: trim and lower-case the address
+  - diamond: does a profile answer to that address, in any of the three
+  lookups?
+  - parallelogram: 401  no account with this e-mail address
+  - diamond: does the password match the bcrypt hash?
+  - parallelogram: 401  incorrect password
+  - rectangle: issue the token: subject is the e-mail, role inside it
+  - diamond: what does the profile say?
+  - parallelogram: PENDING - the client opens /join-department
+  - parallelogram: ACTIVE - the dashboard for that role
+  - ellipse: one token, one screen, no guessing at the reason
+Arrows, with the branch word where a test has two answers:
+  - "the address and the password are posted" to "trim and lower-case the
+  address"
+  - "trim and lower-case the address" to "does a profile answer to that
+  address, in any of the three lookups?"
+  - "does a profile answer to that address, in any of the three lookups?" to
+  "401  no account with this e-mail address" [no]
+  - "does a profile answer to that address, in any of the three lookups?" to
+  "does the password match the bcrypt hash?" [yes]
+  - "does the password match the bcrypt hash?" to "401  incorrect password"
+  [no]
+  - "does the password match the bcrypt hash?" to "issue the token: subject
+  is the e-mail, role inside it" [yes]
+  - "issue the token: subject is the e-mail, role inside it" to "what does
+  the profile say?"
+  - "what does the profile say?" to "PENDING - the client opens
+  /join-department" [pending]
+  - "what does the profile say?" to "ACTIVE - the dashboard for that role"
+  [active]
+  - "PENDING - the client opens /join-department" to "one token, one screen,
+  no guessing at the reason"
+  - "ACTIVE - the dashboard for that role" to "one token, one screen, no
+  guessing at the reason"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.9  fc-join.png
+  Flow chart of starting a department, and of the first approval that makes
+  it usable
+  Title inside the drawing: "Starting a department, and the first approval
+  that makes it usable"
+Shapes, in the order the reader meets them:
+  - ellipse: an account wants a department to work in
+  - diamond: does any department exist yet?
+  - rectangle: create it: that account becomes the desk and ACTIVE
+  - parallelogram: an eight-character invite code, shown once
+  - parallelogram: the code is entered on /join-department
+  - lidded box: join_requests: one row PENDING against the e-mail
+  - rectangle: the desk reads /join/pending, newest last
+  - diamond: approve or reject?
+  - rectangle: REJECTED, with the reason; the profile stays out
+  - rectangle: the department is written on the profile, the account is
+  ACTIVE
+  - rectangle: one notification queued for that person
+  - ellipse: the member signs in and sees the department's own screens
+Arrows, with the branch word where a test has two answers:
+  - "an account wants a department to work in" to "does any department exist
+  yet?"
+  - "does any department exist yet?" to "create it: that account becomes the
+  desk and ACTIVE" [no]
+  - "does any department exist yet?" to "the code is entered on
+  /join-department" [yes]
+  - "create it: that account becomes the desk and ACTIVE" to "an
+  eight-character invite code, shown once"
+  - "an eight-character invite code, shown once" to "join_requests: one row
+  PENDING against the e-mail"
+  - "the code is entered on /join-department" to "join_requests: one row
+  PENDING against the e-mail"
+  - "join_requests: one row PENDING against the e-mail" to "the desk reads
+  /join/pending, newest last"
+  - "the desk reads /join/pending, newest last" to "approve or reject?"
+  - "approve or reject?" to "REJECTED, with the reason; the profile stays
+  out" [reject]
+  - "approve or reject?" to "the department is written on the profile, the
+  account is ACTIVE" [approve]
+  - "the department is written on the profile, the account is ACTIVE" to "one
+  notification queued for that person"
+  - "one notification queued for that person" to "the member signs in and
+  sees the department's own screens"
+  - "REJECTED, with the reason; the profile stays out" to "the member signs
+  in and sees the department's own screens"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.10  fig3-state-machines.png
+  The three state machines the department runs on
+Marks the drawing carries, in the order the SVG has them:
+  - 3 — The three state machines a department runs on
+  - NDAR ACTIVITY · events.status
+  - ned
+  - gned
+  - ew
+  - leted
+  - assigns
+  - ress recorded
+  - ed
+  - ened by the HOD desk
+  - OVAL REQUEST · approvals.status
+  - ing
+  - oved
+  - cted
+  - /{id}/approve
+  - /{id}/reject
+  - r: annotate or DELETE
+  - e Pending (204);
+  - eciding needs the desk
+  - DELETE on a row that
+  - ot theirs)
+  - REQUEST · task_requests.status
+  - ELLED
+  - decides → create_task()
+  - jection_reason
+  - r withdraws
+  - OVED stores
+  - ted_task_id,
+  - ewed_by, reviewed_at;
+  - try on a decided
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.11  fc-activity.png
+  Flow chart of writing an activity to the department calendar, field by
+  field
+  Title inside the drawing: "Writing an activity to the department calendar"
+Shapes, in the order the reader meets them:
+  - ellipse: the desk opens the activity dialog
+  - parallelogram: title, date, type, person, room, two times, status
+  - diamond: is this role allowed to write the calendar?
+  - parallelogram: 403, before the record is touched
+  - rectangle: the date is normalised on the way in
+  - diamond: timed, and is the end after the start?
+  - parallelogram: 422 naming the field that failed
+  - lidded box: events: one document, the room and person as text
+  - diamond: notify the person named?
+  - rectangle: one notification, body written by our code
+  - rectangle: an activity log line, then the client refetches
+  - ellipse: the grid shows the day it belongs to
+Arrows, with the branch word where a test has two answers:
+  - "the desk opens the activity dialog" to "title, date, type, person, room,
+  two times, status"
+  - "title, date, type, person, room, two times, status" to "is this role
+  allowed to write the calendar?"
+  - "is this role allowed to write the calendar?" to "403, before the record
+  is touched" [no]
+  - "is this role allowed to write the calendar?" to "the date is normalised
+  on the way in" [yes]
+  - "the date is normalised on the way in" to "timed, and is the end after
+  the start?"
+  - "timed, and is the end after the start?" to "422 naming the field that
+  failed" [no]
+  - "timed, and is the end after the start?" to "events: one document, the
+  room and person as text" [yes]
+  - "events: one document, the room and person as text" to "notify the person
+  named?"
+  - "notify the person named?" to "one notification, body written by our
+  code" [yes]
+  - "notify the person named?" to "an activity log line, then the client
+  refetches" [no]
+  - "one notification, body written by our code" to "an activity log line,
+  then the client refetches"
+  - "an activity log line, then the client refetches" to "the grid shows the
+  day it belongs to"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.12  fc-calendar.png
+  Flow chart of the calendar screen: one array of rows, and where every
+  figure on it comes from
+  Title inside the drawing: "The calendar screen: one array of rows, and
+  every figure on it"
+Shapes, in the order the reader meets them:
+  - ellipse: the screen is opened on a month
+  - parallelogram: the rows arrive from GET /events, in whichever date shape
+  was stored
+  - rectangle: every date is normalised, then keyed to a day
+  - lidded box: eventsByDay: one map from a day to the rows on it
+  - diamond: is a type, a person or a range filtered on?
+  - rectangle: filteredEvents keeps the matching rows only
+  - rectangle: eight counters come off the same array: total, in view, next
+  seven, overdue, in review, completed, unassigned, recorded past
+  - diamond: did a day get clicked?
+  - rectangle: its rows are sorted by start time, with 99:99 for an untimed
+  one
+  - rectangle: workload: the five busiest names, each as a share of the
+  largest
+  - parallelogram: the insight sentence is built from those counts, not asked
+  of a model
+  - ellipse: an empty day says so, and nothing is invented to fill it
+Arrows, with the branch word where a test has two answers:
+  - "the screen is opened on a month" to "the rows arrive from GET /events,
+  in whichever date shape was stored"
+  - "the rows arrive from GET /events, in whichever date shape was stored" to
+  "every date is normalised, then keyed to a day"
+  - "every date is normalised, then keyed to a day" to "eventsByDay: one map
+  from a day to the rows on it"
+  - "eventsByDay: one map from a day to the rows on it" to "is a type, a
+  person or a range filtered on?"
+  - "is a type, a person or a range filtered on?" to "filteredEvents keeps
+  the matching rows only" [yes]
+  - "is a type, a person or a range filtered on?" to "eight counters come off
+  the same array: total, in view, next seven, overdue, in review, completed,
+  unassigned, recorded past" [no]
+  - "filteredEvents keeps the matching rows only" to "eight counters come off
+  the same array: total, in view, next seven, overdue, in review, completed,
+  unassigned, recorded past"
+  - "eight counters come off the same array: total, in view, next seven,
+  overdue, in review, completed, unassigned, recorded past" to "did a day get
+  clicked?"
+  - "did a day get clicked?" to "its rows are sorted by start time, with
+  99:99 for an untimed one" [yes]
+  - "did a day get clicked?" to "workload: the five busiest names, each as a
+  share of the largest" [no]
+  - "its rows are sorted by start time, with 99:99 for an untimed one" to
+  "workload: the five busiest names, each as a share of the largest"
+  - "workload: the five busiest names, each as a share of the largest" to
+  "the insight sentence is built from those counts, not asked of a model"
+  - "the insight sentence is built from those counts, not asked of a model"
+  to "an empty day says so, and nothing is invented to fill it"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.13  fig5-risk-bands.png
+  The risk model drawn as score bands, with worked examples
+Marks the drawing carries, in the order the SVG has them:
+  - ed work (Completed /
+  - ting Approval)
+  - in 4–5 days · moving ·
+  - um · workload 2
+  - in ≤ 2 days ·
+  - ress 20 % · Medium
+  - due 6 days · High priority ·
+  - load 5 · progress 10 %
+  - 0 · level LOW · factor explains it
+  - _left ≤ 5 +30
+  - _left ≤ 2 +50
+  - led +25
+  - due +90
+  - rity +15
+  - ped away −30
+  - r 5
+  - UM > 40
+  - > 70
+  - 95
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.14  fc-task.png
+  Flow chart of a task, from assignment to closure, with the two queues it
+  passes through
+  Title inside the drawing: "A task, from assignment to closure"
+Shapes, in the order the reader meets them:
+  - ellipse: the desk creates a task, or approves a request into one
+  - parallelogram: title, assignee, deadline, priority, effort, subtasks
+  - diamond: must the completed work be approved?
+  - rectangle: set the approval flag on the record
+  - lidded box: tasks: one document, no score stored
+  - diamond: notify the assignee?
+  - rectangle: one message, and a line in the activity log
+  - parallelogram: the assignee moves the progress slider or ticks a subtask
+  - rectangle: every open of the list re-runs Algorithm 1
+  - diamond: is progress at one hundred?
+  - rectangle: Awaiting Approval: out of their list, into the desk's
+  - diamond: does the desk approve it?
+  - rectangle: back to the assignee with the comment attached
+  - rectangle: Completed: the score stops moving, the history stays
+  - ellipse: either way the record keeps who did what, and when
+Arrows, with the branch word where a test has two answers:
+  - "the desk creates a task, or approves a request into one" to "title,
+  assignee, deadline, priority, effort, subtasks"
+  - "title, assignee, deadline, priority, effort, subtasks" to "must the
+  completed work be approved?"
+  - "must the completed work be approved?" to "set the approval flag on the
+  record" [yes]
+  - "must the completed work be approved?" to "tasks: one document, no score
+  stored" [no]
+  - "set the approval flag on the record" to "tasks: one document, no score
+  stored"
+  - "tasks: one document, no score stored" to "notify the assignee?"
+  - "notify the assignee?" to "one message, and a line in the activity log"
+  [yes]
+  - "notify the assignee?" to "the assignee moves the progress slider or
+  ticks a subtask" [no]
+  - "one message, and a line in the activity log" to "the assignee moves the
+  progress slider or ticks a subtask"
+  - "the assignee moves the progress slider or ticks a subtask" to "every
+  open of the list re-runs Algorithm 1"
+  - "every open of the list re-runs Algorithm 1" to "is progress at one
+  hundred?"
+  - "is progress at one hundred?" to "Awaiting Approval: out of their list,
+  into the desk's" [yes]
+  - "Awaiting Approval: out of their list, into the desk's" to "does the desk
+  approve it?"
+  - "does the desk approve it?" to "back to the assignee with the comment
+  attached" [no]
+  - "does the desk approve it?" to "Completed: the score stops moving, the
+  history stays" [yes]
+  - "Completed: the score stops moving, the history stays" to "either way the
+  record keeps who did what, and when"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.15  fc-mywork.png
+  Flow chart of the listing route: what GET /tasks does with every row it
+  hands back
+  Title inside the drawing: "A person's own list: what GET /tasks does with
+  every row"
+Shapes, in the order the reader meets them:
+  - ellipse: a faculty member opens their own task list
+  - parallelogram: GET /api/v1/tasks, with no filter needed for their own
+  rows
+  - diamond: is the caller on the faculty tier?
+  - rectangle: rows that are not theirs are dropped: by id, then by name
+  - lidded box: the tasks collection once, or the sample rows if it is empty
+  - rectangle: workload_map counts the open tasks per assignee before the
+  loop
+  - diamond: does the row pass the filters asked for?
+  - rectangle: next row
+  - rectangle: calculate_task_risk scores the row with that workload count
+  - diamond: is the score at least 80 while the task is open?
+  - rectangle: DEADLINE RISK is queued at raised priority
+  - diamond: is the deadline already past?
+  - rectangle: TASK OVERDUE, with the days counted out
+  - parallelogram: the row arrives with its score, its band and the reasons
+  - rectangle: the client counts four states, and draws a badge only above 60
+  - ellipse: one read that informs the person, and never says it twice
+Arrows, with the branch word where a test has two answers:
+  - "a faculty member opens their own task list" to "GET /api/v1/tasks, with
+  no filter needed for their own rows"
+  - "GET /api/v1/tasks, with no filter needed for their own rows" to "is the
+  caller on the faculty tier?"
+  - "is the caller on the faculty tier?" to "rows that are not theirs are
+  dropped: by id, then by name" [yes]
+  - "is the caller on the faculty tier?" to "the tasks collection once, or
+  the sample rows if it is empty" [no]
+  - "the tasks collection once, or the sample rows if it is empty" to
+  "workload_map counts the open tasks per assignee before the loop"
+  - "workload_map counts the open tasks per assignee before the loop" to
+  "does the row pass the filters asked for?"
+  - "does the row pass the filters asked for?" to "next row" [no]
+  - "does the row pass the filters asked for?" to "calculate_task_risk scores
+  the row with that workload count" [yes]
+  - "calculate_task_risk scores the row with that workload count" to "is the
+  score at least 80 while the task is open?"
+  - "is the score at least 80 while the task is open?" to "DEADLINE RISK is
+  queued at raised priority" [yes]
+  - "is the score at least 80 while the task is open?" to "is the deadline
+  already past?" [no]
+  - "DEADLINE RISK is queued at raised priority" to "is the deadline already
+  past?"
+  - "is the deadline already past?" to "TASK OVERDUE, with the days counted
+  out" [yes]
+  - "is the deadline already past?" to "the row arrives with its score, its
+  band and the reasons" [no]
+  - "TASK OVERDUE, with the days counted out" to "the row arrives with its
+  score, its band and the reasons"
+  - "the row arrives with its score, its band and the reasons" to "the client
+  counts four states, and draws a badge only above 60"
+  - "the client counts four states, and draws a badge only above 60" to "one
+  read that informs the person, and never says it twice"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.16  fc-approval.png
+  Flow chart of the approvals desk: one queue, two outcomes, and no second
+  message
+  Title inside the drawing: "The approvals desk: one queue, two outcomes, no
+  second message"
+Shapes, in the order the reader meets them:
+  - ellipse: a row is raised, annotated or withdrawn
+  - parallelogram: title, requester, category, amount, date, status, comment
+  - rectangle: the queue is ordered by need, and the reason is shown with it
+  - diamond: is the caller allowed to decide?
+  - parallelogram: 403: deciding is a desk action
+  - diamond: is the row still PENDING?
+  - rectangle: return the row unchanged; queue nothing
+  - rectangle: APPROVED or REJECTED, with the comment and both timestamps
+  - rectangle: resolve the requester: by e-mail first, then by display name
+  - lidded box: notifications: one row, raised priority
+  - diamond: is the owner withdrawing their own row?
+  - rectangle: DELETE is allowed while it is PENDING and by its owner
+  - ellipse: the queue loses the row; the history keeps it
+Arrows, with the branch word where a test has two answers:
+  - "a row is raised, annotated or withdrawn" to "title, requester, category,
+  amount, date, status, comment"
+  - "title, requester, category, amount, date, status, comment" to "the queue
+  is ordered by need, and the reason is shown with it"
+  - "the queue is ordered by need, and the reason is shown with it" to "is
+  the caller allowed to decide?"
+  - "is the caller allowed to decide?" to "403: deciding is a desk action"
+  [not a desk role]
+  - "is the caller allowed to decide?" to "is the row still PENDING?" [desk
+  role]
+  - "is the row still PENDING?" to "return the row unchanged; queue nothing"
+  [no]
+  - "is the row still PENDING?" to "APPROVED or REJECTED, with the comment
+  and both timestamps" [yes]
+  - "APPROVED or REJECTED, with the comment and both timestamps" to "resolve
+  the requester: by e-mail first, then by display name"
+  - "resolve the requester: by e-mail first, then by display name" to
+  "notifications: one row, raised priority"
+  - "notifications: one row, raised priority" to "is the owner withdrawing
+  their own row?"
+  - "is the owner withdrawing their own row?" to "DELETE is allowed while it
+  is PENDING and by its owner" [yes]
+  - "is the owner withdrawing their own row?" to "the queue loses the row;
+  the history keeps it" [no]
+  - "DELETE is allowed while it is PENDING and by its owner" to "the queue
+  loses the row; the history keeps it"
+  - "return the row unchanged; queue nothing" to "the queue loses the row;
+  the history keeps it"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.17  fc-request.png
+  Flow chart of a task request, and of the task that comes out of approving
+  it
+  Title inside the drawing: "A task request, and the task that comes out of
+  it"
+Shapes, in the order the reader meets them:
+  - ellipse: any active account raises a request
+  - rectangle: requester and name are taken from the token, never the body
+  - lidded box: task_requests: one row PENDING
+  - parallelogram: the desk sees it in its own queue, with the waiting time
+  - rectangle: the desk edits title, assignee, deadline and priority in the
+  dialog
+  - diamond: approve?
+  - rectangle: REJECTED with a reason; no task is created
+  - diamond: has this request already been converted?
+  - parallelogram: 400: it has been decided already
+  - rectangle: the same create-task code the board uses
+  - lidded box: created_task_id on the request, request_id on the task
+  - rectangle: one message to the requester, and the reviewer's name and time
+  - ellipse: two records, linked both ways, from one decision
+Arrows, with the branch word where a test has two answers:
+  - "any active account raises a request" to "requester and name are taken
+  from the token, never the body"
+  - "requester and name are taken from the token, never the body" to
+  "task_requests: one row PENDING"
+  - "task_requests: one row PENDING" to "the desk sees it in its own queue,
+  with the waiting time"
+  - "the desk sees it in its own queue, with the waiting time" to "the desk
+  edits title, assignee, deadline and priority in the dialog"
+  - "the desk edits title, assignee, deadline and priority in the dialog" to
+  "approve?"
+  - "approve?" to "REJECTED with a reason; no task is created" [no]
+  - "approve?" to "has this request already been converted?" [yes]
+  - "has this request already been converted?" to "400: it has been decided
+  already" [yes]
+  - "has this request already been converted?" to "the same create-task code
+  the board uses" [no]
+  - "the same create-task code the board uses" to "created_task_id on the
+  request, request_id on the task"
+  - "created_task_id on the request, request_id on the task" to "one message
+  to the requester, and the reviewer's name and time"
+  - "one message to the requester, and the reviewer's name and time" to "two
+  records, linked both ways, from one decision"
+  - "REJECTED with a reason; no task is created" to "two records, linked both
+  ways, from one decision"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.18  fig4-notification-flow.png
+  Fan-out and the two idempotence mechanisms
+Marks the drawing carries, in the order the SVG has them:
+  - 4 — Notification fan-out and its two idempotence mechanisms
+  - vity created
+  - fy_assignee = true
+  - s.where(name==person)
+  - d, else 'department'
+  - ger_notification
+  - if (uid, title,
+  - age) already exists
+  - fications.set(...)
+  - 'Calendar' · priority
+  - ed from the event
+  - n in the bell
+  - on /notifications
+  - p 08:00 cron
+  - ery 6 hours
+  - y ≤ date
+  - day + 2 ?
+  - us ≠
+  - leted ?
+  - nded_at
+  - ady set?
+  - fications.set
+  - date { reminded_at }
+  - am events
+  -
+  - stream
+  - vents
+  - < today ?
+  - due_notified_at
+  - date { overdue_notified_at }
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.19  fc-notify.png
+  Flow chart of how one message reaches one person, and of why it is not sent
+  twice
+  Title inside the drawing: "How one message reaches one person, and why it
+  is not sent twice"
+Shapes, in the order the reader meets them:
+  - ellipse: something happened: an activity, a task, a decision, a join
+  - rectangle: the caller writes the title and the body; no model is asked
+  - rectangle: resolve the recipient, by e-mail then by name
+  - diamond: same recipient and title, unread, in the last minutes?
+  - rectangle: drop it - the guard in trigger_notification
+  - lidded box: notifications: theirs, or the department channel
+  - parallelogram: the client reads /notifications and the unread count
+  - diamond: did the person open it?
+  - rectangle: mark that row read, or mark all read
+  - ellipse: their rows belong to them; the channel row is shared
+Arrows, with the branch word where a test has two answers:
+  - "same recipient and title, unread, in the last minutes?" to "drop it -
+  the guard in trigger_notification" [yes]
+  - "drop it - the guard in trigger_notification" to "their rows belong to
+  them; the channel row is shared" [nothing written]
+  - "did the person open it?" to "mark that row read, or mark all read" [yes]
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.20  fc-ai.png
+  Flow chart of an assistant screen: compute first, phrase second, fall back
+  always
+  Title inside the drawing: "An assistant screen: compute first, phrase
+  second, fall back always"
+Shapes, in the order the reader meets them:
+  - ellipse: a summary, a today list, a queue or a digest is opened
+  - rectangle: read the records and compute: counts, risk, waiting time
+  - diamond: which route is asking?
+  - rectangle: five of the six: build the sentences from the numbers and stop
+  - diamond: is a model key configured?
+  - rectangle: use the computed sentence, labelled as computed
+  - rectangle: one call, the facts in the prompt, a twenty second timeout
+  - diamond: a usable answer back in time?
+  - rectangle: keep the computed wording; the numbers never came from a model
+  - rectangle: the model's wording, and the source line names the model
+  - parallelogram: the screen shows the sentence and where it came from
+  - ellipse: a demonstration with no key is still a correct demonstration
+Arrows, with the branch word where a test has two answers:
+  - "a summary, a today list, a queue or a digest is opened" to "read the
+  records and compute: counts, risk, waiting time"
+  - "read the records and compute: counts, risk, waiting time" to "which
+  route is asking?"
+  - "which route is asking?" to "five of the six: build the sentences from
+  the numbers and stop" [no model asked]
+  - "which route is asking?" to "is a model key configured?" [the summary]
+  - "is a model key configured?" to "use the computed sentence, labelled as
+  computed" [no key]
+  - "is a model key configured?" to "one call, the facts in the prompt, a
+  twenty second timeout" [key present]
+  - "one call, the facts in the prompt, a twenty second timeout" to "a usable
+  answer back in time?"
+  - "a usable answer back in time?" to "keep the computed wording; the
+  numbers never came from a model" [no]
+  - "a usable answer back in time?" to "the model's wording, and the source
+  line names the model" [yes]
+  - "five of the six: build the sentences from the numbers and stop" to "the
+  screen shows the sentence and where it came from"
+  - "use the computed sentence, labelled as computed" to "the screen shows
+  the sentence and where it came from"
+  - "the model's wording, and the source line names the model" to "the screen
+  shows the sentence and where it came from"
+  - "keep the computed wording; the numbers never came from a model" to "the
+  screen shows the sentence and where it came from"
+  - "the screen shows the sentence and where it came from" to "a
+  demonstration with no key is still a correct demonstration"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.21  fc-analytics.png
+  Flow chart of faculty analytics: the four weighted terms and the column
+  returned empty
+  Title inside the drawing: "Faculty analytics: the four terms, and the
+  column left empty"
+Shapes, in the order the reader meets them:
+  - ellipse: the desk opens faculty analytics
+  - lidded box: the task rows and every FACULTY profile are read
+  - diamond: did any profile come back?
+  - rectangle: the names are taken off the task rows instead
+  - rectangle: per person: completed, on time, late, pending, overdue, and
+  the progress sum
+  - rectangle: three rates: on time of completed, completed of total,
+  progress of the pending
+  - diamond: how many open tasks does the person carry?
+  - rectangle: none gives 50, one to three gives 100, four or five gives 70,
+  otherwise 100 minus ten each
+  - rectangle: 0.35 on time, plus 0.30 completion, plus 0.20 progress, plus
+  0.15 balance
+  - rectangle: the explanation lines are chosen by the same numbers, with a
+  recommendation under 75 or over 90
+  - rectangle: average_completion_time is returned empty: the record keeps no
+  completion timestamps
+  - parallelogram: the list is sorted by score, highest first
+  - ellipse: the empty column is the honest one, and it is labelled as such
+Arrows, with the branch word where a test has two answers:
+  - "the desk opens faculty analytics" to "the task rows and every FACULTY
+  profile are read"
+  - "the task rows and every FACULTY profile are read" to "did any profile
+  come back?"
+  - "did any profile come back?" to "the names are taken off the task rows
+  instead" [no]
+  - "did any profile come back?" to "per person: completed, on time, late,
+  pending, overdue, and the progress sum" [yes]
+  - "the names are taken off the task rows instead" to "per person:
+  completed, on time, late, pending, overdue, and the progress sum"
+  - "per person: completed, on time, late, pending, overdue, and the progress
+  sum" to "three rates: on time of completed, completed of total, progress of
+  the pending"
+  - "three rates: on time of completed, completed of total, progress of the
+  pending" to "how many open tasks does the person carry?"
+  - "how many open tasks does the person carry?" to "none gives 50, one to
+  three gives 100, four or five gives 70, otherwise 100 minus ten each"
+  - "none gives 50, one to three gives 100, four or five gives 70, otherwise
+  100 minus ten each" to "0.35 on time, plus 0.30 completion, plus 0.20
+  progress, plus 0.15 balance"
+  - "how many open tasks does the person carry?" to "0.35 on time, plus 0.30
+  completion, plus 0.20 progress, plus 0.15 balance"
+  - "0.35 on time, plus 0.30 completion, plus 0.20 progress, plus 0.15
+  balance" to "the explanation lines are chosen by the same numbers, with a
+  recommendation under 75 or over 90"
+  - "the explanation lines are chosen by the same numbers, with a
+  recommendation under 75 or over 90" to "average_completion_time is returned
+  empty: the record keeps no completion timestamps"
+  - "average_completion_time is returned empty: the record keeps no
+  completion timestamps" to "the list is sorted by score, highest first"
+  - "the list is sorted by score, highest first" to "the empty column is the
+  honest one, and it is labelled as such"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 5.22  fc-perms.png
+  Flow chart of what every protected request passes through, in order
+  Title inside the drawing: "What every protected request passes through, in
+  order"
+Shapes, in the order the reader meets them:
+  - parallelogram: a request arrives with a bearer token
+  - rectangle: decode the token: the subject is the e-mail address
+  - lidded box: load the profile that answers to it
+  - diamond: profile found, and ACTIVE?
+  - parallelogram: 401 or 403, before any handler runs
+  - diamond: is this a write only the desk may do?
+  - rectangle: check_role against the allow-list on the route
+  - rectangle: narrow the read: own rows, own department, or everything
+  - rectangle: the handler runs, and queues any message itself
+  - diamond: did the storage answer with an error?
+  - parallelogram: 503 with one readable sentence, not a stack trace
+  - ellipse: the response, and a log line naming the caller
+Arrows, with the branch word where a test has two answers:
+  - "a request arrives with a bearer token" to "decode the token: the subject
+  is the e-mail address"
+  - "decode the token: the subject is the e-mail address" to "load the
+  profile that answers to it"
+  - "load the profile that answers to it" to "profile found, and ACTIVE?"
+  - "profile found, and ACTIVE?" to "401 or 403, before any handler runs"
+  [no]
+  - "profile found, and ACTIVE?" to "is this a write only the desk may do?"
+  [yes]
+  - "is this a write only the desk may do?" to "check_role against the
+  allow-list on the route" [yes]
+  - "is this a write only the desk may do?" to "narrow the read: own rows,
+  own department, or everything" [no]
+  - "check_role against the allow-list on the route" to "narrow the read: own
+  rows, own department, or everything"
+  - "narrow the read: own rows, own department, or everything" to "the
+  handler runs, and queues any message itself"
+  - "the handler runs, and queues any message itself" to "did the storage
+  answer with an error?"
+  - "did the storage answer with an error?" to "503 with one readable
+  sentence, not a stack trace" [yes]
+  - "did the storage answer with an error?" to "the response, and a log line
+  naming the caller" [no]
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 6.2  fc-export.png
+  Flow chart of exporting the week the screen is showing
+  Title inside the drawing: "Exporting the week the screen is showing"
+Shapes, in the order the reader meets them:
+  - ellipse: the desk sets the filters and the month to export
+  - rectangle: the visible events only: what the grid holds, not the whole
+  store
+  - rectangle: every row's date is normalised before it is written
+  - diamond: the .ics file or the .csv file?
+  - rectangle: one VEVENT per row: UID from the id, DTSTAMP now, summary,
+  location
+  - rectangle: nine columns and a header row, separators quoted
+  - diamond: is the event all-day?
+  - rectangle: DTSTART, and DTEND the next day: the range is exclusive
+  - rectangle: DTSTART and DTEND from the two time fields
+  - rectangle: fold every line past 75 octets, escape commas and semicolons
+  - parallelogram: downloadFile names the file after the ISO start of the
+  range
+  - ellipse: another client's import is the test, and it is in the suite
+Arrows, with the branch word where a test has two answers:
+  - "the desk sets the filters and the month to export" to "the visible
+  events only: what the grid holds, not the whole store"
+  - "the visible events only: what the grid holds, not the whole store" to
+  "every row's date is normalised before it is written"
+  - "every row's date is normalised before it is written" to "the .ics file
+  or the .csv file?"
+  - "the .ics file or the .csv file?" to "one VEVENT per row: UID from the
+  id, DTSTAMP now, summary, location" [calendar]
+  - "the .ics file or the .csv file?" to "nine columns and a header row,
+  separators quoted" [spreadsheet]
+  - "one VEVENT per row: UID from the id, DTSTAMP now, summary, location" to
+  "is the event all-day?"
+  - "is the event all-day?" to "DTSTART, and DTEND the next day: the range is
+  exclusive" [yes]
+  - "is the event all-day?" to "DTSTART and DTEND from the two time fields"
+  [no]
+  - "DTSTART, and DTEND the next day: the range is exclusive" to "fold every
+  line past 75 octets, escape commas and semicolons"
+  - "DTSTART and DTEND from the two time fields" to "fold every line past 75
+  octets, escape commas and semicolons"
+  - "nine columns and a header row, separators quoted" to "fold every line
+  past 75 octets, escape commas and semicolons"
+  - "fold every line past 75 octets, escape commas and semicolons" to
+  "downloadFile names the file after the ISO start of the range"
+  - "downloadFile names the file after the ISO start of the range" to
+  "another client's import is the test, and it is in the suite"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 6.3  fc-dashboard.png
+  Flow chart of the desk's dashboard, and of where each figure on the page
+  comes from
+  Title inside the drawing: "The desk's dashboard: where each figure on the
+  page comes from"
+Shapes, in the order the reader meets them:
+  - ellipse: the desk signs in and the dashboard is mounted
+  - rectangle: three calls go out together, and each is allowed to fail alone
+  - lidded box: the counts, the recent activity rows, the assistant's summary
+  - diamond: did that one answer?
+  - rectangle: the number is read off the record: employees, pending tasks,
+  approvals
+  - rectangle: the literal written in the component stands in: 4, 2, 9 and
+  92%
+  - diamond: is the activity list empty?
+  - rectangle: the four sample rows in the file are shown, and are labelled
+  nowhere
+  - parallelogram: four cards, three links to the desks, one line of insight
+  - diamond: does the caller hold a desk role?
+  - rectangle: the same page, narrowed to the rows they may read
+  - ellipse: one page, two very different sets of numbers behind it
+Arrows, with the branch word where a test has two answers:
+  - "the desk signs in and the dashboard is mounted" to "three calls go out
+  together, and each is allowed to fail alone"
+  - "three calls go out together, and each is allowed to fail alone" to "the
+  counts, the recent activity rows, the assistant's summary"
+  - "the counts, the recent activity rows, the assistant's summary" to "did
+  that one answer?"
+  - "did that one answer?" to "the number is read off the record: employees,
+  pending tasks, approvals" [yes]
+  - "did that one answer?" to "the literal written in the component stands
+  in: 4, 2, 9 and 92%" [no]
+  - "the number is read off the record: employees, pending tasks, approvals"
+  to "is the activity list empty?"
+  - "the literal written in the component stands in: 4, 2, 9 and 92%" to "is
+  the activity list empty?"
+  - "is the activity list empty?" to "the four sample rows in the file are
+  shown, and are labelled nowhere" [yes]
+  - "is the activity list empty?" to "four cards, three links to the desks,
+  one line of insight" [no]
+  - "the four sample rows in the file are shown, and are labelled nowhere" to
+  "four cards, three links to the desks, one line of insight"
+  - "four cards, three links to the desks, one line of insight" to "does the
+  caller hold a desk role?"
+  - "does the caller hold a desk role?" to "the same page, narrowed to the
+  rows they may read" [faculty]
+  - "does the caller hold a desk role?" to "one page, two very different sets
+  of numbers behind it" [desk]
+  - "the same page, narrowed to the rows they may read" to "one page, two
+  very different sets of numbers behind it"
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 6.10  fc-verify.png
+  Flow chart of the verification procedure, in four steps
+  Title inside the drawing: "How every number in Chapter 6 was produced, and
+  how to repeat it"
+Shapes, in the order the reader meets them:
+  - ellipse: a reviewer with the repository and a laptop
+  - rectangle: cd backend, then python -m pytest -q
+  - parallelogram: both suites on the in-memory double: 82 cases, no network
+  - rectangle: cd frontend, then npm run test:utils
+  - parallelogram: the nine calendar cases, including the export folding
+  - rectangle: python scripts/api_surface_sweep.py
+  - parallelogram: every documented read: timed, sized, a 5xx fails the run
+  - rectangle: start the server, open /docs and /api/v1/health
+  - parallelogram: the mode it is running in, and the 83 operations listed
+  - ellipse: the four commands are the verification; nothing else is trusted
+  Style: black ink on white, one grey fill only for what the system refuses;
+  no colour, no shadow, no gradient, no 3-D; 600 dpi; 7 pt minimum at 15.5
+  cm; every label above present; nothing invented.
+Fig. 6.4  the photograph
+  Nothing to draw. The register pages and the shared calendar sheet from
+  §2.4, photographed as they were handed over, one spread per shot, pasted
+  into the slot that number holds in §6.2.1's neighbourhood.
 
 
 --------------------------------------------------------------------
 5. THE SPACES ONLY THE OFFICE CAN FILL
 --------------------------------------------------------------------
 
-Three dashed boxes are left in the file, and they are the only three:
-
-  the college logo on the cover, 3.3 x 3.7 cm;
-  the institute letterhead above the vision page, 17.1 x 3.2 cm;
-  the certificate page, which has to be printed, signed and stamped on the
-  reverse and scanned back in over itself. The signature grid and the External
-  Examiner block are empty because the signatures are not ours to type.
-
-Two front-matter pages also need a decision rather than a picture: the list of
-publications, where any row with no paper behind it should be deleted, and the
-course-outcome correlation table, whose strength cells are the department's scale
-(usually 1, 2 or 3) once the guide has confirmed which outcomes the course carries.
-
-The appendices are the administrative record. Each is a heading, one line saying
-what goes there, and a space for a scan:
-
-  APPENDIX I     the similarity report, first page with the percentage, then
-                 every matching-source page, attached as issued.
-  APPENDIX II    the manuscript and the covering letter or acceptance mail; if
-                 nothing has been accepted by the submission date, delete this
-                 appendix and its index line rather than leaving it empty.
-  APPENDIX III   publication and conference certificates, one per side, in the
-                 order of the list of publications.
-  APPENDIX IV    competition or hackathon certificates, and any copyright or
-                 patent acknowledgement.
-  APPENDIX V     the review presentation as handouts, six slides to a page, the
-                 file that went to the department and not a later edit of it.
-  APPENDIX VI    the user manual, which is in the file as written text; it names
-                 the figures in Chapters 5 and 6 rather than repeating them.
-  APPENDIX VII   registration or allotment letter signed by the guide, the two
-                 internal review marking sheets, no-dues and library clearance,
-                 the current semester fee receipt, the bonafide certificate,
-                 receipts for anything paid (invoice and proof together),
-                 participation certificates for anything cited, and any letter
-                 permitting the use of an organisation's real workflow.
-  APPENDIX VIII  the needs-analysis record that Sec. 2.4 is based on: the register
-                 pages for the two terms, the shared calendar sheet printed with
-                 its own column widths, one blank and one filled room or leave
-                 note, and the dated notes of the discussion with the Head of
-                 Department with his initials.
-
-The last page of the .docx is a FILL-IN CHECKLIST that repeats the list above for
-whoever is binding the report. Delete it before binding.
-
 
 --------------------------------------------------------------------
 6. WHAT THE REPORT DOES NOT CLAIM
 --------------------------------------------------------------------
 
-The numbers that are measurements: 18 route modules, 83 operations in the
-generated interface description and 81 of them under /api/v1 over 61 paths, 16
-collections, 16 routed screens, 10 roles, 91 automated cases with 244 assertions
-across three suites, and a sweep of 35 documented reads that returned 30 answers,
-5 not-found refusals and no server error. Sec. 5.4, Sec. 6.2 and README.md give
-the three commands that reproduce all of it on any laptop, offline:
-python -m pytest -q, npm run test:utils, and python
-scripts/api_surface_sweep.py.
 
-The four dashboard figures - the productivity percentage, the efficiency figure on
-the summary screen, the same productivity number under analytics, and the fixed
-greeting - are literals in the response builders, and Sec. 6.4 says so in the
-open; Fig. 6.3 is a flow chart of exactly where each of them comes from.
-
-There is no user study, no scale test and no evaluation of the model's prose, so
-the report contains no hours-saved figure and no "N users found this useful"
-sentence. Sec. 2.4 is a documentary study of the department's own papers, not a
-questionnaire, because no questionnaire was run; the papers themselves go in
-Appendix VIII so that every sentence in Sec. 2.4 can be checked against them.
