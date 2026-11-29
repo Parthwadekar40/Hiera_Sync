@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import collections
 import json
+from collections import Counter
 import os
 import pathlib
 import re
@@ -274,6 +275,8 @@ class Builder:
         self.toc = []
         self.figure_rows = []
         self.table_rows = []
+        self.chapter = ""
+        self.figc = {}
         self.src = 0
 
     # body paragraph: 11 pt, 1.5, justified, indent 0.51 cm / first line 1.17 cm
@@ -380,6 +383,26 @@ class Builder:
         name = bkey("f", number)
         bookmark(cap, name)
         self.figure_rows.append((number, caption, name))
+
+    def next_fig(self, number):
+        """An `auto` or empty number becomes the next one in this chapter."""
+        if str(number).strip().lower() in ("", "auto"):
+            self.figc[self.chapter] = self.figc.get(self.chapter, 0) + 1
+            return f"{int(self.chapter)}.{self.figc[self.chapter]}"
+        self.figc[self.chapter] = max(self.figc.get(self.chapter, 0), int(str(number).split(".")[1]))
+        return str(number)
+
+    def check_numbers(self):
+        bad = []
+        for kind, rows in (("figure", self.figure_rows), ("table", self.table_rows)):
+            seen = {}
+            for number, _label, _bm in rows:
+                if not number:
+                    continue
+                seen.setdefault(number, 0)
+                seen[number] += 1
+            bad += [f"duplicate {kind} number {k} x{v}" for k, v in seen.items() if v > 1]
+        return bad
 
     def table(self, title, header, rows, widths=None, size=9):
         tname = ""
@@ -906,6 +929,7 @@ def render(b, lines, first_chapter_break=True):
         m = CH_RE.match(line)
         if m:
             no, title = m.group(1), m.group(2).strip().upper()
+            b.chapter = no
             doc = b.doc
             if not (no == "1" and not first_chapter_break):
                 doc.add_page_break()
@@ -928,7 +952,7 @@ def render(b, lines, first_chapter_break=True):
             while len(parts) < 3:
                 parts.append("")
             width = float(parts[3]) if len(parts) > 3 and parts[3] else 443.0
-            b.figure(parts[0], parts[1], parts[2], width)
+            b.figure(parts[0], b.next_fig(parts[1]), parts[2], width)
             i += 1
             continue
 
@@ -941,6 +965,7 @@ def render(b, lines, first_chapter_break=True):
             continue
 
         if line.startswith("[[TABLE"):
+            folded = 0
             block = []
             first = re.sub(r"^\[\[TABLE\s*", "", line)
             block.append(first)
@@ -954,6 +979,31 @@ def render(b, lines, first_chapter_break=True):
                     cur, closed = cur[:-2].rstrip(), True
                 block.append(cur)
                 i += 1
+            # A long row or a long header is often wrapped in the source; this markup
+            # means one row per line, so the wraps are folded back before parsing. The
+            # widest line below the header fixes the column count, and a header line is
+            # complete when it holds that many cells plus the title.
+            def _cells(txt):
+                return [c.strip() for c in txt.split("|")]
+
+            def _fold(a, b):
+                if not _cells(a)[-1] or not _cells(b)[0]:
+                    return a.rstrip().rstrip("|").rstrip() + " | " + b.lstrip().lstrip("|").lstrip()
+                return a.rstrip() + " " + b.lstrip()
+
+            counts = [len(_cells(x)) for x in block[1:]]
+            target = Counter(counts).most_common(1)[0][0] if counts else 1
+            k = 0
+            while k + 1 < len(block):
+                want = target + 1 if k == 0 else target
+                while k + 1 < len(block) and len(_cells(block[k])) < want:
+                    trial = _fold(block[k], block[k + 1])
+                    if len(_cells(trial)) > want:
+                        break
+                    block[k] = trial
+                    del block[k + 1]
+                    folded += 1
+                k += 1
             title_and_head = block[0]
             cells = [c.strip() for c in title_and_head.split("|")]
             title = cells[0] if cells[0].lower().startswith("table") else ""
@@ -975,11 +1025,11 @@ def render(b, lines, first_chapter_break=True):
             while i < n and lines[i].strip() and not is_marker(lines[i]):
                 txt += " " + lines[i].strip()
                 i += 1
-            num = re.match(r"^[A-Z]+ ([\d.]+)$", label)
+            num = re.match(r"^[A-Z]+ ([\d.]+|auto)$", label)
             if num:
                 cap = re.search(r"Caption:\s*Figure\s+[\d.]+\s+(.+?)\.?\s*$", txt) or \
                     re.search(r"Figure\s+[\d.]+\s+(.+?)\.?\s*$", txt)
-                b.figure("", num.group(1), cap.group(1) if cap else txt[:70])
+                b.figure("", b.next_fig(num.group(1)), cap.group(1) if cap else txt[:70])
             b.todo(re.sub(r"\s*Caption:\s*$", "", txt), label)
             continue
 
@@ -1257,6 +1307,11 @@ def main():
     if marks:
         checklist(b, marks)
 
+    bad = b.check_numbers()
+    if bad:
+        print("NUMBER PROBLEMS:", "; ".join(bad))
+    else:
+        print("number check: no duplicate figure or table numbers")
     update_fields_on_open(doc)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc.save(OUT)

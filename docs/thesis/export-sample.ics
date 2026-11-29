@@ -1,0 +1,86 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//HieraSync AI//Academic Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:evt_seed_1@hiera-sync
+DTSTAMP:20261129T142641Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:Course File Verification — TYAIML
+DESCRIPTION:Auto-seeded department activity — edit or delete it from the c
+ alendar. · Owner: Mrs. Neha Gurnani · Type: Department Activity
+LOCATION:Seminar Hall
+END:VEVENT
+BEGIN:VEVENT
+UID:evt_seed_2@hiera-sync
+DTSTAMP:20261129T142641Z
+DTSTART:20261128T100000
+DTEND:20261128T130000
+SUMMARY:Minor Project Internal Review
+DESCRIPTION:Auto-seeded department activity — edit or delete it from the c
+ alendar. · Owner: Dr. Animesh Tayal · Type: Academic
+LOCATION:AI Lab
+END:VEVENT
+BEGIN:VEVENT
+UID:evt_seed_3@hiera-sync
+DTSTAMP:20261129T142641Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:AI/ML Research Paper Discussion
+DESCRIPTION:Auto-seeded department activity — edit or delete it from the c
+ alendar. · Owner: Dr. Bhushan Mahendra Manjre · Type: Research
+LOCATION:Seminar Hall
+END:VEVENT
+BEGIN:VEVENT
+UID:evt_seed_4@hiera-sync
+DTSTAMP:20261129T142641Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Faculty Coordination Meeting
+DESCRIPTION:Auto-seeded department activity — edit or delete it from the c
+ alendar. · Owner: Ms. Sweta Arun Bokade · Type: Meeting
+LOCATION:AI Lab
+END:VEVENT
+BEGIN:VEVENT
+UID:evt_seed_5@hiera-sync
+DTSTAMP:20261129T142641Z
+DTSTART:20261207T100000
+DTEND:20261207T130000
+SUMMARY:Hands-on Workshop: LLM Fine-tuning
+DESCRIPTION:Auto-seeded department activity — edit or delete it from the c
+ alendar. · Owner: Dr. Animesh Tayal · Type: Workshop
+LOCATION:Seminar Hall
+END:VEVENT
+BEGIN:VEVENT
+UID:evt_seed_6@hiera-sync
+DTSTAMP:20261129T142641Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Mid-Semester Assessment — SYAIML
+DESCRIPTION:Auto-seeded department activity — edit or delete it from the c
+ alendar. · Owner: Ms. Preeti Deshmukh · Type: Academic
+LOCATION:AI Lab
+END:VEVENT
+BEGIN:VEVENT
+UID:evt_seed_7@hiera-sync
+DTSTAMP:20261129T142641Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Industry Visit — Nagpur AI Park
+DESCRIPTION:Auto-seeded department activity — edit or delete it from the c
+ alendar. · Owner: Mrs. Neha Gurnani · Type: Department Activity
+LOCATION:Seminar Hall
+END:VEVENT
+BEGIN:VEVENT
+UID:evt_seed_8@hiera-sync
+DTSTAMP:20261129T142641Z
+DTSTART:20261216T100000
+DTEND:20261216T130000
+SUMMARY:Final Year Project Review — Phase 2
+DESCRIPTION:Auto-seeded department activity — edit or delete it from the c
+ alendar. · Owner: Dr. Bhushan Mahendra Manjre · Type: Academic
+LOCATION:AI Lab
+END:VEVENT
+END:VCALENDAR

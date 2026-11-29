@@ -73,6 +73,18 @@ def test_optional_activity_fields_can_be_cleared_not_just_changed(api, hod):
     assert updated["title"] == "Venue pending"
 
 
+@pytest.fixture(scope="module", autouse=True)
+def _sample_records_exist_before_this_file_writes(api, hod):
+    """Touch the collection once, before any POST in this file can fill it.
+
+    The sample activities are written by the first read of an *empty* collection, so
+    a module that starts by creating an activity would leave nothing to seed and the
+    check below would fail for the wrong reason. Read once up front and the seeding
+    assertion means the same thing whether this file runs alone or with the suite.
+    """
+    api.get("/events", hod["token"])
+
+
 def test_empty_collection_is_seeded_with_editable_documents(api, teacher):
     rows = api.get("/events", teacher["token"]).json()
     seeded = [row for row in rows if str(row["id"]).startswith("evt_seed_")]
