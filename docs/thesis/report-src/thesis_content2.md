@@ -328,7 +328,8 @@ The domain layer is where the arithmetic lives. Risk and ranking functions are s
 import; the notification helper, the date normaliser and the scheduler jobs sit beside them. There is no
 separate service layer, which is a reasonable shortcut at this size and a debt at a larger one.
 
-Persistence is Firestore with sixteen top-level collections. Every collection is a sibling of the others, so
+Persistence is Firestore with sixteen top-level collections, fifteen of them stores and the sixteenth a
+`test` record the connectivity probe writes. Every collection is a sibling of the others, so
 there are no department sub-collections: keeping one department away from another is a filter in the query
 rather than a path in the database.
 
@@ -631,7 +632,8 @@ department and analytics processes and would add lines without adding informatio
 
 [[FIGURE dfd-level1.png | 5.3 | Level 1 data flow diagram, six processes and ten stores | 443]]
 
-The data model holds sixteen top-level collections, each a sibling of the others. The figure lists what each key
+The data model holds sixteen top-level collections, each a sibling of the others; fifteen are stores and the
+sixteenth is the `test` collection the connectivity probe writes. The figure lists what each key
 is, and marks the four references held by display name rather than by identifier, because those are the fragile
 edges and §5.5 explains what they cost.
 
