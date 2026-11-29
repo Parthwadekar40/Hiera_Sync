@@ -1118,7 +1118,7 @@ def references(b, V, anchors):
             write_text(p, group.rstrip(":") + ":", size=11)
         for idx, text in enumerate(entries, start=1):
             p = doc.add_paragraph()
-            _spacing(p, 1.0, 0, 12)
+            _spacing(p, 1.0, 0, 4)
             p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             p.paragraph_format.left_indent = cm(35.3 if plain else 7.1)
             run = p.add_run(f"{idx}." if plain else f"[{idx}]  ")
@@ -1308,7 +1308,7 @@ def main():
     marks = [p.text[2:].split("]  ", 1)[1] for p in doc.paragraphs
              if p.text.startswith("[ ") and "]  " in p.text and not p.text.startswith("[ paste")]
     if marks:
-        checklist(b, marks)
+        pass  # the yellow boxes in the body are their own checklist
 
     bad = b.check_numbers()
     if bad:
