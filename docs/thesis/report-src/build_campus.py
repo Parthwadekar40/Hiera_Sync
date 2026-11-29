@@ -848,8 +848,12 @@ def abbreviation_page(b, V, anchors):
             tbl.cell(r, c).width = Emu(int(w * 12700))
 
 
-def publication_page(b, V, anchors):
-    """The sample puts this list under the abbreviation table, on the same page."""
+def publication_page(b, V, anchors, break_after=True):
+    """The sample puts this list under the abbreviation table, on the same page.
+
+    ``break_after`` is switched off when the body opens with a section break,
+    because a page break followed by a next-page section break prints a blank
+    page between the front matter and the first chapter divider."""
     doc = b.doc
     b.centred("LIST OF PUBLICATION / PARTICIPATION / COPYRIGHT", 13,
               mark=anchors["publications"], before=18, after=12)
@@ -873,7 +877,8 @@ def publication_page(b, V, anchors):
     doc.add_paragraph()
     b.todo("Replace these rows with what actually exists and delete the rows without a paper behind them; "
            "the list is checked against Appendix II, III and IV.", "EDIT THIS PAGE")
-    doc.add_page_break()
+    if break_after:
+        doc.add_page_break()
     return
 
 
@@ -1237,7 +1242,7 @@ def main():
     list_page(b, "LIST OF TABLES", ("Table No.", "Table Name", "Page"), by_number(scratch.table_rows),
               anchors["tables"])
     abbreviation_page(b, V, anchors)
-    publication_page(b, V, anchors)
+    publication_page(b, V, anchors, break_after=(FOLIO_MODE != "two-section"))
 
     if FOLIO_MODE == "two-section":
         body = doc.add_section(WD_SECTION.NEW_PAGE)
