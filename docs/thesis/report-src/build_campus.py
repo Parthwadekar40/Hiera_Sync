@@ -42,6 +42,7 @@ import re
 import sys
 
 from docx import Document
+from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement
@@ -58,6 +59,8 @@ FIGDIR = REPO / "docs" / "thesis" / "figures"
 PAPERFIG = REPO / "docs" / "figures"
 OUT = pathlib.Path(os.environ.get("THESIS_OUT") or
                    REPO / "docs" / "thesis" / "HieraSync_Project_Report.docx")
+
+FOLIO_MODE = (os.environ.get("THESIS_FOLIO") or "two-section").strip().lower()
 
 TNR = "Times New Roman"
 SANS = "Arial"
@@ -497,8 +500,15 @@ def setup(section, first_page=False):
     section.different_first_page_header_footer = False
 
 
-def folio(section):
-    """One continuous upper-roman folio, centred, 10 pt, on every page."""
+def folio(section, fmt="upperRoman", start=1):
+    """A centred 10 pt folio, styled the way the sample styles it.
+
+    The field itself is a plain PAGE: the format and the restart live on the
+    section (`w:pgNumType`), which is what lets the front matter run I, II, III
+    and the body restart at 1 without a second footer. Two sections is the
+    default; THESIS_FOLIO=roman keeps the sample's single continuous roman
+    sequence, which is also what its printed footers do - the approved report's
+    own index then disagrees with them, and the INDEX rows here never do."""
     section.footer.is_linked_to_previous = False
     par = section.footer.paragraphs[0]
     par.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -508,7 +518,7 @@ def folio(section):
     run = par.add_run()
     _font(run, 10)
     fld = OxmlElement("w:fldSimple")
-    fld.set(qn("w:instr"), "PAGE \\* ROMAN")
+    fld.set(qn("w:instr"), "PAGE")
     inner = OxmlElement("w:r")
     rpr = OxmlElement("w:rPr")
     rf = OxmlElement("w:rFonts")
@@ -525,9 +535,12 @@ def folio(section):
     fld.append(inner)
     par._p.append(fld)
     sectpr = section._sectPr
+    existing = sectpr.find(qn("w:pgNumType"))
+    if existing is not None:      # add_section copies the previous properties
+        sectpr.remove(existing)
     pg = OxmlElement("w:pgNumType")
-    pg.set(qn("w:fmt"), "upperRoman")
-    pg.set(qn("w:start"), "1")
+    pg.set(qn("w:fmt"), fmt)
+    pg.set(qn("w:start"), str(int(start)))
     sectpr.insert_element_before(pg, "w:cols", "w:formProt", "w:vAlign", "w:noEndnote", "w:titlePg",
                                  "w:textDirection", "w:bidi", "w:rtlGutter", "w:docGrid",
                                  "w:printerSettings")
@@ -751,7 +764,7 @@ def index_page(b, V, toc, anchors):
         run = p.add_run("\t")
         _font(run, 11, name=SANS)
         if page_field:
-            field(p, f"PAGEREF {page_field} \\h" + (" \\* ARABIC" if arabic else " \\* roman"),
+            field(p, f"PAGEREF {page_field} \\h" + (" \\* ARABIC" if arabic else " \\* ROMAN"),
                   size=11, bold=bold)
         else:
             write_text(p, extra_tab or "\u2014", size=11, bold=bold)
@@ -772,7 +785,7 @@ def index_page(b, V, toc, anchors):
             row(f"{number} {title}", mark, arabic=True, indent=79.2, bold=False)
     row("REFERENCES", anchors["references"], arabic=True, indent=25.9)
     for tag, title in V["appendix_titles"]:
-        row(f"{tag} {title}", anchors.get(tag) or None, indent=25.9, extra_tab="\u2014")
+        row(f"{tag} {title}", anchors.get(tag) or None, arabic=True, indent=25.9)
     doc.add_page_break()
 
 
@@ -877,7 +890,7 @@ def is_marker(line):
     return bool(s.startswith("- ") or re.match(r"^\d+\.\s", s))
 
 
-def render(b, lines):
+def render(b, lines, first_chapter_break=True):
     i, n = 0, len(lines)
     while i < n:
         line = lines[i].strip()
@@ -889,7 +902,8 @@ def render(b, lines):
         if m:
             no, title = m.group(1), m.group(2).strip().upper()
             doc = b.doc
-            doc.add_page_break()
+            if not (no == "1" and not first_chapter_break):
+                doc.add_page_break()
             for _ in range(11):
                 par = doc.add_paragraph()
                 _spacing(par, 1.5, 0, 0)
@@ -1225,7 +1239,11 @@ def main():
     abbreviation_page(b, V, anchors)
     publication_page(b, V, anchors)
 
-    render(b, lines)
+    if FOLIO_MODE == "two-section":
+        body = doc.add_section(WD_SECTION.NEW_PAGE)
+        setup(body)
+        folio(body, "decimal", 1)
+    render(b, lines, first_chapter_break=(FOLIO_MODE != "two-section"))
     references(b, V, anchors)
     appendices(b, V, anchors)
 

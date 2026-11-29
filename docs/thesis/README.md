@@ -76,10 +76,22 @@ rebuild.
 The INDEX, the LIST OF FIGURES and the LIST OF TABLES carry Word `PAGEREF`
 fields rather than typed digits, so the numbers fill themselves: open the file
 and let Word update the fields when it offers to, or press Ctrl+A then F9 before
-printing. The folio is a `PAGE \* ROMAN` field on every page, cover included,
-which is what the approved sample does; the sample's own index prints its chapter
-pages in arabic, so the body rows ask for `\* ARABIC` and the front-matter rows
-for `\* roman`.
+printing.
+
+The folio is a plain `PAGE` field and the format lives on the section, which is
+what keeps the two consistent: front matter runs I, II, III … and the body
+restarts at 1, 2, 3 in arabic, so an index row and the number printed at the
+foot of that page always say the same thing. The approved sample numbers every
+page in roman, cover included, and then lists its body pages in arabic — its own
+index does not match its own footers. If the guide wants the single continuous
+roman sequence instead, build once with the alternative:
+
+    THESIS_FOLIO=roman python docs/thesis/report-src/build_campus.py
+
+That collapses the document back to one section. Everything else, including the
+`CHAPTER NO. n` divider pages, is identical either way, so re-building this way
+after the figures have been pasted costs nothing.
+
 
 ## What still needs a human
 
