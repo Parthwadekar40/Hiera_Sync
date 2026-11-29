@@ -1250,7 +1250,10 @@ def main():
     if not CONTENT.exists():
         sys.exit(f"missing {CONTENT}")
     V = load_vars()
-    lines = CONTENT.read_text().splitlines()
+    # a line of <!-- ... --> is markup for the fill scripts and for a reader of the
+    # source, never text for the document
+    lines = re.sub(r"^[ \t]*<!--.*?-->[ \t]*$", "", CONTENT.read_text(),
+                   flags=re.M | re.S).splitlines()
     anchors = {"certificate": "bm_cert", "declaration": "bm_dec", "acknowledgement": "bm_ack",
                "abstract": "bm_abs", "index": "bm_idx", "figures": "bm_figs", "tables": "bm_tabs",
                "abbreviations": "bm_abb", "publications": "bm_pub", "references": "bm_ref"}

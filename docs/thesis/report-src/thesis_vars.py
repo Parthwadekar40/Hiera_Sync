@@ -177,8 +177,9 @@ V = {
         ],
         "APPENDIX VI": [
             "This manual is written as a numbered task list rather than as a tour of the interface. Every "
-            "step below was performed on the running system, and the boxes mark the screens that need a "
-            "screenshot taken; the shot list in docs/thesis/prompt.txt gives the settings to use.",
+            "step below was performed on the running system, and where a step reads better as a path than as a "
+            "page, the figure in Chapter 5 or Chapter 6 that draws that path is named beside it: a drawing of "
+            "the code says the same thing on the day it is read, and a photograph of one afternoon does not.",
         ],
         "APPENDIX VII": [
             "This appendix collects the administrative papers the department asks to see with the report. "
@@ -240,8 +241,10 @@ V = {
     # The user manual, in the order the approved sample uses: numbered topics, a
     # paragraph or a bullet list under each, and a screenshot box where the screen
     # has to be shown. Each entry is (heading, [(kind, payload), ...]) where kind
-    # is "p" paragraph, "b" bullets, "s" sub-heading, "x" see-the-main-report line
-    # and "t" the box a screenshot is pasted into.
+    # is "p" paragraph, "b" bullets, "s" sub-heading, and "x" the see-the-main-report
+    # line that points at the figure in Chapter 5 or Chapter 6 instead of a screenshot.
+    # "t" (an empty box for a pasted screenshot) is still supported by the builder but
+    # is used nowhere: a manual that asks the reader for a picture is not a manual.
     # --------------------------------------------------------------------------
     "user_manual": [
         ("1. Overview", [
@@ -252,7 +255,9 @@ V = {
                   "applies the same rule again before it answers."),
             ("p", "For a demonstration the internal address is enough; for use the department should be given "
                   "the hosted HTTPS URL."),
-            ("t", "The sign-in screen as a first-time user sees it, with the demo hint line visible."),
+            ("x", "The path a sign-in takes, and the two different failures it can answer with, are drawn in "
+                   "Figure 5.8 and described in \u00a75.2.1. This manual gives no photograph of a page: a drawing "
+                   "of the code says the same thing and stays true on the day of the viva."),
         ]),
         ("2. Aim", [
             ("p", "To give one department a single place where an activity, a task or a request is a record "
@@ -346,8 +351,9 @@ V = {
                   "a risk score with its reason sentences on every open task, one notification per activity "
                   "created, the exported file opening in a calendar client we do not control, and the "
                   "readiness endpoint naming the storage in use."),
-            ("t", "The calendar on a week with real activities, and beside it the readiness endpoint in a "
-                   "second tab."),
+            ("x", "How the calendar screen arrives at every figure on it is Figure 5.12; what the readiness "
+                   "endpoint answers is the listing in \u00a76.2. Both can be produced from the repository in a "
+                   "minute, which is why neither is shown here as a picture of a laptop."),
         ]),
         ("10. Project outcome", [
             ("b", ["CO1 Apply: model a department\u2019s coordination work as records with state, owners and "

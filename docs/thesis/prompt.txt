@@ -1,246 +1,260 @@
-HIERASYNC AI — PROJECT REPORT: THE PICTURES THE REPORT STILL NEEDS
-===================================================================
+HIERASYNC AI - PROJECT REPORT: THE PROMPT, THE FIGURES AND THE FILES
+====================================================================
 
-Companion to HieraSync_Project_Report.docx, which is set out in the format of
-the report the guide approved: US Letter (8.5 x 11 in), Times New Roman 11 pt
-body at 1.5 spacing, left margin 64 pt / right 59 pt / top and bottom 57.6 pt,
-one continuous upper-roman folio in the footer from the cover page onwards,
-"CHAPTER NO. n" divider page before every chapter, section heads "n.n TITLE"
-in 12 bold with the number in Arial, sub-heads "n.n.n Title" in 11 bold italic,
-figure captions 10 pt italic centred below the picture, table titles 10 pt bold
-centred above a dotted 9 pt table, code extracts indented 2.3 cm in the body
-face, and references as "[n]" in Arial followed by the entry single-spaced.
-
-Nothing in the report describes a picture that is not listed here. The empty
-boxes in the .docx are exactly the list below; nothing was filled in with a
-placeholder image, a fake screenshot or an invented scan.
-
-The report is generated, so change the source and rebuild instead of editing
-many paragraphs by hand:
-
-    /home/user/tools/thesis/thesis_vars.py      cover names, guide, coordinator,
-        HOD, principal, session and course code, the vision/mission/PEO page,
-        the abstract, the acknowledgement, abbreviations, references, the
-        list-of-publication rows, the appendix slots, the user manual
-    /home/user/tools/thesis/thesis_content2.md  the eight chapters
-    build:  /home/user/tools/thesisenv/bin/python /home/user/tools/thesis/build_campus.py
-            THESIS_OUT=<where to save> to choose the output path
-
-The five markups the content file uses:
-
-    #CH1 TITLE                    divider page + chapter opener, goes in INDEX
-    ##1.1 TITLE                   section head (printed in caps)
-    ###5.1.1 Title                sub-head (printed as written)
-    [[FIGURE file.png | 3.2 | caption | 443]]     file, number, caption, width in pt
-    [[SCREENSHOT 5.10]] what to shoot ... Caption: Figure 5.10 the caption.
-    [[TABLE Table 4.1 title | A | B | C]]         then one row per line, split by |
-    [[SRCFILE path | function | lines | note]]    a real excerpt, read from the repo
-    [[TODO]] text                                 a yellow box only you can fill
-    [[PAGEBREAK]]
+Companion to HieraSync_Project_Report.docx. Two things are in here: the
+instructions the report was built from, so the same document can be produced
+again from a clean checkout, and the inventory of every picture in it, so no
+figure in the report is unexplained. Nothing in the .docx describes a picture
+that is not listed in Section 3.
 
 
-------------------------------------------------------------------
-SECTION 1 — SCREENSHOTS YOU HAVE TO TAKE (14 BOXES)
-------------------------------------------------------------------
+--------------------------------------------------------------------
+1. THE PROMPT THIS REPORT WAS BUILT FROM
+--------------------------------------------------------------------
 
-Run the system first. Both ways are fine; use the second one if the college
-network is the problem, because it needs nothing but a laptop:
+Written down as it was given, because the format of the report is somebody
+else's decision and the reasoning for each of the constraints is what a
+rebuild needs.
 
-    real data:    cd backend && python -m uvicorn app.main:app --reload
-                  cd frontend && npm run dev          ->  http://localhost:5173
-    offline demo: the same two commands with HIERASYNC_STORAGE=memory set
-                  before the backend one; GET /api/v1/health then says the
-                  in-memory double is live and sample data is seeded.
+  "Give me the project report for HieraSync AI in the format of this campus.pdf
+  file - that file is a senior's report that the guide approved, so copy the
+  way his document is made and the style of everything also. A4 is not
+  acceptable: use the paper size, the margins, the fonts, the heading style,
+  the caption style, the chapter divider pages, the page numbering, the
+  certificate page, the declaration, the acknowledgement, the index, the lists
+  of figures and tables, the references style and the appendices exactly as the
+  sample has them, and give me a direct download link.
 
-Settings for every shot, so the set looks like one session:
+  Everything has to be true to this repository. Do not invent performance
+  numbers, hours saved, a user study, a survey, a scale test or any evaluation
+  of the model's output. If a number cannot be produced from the code or from a
+  run, it does not go in. Where something can only be supplied by the office -
+  the signed certificate, the similarity report, the scans - leave that one
+  space and nothing else.
 
-    window 1440 x 900, browser zoom 100 %, address bar visible, no bookmarks
-    bar, dark mode off, the same signed-in account wherever the role allows it
-    PNG, named after the figure (figure-5-10-activity-modal.png)
-    in Word, click in the dashed box and Insert > Picture, then set the width
-    to 15.5 cm (440 pt), which is the widest the text block takes, centred.
-    Delete the dashed box afterwards: the caption line under it is already in
-    the report and must stay.
+  Do not ask me for test results or observations; produce them yourself from the
+  repository and quote what the run returned.
 
-  1. Figure 5.7   §5.2.1, after "...a stranger receives a refusal."
-        Register screen with the role dropdown open, and beside it the sign-in
-        screen showing the "no account with this email address" message. The
-        two failure messages are a claim in §5.2.1, so take both.
-
-  2. Figure 5.8   §5.2.1, after the cold-start paragraph
-        The department screen holding the eight-character invite code, then the
-        desk's pending-join queue with one request in it.
-
-  3. Figure 5.10  §5.2.2, after the export paragraph
-        The activity modal mid-edit: the date typed as "05 August 2026" in the
-        field, the type, the responsible person, the venue, and the four-stage
-        status rail visible.
-
-  4. Figure 5.11  §5.2.2, beside shot 3
-        The month view on a week that has real activities: day rail at the
-        left, one activity type filtered on.
-
-  5. Figure 5.13  §5.2.3, after the risk-bands figure
-        The task board as the desk sees it: all rows, the risk column readable.
-
-  6. Figure 5.14  §5.2.3, beside shot 5
-        The task list as one faculty member sees it: three rows, one expanded so
-        the reason sentences ("Only 1 days remaining.", "Faculty workload is
-        high (5 active tasks).") can be read. This shot is the evidence for
-        §3.3, so crop close rather than shrink the window.
-
-  7. Figure 5.15  §5.2.4, before §5.2.5
-        The approvals desk with the pending items in order and one dialog open
-        over it, showing approve / reject / comment.
-
-  8. Figure 5.16  §5.2.4, beside shot 7
-        A task request row and the task it created, same title and assignee,
-        side by side.
-
-  9. Figure 5.18  §5.2.5, after the notification-flow figure
-        The notifications page with one filter applied and the bell showing the
-        unread count, plus GET /api/v1/health in a second tab: the two together
-        are what §6.1 and §6.2 claim about the read sweep.
-
- 10. Figure 5.19  §5.2.6, before §5.2.7
-        The weekly summary screen twice, once with GEMINI_API_KEY in the
-        environment and once without, so the source line differs. If only one
-        is possible, take that one and say so in the caption.
-
- 11. Figure 5.20  §5.2.7, at the end of the section
-        The analytics table with the four computed columns and the empty
-        "average completion time" column in frame. The empty column is a point
-        the report makes, so do not crop it off.
-
- 12. Figure 6.1   §6.1
-        The exported .ics opened in Google Calendar, Outlook or Apple Calendar,
-        showing the same week as shot 4. This is the test that the export is a
-        standard file and not a private format.
-
- 13. Figure 6.2   §6.1
-        The dashboard after signing in as the desk, on the department's own
-        records, with the four placeholder figures still visible so that a
-        reviewer can ask about them (they are explained in §6.4).
-
- 14. Figure 6.3   §6.1, the evidence for §2.4
-        The register pages and the shared calendar sheet the needs analysis was
-        written from, photographed as they were handed over, one spread per
-        shot. If only one shot is possible, take the register page that shows a
-        status column missing.
+  Do not draw imaginary screens. I do not need pictures of a website, I need
+  content: add the flow charts, the DFDs, the ER diagram, the sequence diagram
+  and the other engineering diagrams, in the same style as the rest of the
+  document. Give the prompt file back with the thesis file."
 
 
-------------------------------------------------------------------
-SECTION 2 — THE ELEVEN DIAGRAMS THAT ARE ALREADY IN THE REPORT
-------------------------------------------------------------------
+--------------------------------------------------------------------
+2. THE FORMAT, REPRODUCED IN FULL
+--------------------------------------------------------------------
 
-These are real pictures, already inserted; the report has no invented content in
-them and they can be redrawn if the guide wants a different style.
+US Letter, 8.5 x 11 in. Margins: top 64 pt, right 59 pt, bottom 57.6 pt, left
+57.6 pt; footer 34 pt. Body Times New Roman 11 pt, 1.5 line spacing, justified,
+0.51 cm left indent with a 1.17 cm first-line indent, 7 pt after. Section heads
+"n.n TITLE" 12 pt bold with the number set in Arial; sub-heads "n.n.n Title"
+11 pt bold italic. Figure captions 10 pt italic, centred, below the picture;
+table titles 10 pt bold, centred, above a dotted 451 pt-wide table; source
+extracts indented 2.3 cm in the body face. One "CHAPTER NO. n" divider page
+before every chapter. One continuous upper-roman folio from the cover onwards.
+References as "[n]" in Arial, the entry single-spaced.
 
-    Figure 3.2  fig1-architecture.png      four layers and the one optional service
-    Figure 3.4  flowchart.png              creating a department activity
-    Figure 5.1  use-case.png               use cases and the role boundaries
-    Figure 5.2  dfd-level0.png             context diagram
-    Figure 5.3  dfd-level1.png             six processes and ten stores
-    Figure 5.4  fig2-data-model.png        the sixteen collections and their keys
-    Figure 5.5  er-diagram.png             entity-relationship view
-    Figure 5.6  sequence.png               sign in, create, notify, sweep
-    Figure 5.9  fig3-state-machines.png    activity, request and task rails
-    Figure 5.12 fig5-risk-bands.png        the score bands with worked examples
-    Figure 5.17 fig4-notification-flow.png fan-out and the two idempotence marks
+Front matter in this order: cover, certificate, declaration, certificate of
+originality, approval, vision/mission/PEO, abstract, acknowledgement, index,
+list of figures, list of tables, list of abbreviations. Chapters 1 to 8 in the
+department's order. Then the appendices and the publication list.
 
-The six analysis diagrams in docs/thesis/figures/ come from
-    /home/user/tools/thesis/make_thesis_diagrams.py
-(matplotlib, one canvas per figure, a 0-100 data space on both axes with
-aspect="equal", helpers named rect(), ellipse(), cyl(), actor(), arr()).
-Edit the label lists at the top of the figure's block, run the file, rebuild the
-report: the PNG is picked up by name from docs/thesis/figures/ or docs/figures/.
-The SVG beside each PNG is the editable original; open it in Inkscape or Figma
-to move boxes by hand and export at 300 dpi.
+The page numbers are Word fields. Open the file once and press Ctrl+A then F9
+before printing, or the folios and the index page numbers stay where the
+generator left them.
 
-House rules the set already keeps, which a redrawn version has to keep so that
-the figures still look like one set:
 
-* 12 pt minimum text height once the picture is 15.5 cm wide; the captions are
-  10 pt, so a smaller diagram reads as a smudge in print.
-* black ink on white, one grey (#F3F4F6) for "this is what the system refuses",
-  no colour, no shadows, no gradients, no 3-D.
-* straight lines 0.9 pt, arrowheads on one end, dashed = "never reaches browser".
+--------------------------------------------------------------------
+3. THE 43 FIGURES IN THE REPORT, AND WHERE EACH ONE COMES FROM
+--------------------------------------------------------------------
+
+Chapter 2
+  Fig. 2.1  cf6-7-needs.png        what the department's papers could and could
+                                   not answer, and the field that answers it now
+
+Chapter 3
+  Fig. 3.1  fig1-architecture.png  the four layers and the one optional service
+  Fig. 3.2  fc-risk.png            flow chart of Algorithm 1, the risk score
+  Fig. 3.3  flowchart.png          flow chart of creating a department activity
+  Fig. 3.4  cf3-5-roles.png        where a request is decided, and the scope rule
+  Fig. 3.5  fc-dates.png           flow chart of the date normaliser
+  Fig. 3.6  cf3-7-ranking.png      the three ranking screens, and what each computes
+  Fig. 3.7  fc-remind.png          flow chart of the reminder sweep and its markers
+  Fig. 3.8  cf3-9-boundaries.png   what leaves the deployment and what never does
+
+Chapter 4
+  Fig. 4.1  cf4-3-stack.png        the stack, in five bands, with the resolved
+                                   versions the suites ran against
+
+Chapter 5
+  Fig. 5.1  use-case.png           use cases and the role boundaries
+  Fig. 5.2  dfd-level0.png         context data flow diagram
+  Fig. 5.3  dfd-level1.png         level 1: six processes, ten stores
+  Fig. 5.4  fig2-data-model.png    the sixteen collections, keys and references
+  Fig. 5.5  er-diagram.png         entity-relationship view
+  Fig. 5.6  sequence.png           sign in, create an activity, notify, sweep
+  Fig. 5.7  cf5-2-modules.png      the eighteen route modules by operations
+  Fig. 5.8  fc-signin.png          flow chart of sign-in and its two failures
+  Fig. 5.9  fc-join.png            flow chart of starting a department
+  Fig. 5.10 fig3-state-machines.png the three state machines
+  Fig. 5.11 fc-activity.png        flow chart of writing an activity
+  Fig. 5.12 fc-calendar.png        flow chart of the calendar screen's numbers
+  Fig. 5.13 fig5-risk-bands.png    the score bands with worked examples
+  Fig. 5.14 fc-task.png            flow chart of a task to closure
+  Fig. 5.15 fc-mywork.png          flow chart of the task listing route
+  Fig. 5.16 fc-approval.png        flow chart of the approvals desk
+  Fig. 5.17 fc-request.png         flow chart of a request becoming a task
+  Fig. 5.18 fig4-notification-flow.png  fan-out and the two idempotence marks
+  Fig. 5.19 fc-notify.png          flow chart of one message to one person
+  Fig. 5.20 fc-ai.png           flow chart of an assistant screen
+  Fig. 5.21 fc-analytics.png     flow chart of faculty analytics
+  Fig. 5.22 fc-perms.png         flow chart of the permission chain
+  Fig. 5.23 cf5-4-suites.png       the three suites: cases and assertions
+  Fig. 5.24 cf5-5-defects.png      the four defects, and what each taught
+
+Chapter 6
+  Fig. 6.1  cf6-1-operations.png   81 operations over 61 paths, from the document
+  Fig. 6.2  fc-export.png          flow chart of the .ics and .csv writer
+  Fig. 6.3  fc-dashboard.png       flow chart of where each dashboard figure comes from
+  Fig. 6.4  cf6-6-health.png       what GET /api/v1/health answers in demo mode
+  Fig. 6.5  cf6-2-sweep.png        the 35 reads by status
+  Fig. 6.6  cf6-3-latency.png      wall-clock time of every read
+  Fig. 6.7  cf6-5-payload.png      the fourteen largest responses, in bytes
+  Fig. 6.8  cf6-4-risk.png         the seven states of Table 6.4 on the score scale
+  Fig. 6.9  fc-verify.png          flow chart of the verification a reviewer repeats
+
+Eighteen of these are flow charts of the code path, drawn from the file named in
+the caption under them; the bar charts and the tables in Chapter 6 are the output
+of the run described in Sec. 6.2. There is no picture of a screen anywhere in the
+report, and no diagram of a screen is claimed as one.
+
+
+--------------------------------------------------------------------
+4. REDRAWING ANYTHING, OR CHANGING THE DOCUMENT
+--------------------------------------------------------------------
+
+The report is generated, so the source is edited and the file rebuilt rather than
+the paragraphs being pushed about by hand:
+
+  docs/thesis/report-src/thesis_content2.md   the eight chapters, the 43 figure
+      slots, the 24 numbered tables and the 9 source extracts
+  docs/thesis/report-src/thesis_vars.py       the cover names, guide, coordinator,
+      HOD, principal, session and course code, the vision and PEO page, the
+      abstract, the acknowledgement, the abbreviations, the references, the
+      publication rows, the appendix slots and the user manual
+  docs/thesis/report-src/make_flowcharts.py   the 18 flow charts
+  docs/thesis/report-src/make_thesis_diagrams.py  the DFDs, the use-case, ER and
+      sequence diagrams, and the data model
+  docs/thesis/report-src/make_campus_figures.py the measurement charts in
+      Chapters 2, 3, 4, 5 and 6, from measurements.json
+  docs/thesis/report-src/measure_report_facts.py regenerates measurements.json
+      by reading the repository and running the suites
+  build, in this order:
+      python renumber.py        renumbers every figure and table per chapter and
+                                rewrites the cross-references to follow
+      python force_tables.py    one table row per line, headers kept on one line
+      python build_campus.py    writes the .docx
+
+The markup in the content file is five lines' worth:
+
+  #CH1 TITLE                  divider page plus chapter opener, indexed
+  ##1.1 TITLE / ###5.1.1 Title   section head (printed in caps) / sub-head
+  [[FIGURE file.png | 3.2 | caption | 470]]    file, number, caption, width in pt
+  [[TABLE Table 4.1 title | A | B | C]]        then one row per line, split by |
+  [[SRCFILE path | symbol | lines | note]]     a real excerpt, read from the repo
+  [[PAGEBREAK]]
+
+Figure numbers are never typed by hand: renumber.py assigns them in document
+order and carries every "Figure 5.12" in the prose along with them.
+
+The house rules the drawings keep, which a redrawn one has to keep too so the set
+still looks like one set:
+
+* ANSI symbols only: an ellipse for a terminator, a rectangle for a process, a
+  diamond for a test with the branch words on the arrows, a parallelogram for
+  input or output, a lidded box for a store that is read or written.
+* black ink on white, one grey fill for "this is what the system refuses"; no
+  colour, no shadow, no gradient, no 3-D, no rounded-and-glossy boxes.
+* 600 dpi PNG, and 7 pt minimum inside the drawing at the width the report places
+  it, which is 15.5 cm; a smaller label reads as a smudge in print.
+* one decision path per figure; a legend of more than four entries means split it.
 * the words the report uses: "the desk", "activity", "the responsible person",
-  "marker on the record". A figure that introduces a new name will be asked
-  about, because a reviewer cross-checks captions against the text.
-* one figure, one idea; a legend of more than four entries means split it.
+  "marker on the record". A figure that invents a new noun gets asked about,
+  because a reviewer cross-checks captions against the text.
+* every label has to be findable in the file named under the figure. If it is a
+  number, it is a number the run printed.
 
 
-------------------------------------------------------------------
-SECTION 3 — SCANS AND SIGNATURES (PASTE, DO NOT DRAW)
-------------------------------------------------------------------
+--------------------------------------------------------------------
+5. THE SPACES ONLY THE OFFICE CAN FILL
+--------------------------------------------------------------------
 
-Cover, top-left block:      the college logo, 3.3 x 3.7 cm, centred where the
-                            dashed box sits. The approved sample uses the round
-                            emblem, not the letterhead.
-Page II, above the vision:  the institute letterhead image, 17.1 x 3.2 cm.
-Certificate (page III):     print the page, get it signed and stamped on the
-                            reverse, scan the signed page back in and paste it
-                            over the same page. The signature grid and the
-                            External Examiner block are left empty on purpose.
-Declaration (page IV):      four names are set; the date line is "Date: __ / __
-                            / 2026" and is written by hand after printing.
+Three dashed boxes are left in the file, and they are the only three:
 
-Then the appendices, one side per box, each box already saying what goes there:
+  the college logo on the cover, 3.3 x 3.7 cm;
+  the institute letterhead above the vision page, 17.1 x 3.2 cm;
+  the certificate page, which has to be printed, signed and stamped on the
+  reverse and scanned back in over itself. The signature grid and the External
+  Examiner block are empty because the signatures are not ours to type.
 
-    APPENDIX I     the similarity report, first page with the percentage, then
-                   every matching-source page. Attach it as issued; do not
-                   remove the pages that look bad.
-    APPENDIX II    the manuscript (docs/RESEARCH_PAPER.md, formatted for the
-                   venue) plus the covering letter or the acceptance mail. If
-                   nothing has been accepted by the submission date, delete this
-                   appendix and its line in the INDEX rather than leaving it in.
-    APPENDIX III   publication and conference certificates, one per side, in the
-                   order of the list on the LIST OF PUBLICATION page.
-    APPENDIX IV    competition or hackathon certificates, and the copyright or
-                   patent acknowledgement if one exists.
-    APPENDIX V     the review presentation as handouts, six slides to a page, in
-                   the order it was presented — the file that went to the
-                   department, not a later edit of it.
-    APPENDIX VI    the user manual, which is written text plus the shots listed
-                   above; no scan needed.
-    APPENDIX VII   registration or allotment letter signed by the guide, the two
-                   internal review marking sheets, no-dues and library
-                   clearance, the current semester fee receipt, the bonafide
-                   certificate, then receipts for anything paid (invoice and
-                   payment proof together, one pair per side), participation
-                   certificates for anything cited in the report, and any letter
-                   from an organisation permitting the use of its real workflow.
-    APPENDIX VIII  the needs-analysis record §2.4 is based on: the register pages
-                   for the two terms, the shared calendar sheet printed with its
-                   own column widths, one blank and one filled room/leave note,
-                   and our dated notes of the discussion with the Head of
-                   Department with his initials.
+Two front-matter pages also need a decision rather than a picture: the list of
+publications, where any row with no paper behind it should be deleted, and the
+course-outcome correlation table, whose strength cells are the department's scale
+(usually 1, 2 or 3) once the guide has confirmed which outcomes the course carries.
 
-Delete the rows in the front-matter list of publications that have no paper
-behind them, and delete the last page of the .docx (the FILL-IN CHECKLIST)
-before binding. Every box above is one of the yellow dashed boxes in the body:
-search the document for "[ " to jump between them.
+The appendices are the administrative record. Each is a heading, one line saying
+what goes there, and a space for a scan:
+
+  APPENDIX I     the similarity report, first page with the percentage, then
+                 every matching-source page, attached as issued.
+  APPENDIX II    the manuscript and the covering letter or acceptance mail; if
+                 nothing has been accepted by the submission date, delete this
+                 appendix and its index line rather than leaving it empty.
+  APPENDIX III   publication and conference certificates, one per side, in the
+                 order of the list of publications.
+  APPENDIX IV    competition or hackathon certificates, and any copyright or
+                 patent acknowledgement.
+  APPENDIX V     the review presentation as handouts, six slides to a page, the
+                 file that went to the department and not a later edit of it.
+  APPENDIX VI    the user manual, which is in the file as written text; it names
+                 the figures in Chapters 5 and 6 rather than repeating them.
+  APPENDIX VII   registration or allotment letter signed by the guide, the two
+                 internal review marking sheets, no-dues and library clearance,
+                 the current semester fee receipt, the bonafide certificate,
+                 receipts for anything paid (invoice and proof together),
+                 participation certificates for anything cited, and any letter
+                 permitting the use of an organisation's real workflow.
+  APPENDIX VIII  the needs-analysis record that Sec. 2.4 is based on: the register
+                 pages for the two terms, the shared calendar sheet printed with
+                 its own column widths, one blank and one filled room or leave
+                 note, and the dated notes of the discussion with the Head of
+                 Department with his initials.
+
+The last page of the .docx is a FILL-IN CHECKLIST that repeats the list above for
+whoever is binding the report. Delete it before binding.
 
 
-------------------------------------------------------------------
-SECTION 4 — WHAT THE REPORT DELIBERATELY DOES NOT CLAIM
-------------------------------------------------------------------
+--------------------------------------------------------------------
+6. WHAT THE REPORT DOES NOT CLAIM
+--------------------------------------------------------------------
 
-Before the print-out is argued about in a viva, it helps to know which numbers
-are real. 18 route modules, 83 OpenAPI operations, 16 Firestore collections,
-16 routed screens, 10 roles, 91 automated cases and 244 assertions, the
-35-read sweep answered with no server error: those were counted off the
-repository and the suites, and §5.4, §6.2 and README.md say how to re-run them
-on your own laptop (python -m pytest -q, npm run test:utils, and
-python scripts/api_surface_sweep.py, all offline).
+The numbers that are measurements: 18 route modules, 83 operations in the
+generated interface description and 81 of them under /api/v1 over 61 paths, 16
+collections, 16 routed screens, 10 roles, 91 automated cases with 244 assertions
+across three suites, and a sweep of 35 documented reads that returned 30 answers,
+5 not-found refusals and no server error. Sec. 5.4, Sec. 6.2 and README.md give
+the three commands that reproduce all of it on any laptop, offline:
+python -m pytest -q, npm run test:utils, and python
+scripts/api_surface_sweep.py.
 
-The four dashboard figures (a productivity percentage, an efficiency percentage
-on the summary screen, the productivity figure again under analytics, and the
-fixed greeting) are literals in the response builders and are named as such in
-§6.4. There was no user study, no performance test at scale and no evaluation of
-the model's prose, so the report contains no hours-saved figure, no "X users
-found" sentence and no BLEU-style score; §2.4 is a documentary study of the
-department's own papers, not a questionnaire, and the papers are in Appendix VIII
-so that the sentences in it can be checked. If the department later supplies the
-two counts asked for in §2.4's yellow box, put them in and delete the box.
+The four dashboard figures - the productivity percentage, the efficiency figure on
+the summary screen, the same productivity number under analytics, and the fixed
+greeting - are literals in the response builders, and Sec. 6.4 says so in the
+open; Fig. 6.3 is a flow chart of exactly where each of them comes from.
+
+There is no user study, no scale test and no evaluation of the model's prose, so
+the report contains no hours-saved figure and no "N users found this useful"
+sentence. Sec. 2.4 is a documentary study of the department's own papers, not a
+questionnaire, because no questionnaire was run; the papers themselves go in
+Appendix VIII so that every sentence in Sec. 2.4 can be checked against them.

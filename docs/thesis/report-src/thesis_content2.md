@@ -440,8 +440,7 @@ Algorithm 4, the reminder sweep | backend/app/scheduler/jobs.py | APScheduler at
 Figure 3.2 draws the first of them as the code reads, including the early return that gives a closed task a
 score of zero and the clamp that was added after review.
 
-[[FIGURE cf3-3-risk.png | 3.2 | Algorithm 1 as it is written: the early return, six additive rules, then the clamp to the range 5 to 95 | 440]]
-
+[[FIGURE fc-risk.png | 3.2 | Flow chart of Algorithm 1 as it is written: the early return, the six additive rules, then the clamp | 470]]
 [[TABLE Table 3.2 The six additive rules of Algorithm 1, exactly as coded | Order | Condition tested | Points | The sentence the rule writes
 1 | the deadline date is earlier than today | +90 | overdue by n days
 2 | two days or fewer remain | +50 | due in n days
@@ -528,8 +527,7 @@ Figure 3.5 draws the four shapes a date arrives in and the two possible outcomes
 table a reviewer can test by hand: each row is one call to the normaliser, and the result is what the calendar
 then stores.
 
-[[FIGURE cf3-6-dates.png | 3.5 | One normaliser, four input shapes, two outcomes | 440]]
-
+[[FIGURE fc-dates.png | 3.5 | Flow chart of the one date normaliser both tiers call, in the order it tries | 470]]
 [[TABLE Table 3.4 The date policy, written out as the seven cases that matter | Value received | How it is read | What is stored | Where the rule lives
 2026-08-05 | matched by the ISO pattern first | 2026-08-05 | both tiers
 05 August 2026 | the human form, parsed by name | 2026-08-05 | both tiers
@@ -577,8 +575,7 @@ with the application, stops on shutdown, and can be run by hand as a script, whi
 was tested without waiting for a date to pass.
 
 <!--FILL:ch3-remind-->
-[[FIGURE cf3-8-reminders.png | 3.7 | The sweep, and the two markers that make re-running it harmless | 430]]
-
+[[FIGURE fc-remind.png | 3.7 | Flow chart of the reminder sweep, and of the two markers that make re-running it harmless | 470]]
 [[TABLE Table 3.5 What the sweep does, and what it refuses to do | Window | Condition on the record | Written to | Marker stamped | Priority
 today to two days ahead | status not Completed and no reminder marker | the responsible person's feed | the activity, on the reminder field | normal
 any date in the past | status not Completed and no overdue marker | the responsible person's feed | the activity, on the overdue field | raised
@@ -816,7 +813,7 @@ read off the tree and the generated interface description on 2026-11-29 by the s
 
 [[FIGURE cf5-2-modules.png | 5.7 | The eighteen route modules under /api/v1, by operations exposed | 430]]
 
-[[TABLE Table 5.3 The sixteen collections, who writes each one and who reads it | Collection | Written by | Read by | Why it is separate
+[[TABLE Table 5.2 The sixteen collections, who writes each one and who reads it | Collection | Written by | Read by | Why it is separate
 users | auth.py on register; departments.py and join.py when a desk decides | nearly every route, through auth/lookup.py | the only place a role is recorded
 departments | departments.py | join.py, and any screen that names its own department | an invite code has to resolve before anyone belongs
 join_requests | auth.py at sign-up in hosted mode, join.py on submit | the desk queue, in three reads | a person may be waiting; that state cannot live on the profile
@@ -838,7 +835,7 @@ The last row is the one a reader may mistake for a mistake: `test` is not a stor
 connectivity probe writes so that the readiness endpoint can say something true about the credentials, and the
 fifteen stores are the fifteen collections the client's wrapper knows about.
 
-[[TABLE Table 5.1 The sixteen routed screens, what guards them and what fills them | Route | Component | Guard in the client | The API modules it calls
+[[TABLE Table 5.3 The sixteen routed screens, what guards them and what fills them | Route | Component | Guard in the client | The API modules it calls
 / | HierSynLanding.tsx | public | none, it is a static page
 /login | Auth/Login.tsx | public | the auth context, which calls /auth/login
 /register | Auth/Register.tsx | public | authApi
@@ -867,13 +864,14 @@ Implementation follows the nine modules of §3.1. Each subsection below says wha
 does with it, and where the figure that shows it belongs.
 
 <!--FILL:ch5-plates-note-->
-The eleven screen plates in this section are drawn from the components rather than photographed, in the same
-way the diagrams are: each box is a control the component renders, each label is the text the code puts in it,
-and where a figure would have to come from the department's own data it is left out of the drawing. A plate is
-therefore evidence about the interface's structure and wording, and it is not a claim about how the page looked
-on a particular day. The three photographs that belong in Chapter 6 are the ones that cannot be drawn: the
-export read back by another client, the dashboard on the department's records, and the paper the needs analysis
-was written from.
+Every figure in this section is a flow chart or a diagram of something that is in the repository: a handler, a
+dependency, a route, a writer. Nothing here is a picture of a screen, because a picture of a screen would show
+one afternoon of one machine and would prove nothing about the code. Each drawing was laid out from the file
+named under it, one shape per step, and each label is the wording the source uses, so a reader who opens that
+file finds the same sequence. The photographs that belong in Chapter 6 are the ones that cannot be drawn: the
+paper the needs analysis was written from, and the export read back by another client.
+
+
 
 ###5.2.1 Accounts, roles and the department join
 
@@ -890,11 +888,9 @@ eight-character invite code. A second account enters that code on the join scree
 its pending queue, and approving it writes the department on the profile, activates the account and sends one
 notification.
 
-[[FIGURE cf5-7-auth.png | 5.8 | Account creation and the two different sign-in failures, drawn to the layout the components produce | 430]]
-
+[[FIGURE fc-signin.png | 5.8 | Flow chart of sign-in: what the server checks, and which of the two failures it answers with | 470]]
 [[NOTE Register screen with the role dropdown open, and beside it the sign-in screen holding the unknown-address message.]]
-[[FIGURE cf5-8-department.png | 5.9 | Starting a department and the request the desk decides | 430]]
-
+[[FIGURE fc-join.png | 5.9 | Flow chart of starting a department, and of the first approval that makes it usable | 470]]
 [[NOTE The department screen holding the eight-character invite code, then the desk's pending-join queue with one request in it.]]
 
 ###5.2.2 Calendar of department activities
@@ -912,11 +908,9 @@ for CSV each have a case in §5.4.
 
 [[FIGURE fig3-state-machines.png | 5.10 | The three state machines the department runs on | 443]]
 
-[[FIGURE cf5-10-modal.png | 5.11 | Planning an activity, field by field, with what each field becomes | 430]]
-
+[[FIGURE fc-activity.png | 5.11 | Flow chart of writing an activity to the department calendar, field by field | 470]]
 [[NOTE The activity modal mid-edit, with the date typed as 05 August 2026 in the field, the type, the responsible person, the venue and the four-stage status rail visible.]]
-[[FIGURE cf5-11-calendar.png | 5.12 | The calendar with one activity type filtered on | 430]]
-
+[[FIGURE fc-calendar.png | 5.12 | Flow chart of the calendar screen: one array of rows, and where every figure on it comes from | 470]]
 [[NOTE The month view on a week with real activities, day rail at the left, one type filtered.]]
 
 ###5.2.3 Tasks, the risk score and the board
@@ -929,11 +923,9 @@ ages in the list without anything having to write to it.
 
 [[FIGURE fig5-risk-bands.png | 5.13 | The risk model drawn as score bands, with worked examples | 400]]
 
-[[FIGURE cf5-13-board.png | 5.14 | The desk's board, with the risk attached to every open task | 430]]
-
+[[FIGURE fc-task.png | 5.14 | Flow chart of a task, from assignment to closure, with the two queues it passes through | 470]]
 [[NOTE The task board as the desk sees it: all rows, the risk column readable.]]
-[[FIGURE cf5-14-mytasks.png | 5.15 | A faculty member's own list, ranked, with the reasons shown | 430]]
-
+[[FIGURE fc-mywork.png | 5.15 | Flow chart of the listing route: what GET /tasks does with every row it hands back | 470]]
 [[NOTE The task list as one faculty member sees it, three rows, one expanded so the reason sentences can be read.]]
 
 ###5.2.4 Requests, approvals, comments and attachments
@@ -948,11 +940,9 @@ Comments and attachments hang off a task by its identifier. A comment that menti
 them; when the desk comments on a task, the assignee is told unless they were mentioned already. Attachments are
 documents holding the path of a file written under the uploads folder, with a generated prefix on the name.
 
-[[FIGURE cf5-15-approvals.png | 5.16 | The desk's queue in order, and the decision it takes | 430]]
-
+[[FIGURE fc-approval.png | 5.16 | Flow chart of the approvals desk: one queue, two outcomes, and no second message | 470]]
 [[NOTE The approvals desk with the pending items in order and one dialog open over it.]]
-[[FIGURE cf5-16-request-task.png | 5.17 | A request and the task that came out of it, linked both ways | 430]]
-
+[[FIGURE fc-request.png | 5.17 | Flow chart of a task request, and of the task that comes out of approving it | 470]]
 [[NOTE A request row and, beside it, the task created from it with the same title and assignee.]]
 
 ###5.2.5 Notifications and the reminder scheduler
@@ -964,8 +954,7 @@ starts and stops, plus a script for the manual run.
 
 [[FIGURE fig4-notification-flow.png | 5.18 | Fan-out and the two idempotence mechanisms | 443]]
 
-[[FIGURE cf5-18-notifications.png | 5.19 | The feed a person reads, and the readiness answer beside it | 430]]
-
+[[FIGURE fc-notify.png | 5.19 | Flow chart of how one message reaches one person, and of why it is not sent twice | 470]]
 [[NOTE The notifications page with one filter applied and the bell showing the unread count, plus the readiness endpoint in the browser.]]
 
 ###5.2.6 The assistant screens and where the model may speak
@@ -983,8 +972,7 @@ that produced it. The open question box passes the message to the model with no 
 plainly that it is simulated when no key is set. The invariant is a test rather than an intention: all six
 routes return successfully with no key configured.
 
-[[FIGURE cf5-19-summary.png | 5.20 | The same week's summary with a model configured and without one | 430]]
-
+[[FIGURE fc-ai.png | 5.20 | Flow chart of an assistant screen: compute first, phrase second, fall back always | 470]]
 [[NOTE The summary screen twice, once with a key in the environment and once without, so the source line differs.]]
 
 ###5.2.7 Dashboards, analytics, search and settings
@@ -1000,8 +988,7 @@ suggestions, labelled in the code as a demo affordance. Settings holds four bool
 identifier, created lazily on first read; the routes that send messages do not consult them yet, which is listed
 as unfinished rather than described as a feature.
 
-[[FIGURE cf5-20-analytics.png | 5.21 | Faculty analytics, including the column that is empty on purpose | 430]]
-
+[[FIGURE fc-analytics.png | 5.21 | Flow chart of faculty analytics: the four weighted terms, and the column left empty on purpose | 470]]
 [[NOTE The analytics table with the four computed columns and the empty completion-time column still in frame.]]
 
 ##5.3 SAMPLE CODE
@@ -1014,6 +1001,8 @@ one so that anyone can open the repository and see the same thing.
 [[SRCFILE backend/app/api/v1/tasks.py | calculate_task_risk | 26+18 | The risk model in full: the early return, the additive rules, then the clamp]]
 
 [[SRCFILE backend/app/utils/dates.py | to_iso_date | 40 | One normaliser for both tiers: ISO first, then the human form, then five typed patterns, then today]]
+
+[[FIGURE fc-perms.png | 5.22 | Flow chart of what every protected request passes through, in order | 470]]
 
 [[SRCFILE backend/app/auth/permissions.py | check_role | 10 | The dependency that every desk-only write carries]]
 
@@ -1030,7 +1019,7 @@ one so that anyone can open the repository and see the same thing.
 
 Two suites ship with the code, one command each, and neither needs a cloud account, an API key or a network.
 
-[[TABLE Table 5.2 The automated checks that ship with the project | Asset | Cases | Asserts | What it establishes
+[[TABLE Table 5.1 The automated checks that ship with the project | Asset | Cases | Asserts | What it establishes
 tests/test_api_surface.py | 39 | 60 | readiness reporting, the endpoint count, paths that answer without a redirect, PUT bodies that survive, e-mail normalisation, the two distinct sign-in failures, the role gates, notification scoping, the duplicate guard, and the placeholder figures
 tests/test_workflows.py | 43 | 138 | desk-only activity writes, date normalisation for four input forms, the inverted-range refusal, field clearing, the seeded sample records, the three filters, reminders reaching the right account, approval round trips and idempotence, request-to-task conversion, assignment-scoped task lists, and five cases on the risk model including its floor, its cap and the workload term
 frontend/tests/calendar-utils.test.mjs | 9 | 46 | date parsing across formats, relative day wording, upcoming and overdue against status, double-booking detection, the exclusive all-day end date, escaping and folding in the export, and CSV quoting ]]
@@ -1055,11 +1044,11 @@ of the model's prose, because the model here only chooses words and the sentence
 before it is shown.
 
 <!--FILL:ch5-testing-->
-Figure 5.22 is the same three rows of Table 5.3 drawn to scale, so that the imbalance between the suites is
+Figure 5.23 is the same three rows of Table 5.1 drawn to scale, so that the imbalance between the suites is
 visible: the workflow file carries more than twice the assertions of the surface file, because it is the one
 that steps through states rather than checking that an endpoint answers.
 
-[[FIGURE cf5-4-suites.png | 5.22 | The three suites at scale: named cases and assertions per asset | 420]]
+[[FIGURE cf5-4-suites.png | 5.23 | The three suites at scale: named cases and assertions per asset | 420]]
 
 [[TABLE Table 5.4 Every case name in the repository, as the runners collect it | Asset | Cases | The names, in the order they are written
 backend/tests/test_api_surface.py | 27 named cases | health reports persistence mode; root advertises docs and health; openapi exposes 83 operations; workflows are not public; canonical paths answer without a redirect; put updates survive to the handler; email is normalised on write and matched on read; legacy rows written in any case still sign in; duplicate registration is refused; wrong password is 401 without leaking which field; profile without password explains itself; token subject is the email and me roundtrips; self registration accepts any role and that is a finding; admin created accounts share a default password; employee listing filters by name area or designation; only the desk manages accounts and codes; notifications are scoped to the user or the department channel; read all marks shared rows for every member; the helper dedupes but the rest route does not; settings document is created lazily and persists; notification preferences are stored but never read; empty search returns the static suggestion set; search scans users tasks and events; dashboard placeholders are constants; report export advertises a file it never writes; forgot password in demo mode returns no link; files download endpoint returns metadata only
@@ -1089,10 +1078,10 @@ history, each with a test now pinning it, and they are worth reading as a class.
 - Collection routes declared with a trailing slash. The redirect that followed turned a PUT with a body into an
   empty retry, so a save looked like it had done nothing. Check the wire before the algorithm.
 <!--FILL:ch5-defects-->
-Figure 5.23 is the four of them in one drawing, with what each one taught written underneath the fix rather
+Figure 5.24 is the four of them in one drawing, with what each one taught written underneath the fix rather
 than beside the symptom, because the lesson is the part that transfers to the next project.
 
-[[FIGURE cf5-5-defects.png | 5.23 | The four defects that made the system unusable, and what each one taught | 440]]
+[[FIGURE cf5-5-defects.png | 5.24 | The four defects that made the system unusable, and what each one taught | 440]]
 
 
 [[PAGEBREAK]]
@@ -1193,22 +1182,24 @@ wrong screen, and a wrong write is a wrong department.
 [[FIGURE cf6-1-operations.png | 6.1 | The eighteen modules by operations exposed, drawn from the same count | 430]]
 
 Three things belong in this chapter as evidence rather than as description, and they are in the order of
-how much they prove. The first is the export: the listing below is the file the shipped client-side
-writer produced from the eight activities the seeded calendar holds, printed exactly as it was written,
-with its line count and its byte count in the caption; anyone can make the same file by opening the
-calendar and pressing Export. The second is the desk's own screen, drawn as a plate for the reason §5.2
-gives: a plate is evidence about structure, not about a Tuesday afternoon. The third is the paper the
-needs analysis was written from, and that box stays empty because a scan of the department's register is
+how much they prove. The first is the export: the listing below is the file the shipped client-side writer
+produced from the eight activities the seeded calendar holds, printed exactly as it was written, with its line
+count and its byte count in the caption; anyone can make the same file by opening the calendar and pressing
+Export, and the flow chart after it is the writer that produced it, step by step. The second is where the
+desk's own screen gets its numbers, drawn as a flow chart for the reason §5.2 gives: a picture of the page
+would be evidence about one afternoon, while the drawing is evidence about the code. The third is the paper
+the needs analysis was written from, and that box stays empty because a scan of the department's register is
 the one thing in this report that we cannot supply ourselves.
+
+[[FIGURE fc-export.png | 6.2 | Flow chart of exporting the week the screen is showing | 470]]
 
 [[SRCFILE docs/thesis/export-sample.ics | 1 | 22 | Twenty-two of the 86 lines the export produced, 2,770 bytes for eight activities: note the fold at 75 octets and the day after the event as DTEND]]
 
 [[SRCFILE docs/thesis/export-sample.csv | 1 | 12 | The same eight activities as CSV, in the nine columns the calendar screen offers, with the header row]]
 
-[[FIGURE cf6-2-dashboard.png | 6.2 | The desk's dashboard as the component lays it out, with the literal named in §6.4 standing in its own card | 430]]
-
-[[SCREENSHOT 6.3]] The register pages and the shared calendar sheet from §2.4, photographed as they were
-handed over, one spread per shot. Caption: Figure 6.3 The department's papers before any of them were typed in.
+[[FIGURE fc-dashboard.png | 6.3 | Flow chart of the desk's dashboard, and of where each figure on the page comes from | 470]]
+[[SCREENSHOT 6.4]] The register pages and the shared calendar sheet from §2.4, photographed as they were
+handed over, one spread per shot. Caption: Figure 6.4 The department's papers before any of them were typed in.
 
 ##6.2 VERIFICATION RESULTS
 
@@ -1226,7 +1217,7 @@ figures named in §6.4, which is the odd one: the point is not that a placeholde
 one to a measurement is now a change a test will notice.
 
 <!--FILL:ch6-verif-->
-[[FIGURE cf6-6-health.png | 6.4 | What the application says about itself when asked, in demo mode | 400]]
+[[FIGURE cf6-6-health.png | 6.5 | What the application says about itself when asked, in demo mode | 400]]
 
 How the numbers in this subsection were produced matters more than the numbers, so it is stated once, in full.
 The application was started in its in-memory mode on the machine in Table 4.3, one account was registered and
@@ -1259,11 +1250,11 @@ enough that nothing here is limited by serialisation - the largest single respon
 3,417 bytes - so at department size the constraint is the number of
 queries a screen issues, not their width.
 
-[[FIGURE cf6-2-sweep.png | 6.5 | All thirty-five reads by status: thirty answered, five refused with a not-found, none failed | 420]]
+[[FIGURE cf6-2-sweep.png | 6.6 | All thirty-five reads by status: thirty answered, five refused with a not-found, none failed | 420]]
 
-[[FIGURE cf6-3-latency.png | 6.6 | Wall-clock time of every read in the sweep, in the order the interface description lists them | 440]]
+[[FIGURE cf6-3-latency.png | 6.7 | Wall-clock time of every read in the sweep, in the order the interface description lists them | 440]]
 
-[[FIGURE cf6-5-payload.png | 6.7 | The fourteen largest responses in the sweep, in bytes | 440]]
+[[FIGURE cf6-5-payload.png | 6.8 | The fourteen largest responses in the sweep, in bytes | 440]]
 
 [[TABLE Table 6.4 The shipped risk function, run on seven states of one task | The state handed to it | Score | Band | The rule lines it returned
 overdue, low progress | 90 | HIGH | Task is overdue by 4 days.
@@ -1280,7 +1271,7 @@ the worst case, and the floor at 5 flattens the best. That flattening is the tra
 never show a zero, and seeing it twice in one table is more honest than a worked example that lands in the
 middle of the range.
 
-[[FIGURE cf6-4-risk.png | 6.8 | The seven states of Table 6.4, drawn on the scale the function returns | 430]]
+[[FIGURE cf6-4-risk.png | 6.9 | The seven states of Table 6.4, drawn on the scale the function returns | 430]]
 
 ##6.3 COST AND DEPLOYMENT
 
@@ -1301,8 +1292,7 @@ no server to patch, and no key at all for a demonstration: with the storage doub
 application runs on a laptop with the network off, which the readiness endpoint states on its face.
 
 <!--FILL:ch6-proc-->
-[[FIGURE cf6-8-procedure.png | 6.9 | The four steps a reviewer can repeat, with what each one returns | 430]]
-
+[[FIGURE fc-verify.png | 6.10 | Flow chart of the verification a reviewer can repeat, in four steps | 470]]
 [[TABLE Table 6.5 What the three suites cost to run, measured in the same session as Table 6.3 | Asset | Cases | Assertions | Seconds | All passing
 backend/tests/test_api_surface.py | 39 | 60 | 6.13 | 39 of 39
 backend/tests/test_workflows.py | 43 | 138 | 3.83 | 43 of 43
