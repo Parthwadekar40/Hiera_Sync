@@ -236,24 +236,43 @@ Cold start with no administrator present | n/a | vendor support | n/a | specifie
 
 ##2.4 REAL TIME SURVEY
 
-We ran a short survey inside the department to check the assumptions in §1.2 before writing code: what people
-actually lose track of, and what they would use. Fifteen people responded (nine faculty, two Teaching
-Assistants, one lab assistant, three students serving as representatives). The questionnaire, the raw
-responses and the counts are reproduced in Appendix VIII, and only the conclusions are stated here.
+The study behind §1.2 was documentary rather than a questionnaire. No survey form was designed and circulated
+for this project, and we did not want a chapter resting on quick answers from colleagues doing us a favour.
+What we did instead was read the department's own papers for the two terms before we started: the activity
+register, the shared calendar sheet, the room and leave note forms, and the list of things the desk had been
+asked for. Those pages are reproduced in Appendix VIII as we were given them, before any of their content was
+typed into the system, so every sentence in this section can be checked against a page.
 
-[[TODO]] The paragraph below must be replaced with your real numbers once the response sheet is final. Do not
-submit it with our wording: the counts are the one part of this chapter that only you can supply. The
-structure to keep is: how many responded, how the roles break down, what fraction reported losing an
-announcement, what fraction could name their current workload, and how many said they would open a calendar
-link rather than a chat.
+Three things showed up in the papers, and each of them is a requirement in §3.1.
 
-What we found fitted the assumptions. Announcements were the reported loss: most respondents could name at
-least one circular in the previous term that they had seen late. Nobody could state their own current
-workload without opening the shared sheet, and the sheet was usually opened by one person on behalf of others.
-Approvals were not forgotten so much as unpursued; people said they waited for the desk rather than asking.
-On the tooling side, the resistance was not to a new system but to a second one: anything that required
-updating both a chat group and a screen was expected to be abandoned, which is why the department feed in this
-project is written by the same actions that create the records, rather than being a place someone must maintain.
+- The register records that something happened, not that something has to happen. A row is written when an
+  activity is held, and nothing on the page says who undertook to prepare it or by when. The four-stage status
+  carried by an activity in this system, planned, ongoing, completed and archived, is the thing the register
+  has no place for, and it is the reason status is a field rather than a colour someone adds in the sheet.
+- The shared sheet holds one row per activity, with room for the person, the room, the date and a remark. The
+  date column carries more than one notation inside a single month, which is why the calendar in §5.2.2
+  normalises dates on the way in and why the same rule sits on the server as well: the sheet had already shown
+  us what happens when the two ends of a system trust different formats.
+- A note in a tray has no queue. The paper forms are complete and legible; what they cannot answer is what is
+  waiting and for how long. That is the whole reason the desk's action queue in Algorithm 3 is ordered by
+  waiting time and by the reason attached to it, rather than by the order in which requests arrived.
+
+The discussion with the Head of Department that followed settled the scope, and it was short. We were shown the
+pending tray and the announcement group and asked which of the two the department would give up last. The
+answer was the calendar: an activity that is visible to everyone, in date order, with one named person against
+it. Everything in §3.1 is arranged around that answer. The second request was that nobody be asked to do the
+same work twice, which is why the department feed in this project is written by the same actions that create
+the records instead of being a list someone has to keep alongside them.
+
+What the papers could not tell us is what any of it costs in hours. A register page does not record the message
+that was written three times, and a sheet does not record the five minutes spent finding the row. We have not
+claimed otherwise anywhere in this report, and §6.2 states plainly that no measurement of saved time was
+attempted.
+
+[[TODO]] Two counts belong in this section and only the department can supply them: the number of activity rows
+on the register pages you were given, and the number of requests still unsigned at the end of the last term.
+Put them in the first and third bullets, or delete the clauses that ask for them. Neither box nor bracket
+should survive into the printed copy.
 
 [[PAGEBREAK]]
 
@@ -747,8 +766,8 @@ the parameterised routes given deliberately absent identifiers), and no server e
 the sweep is included with the project so that the number in this paragraph can be checked.
 
 We did not do three things, and saying so is more useful than pretending. There was no user study, so no claim
-in this report says the system makes a department faster; the survey in §2.4 is about what people had been
-losing, not about what they gained. There was no performance test at scale, because at department size nothing
+in this report says the system makes a department faster; the study in §2.4 is about what the department had
+been losing, not about what it gained. There was no performance test at scale, because at department size nothing
 was slow enough to measure; §6.3 states where that will bite. And there was no evaluation of the model's
 answers, because the only thing the model does here is choose words, and the sentence that reports it is
 checked by hand.
@@ -870,10 +889,10 @@ at the end of a path. We now read those as a class of defect, and we now write a
 
 Ranked by how much they cost against what they buy, the next eight changes are:
 
-1. Run the usability and effectiveness measurement described in Appendix VIII: a task-time comparison against
-   the manual process, the System Usability Scale over fifteen to twenty respondents, and the agreement between
-   the risk score and the desk's own ranking. Until that exists, the benefit statements belong in a proposal
-   rather than in a report.
+1. Run the measurement this project did not attempt: a task-time comparison against the manual process for one
+   named activity type, the System Usability Scale over fifteen to twenty respondents, and the agreement between
+   the risk score and the desk's own ranking of the same queue. Until that exists, a sentence about hours saved
+   belongs in a proposal and not in a report.
 2. Move membership and ownership to identifiers, keep the name for display, and make the reminder resolver
    refuse to guess when a name matches more than one account.
 3. Choose one vocabulary for status and priority, make the routes use the enumerations or delete them, and fix

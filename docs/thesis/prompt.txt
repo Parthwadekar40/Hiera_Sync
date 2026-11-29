@@ -325,8 +325,12 @@ every remaining box; it says "delete this page before binding" on it.
                    and payment proof on the same side); participation
                    certificates for anything cited in the text; an organisation's
                    permission letter if real data or a real workflow was used.
-    Appx. VIII     the survey questionnaire and the anonymised response sheet,
-                   because §2.4 quotes counts from them.
+    Appx. VIII     the pages §2.4 is written from: the register pages for the two
+                   terms, the shared calendar sheet printed as it was, one blank
+                   and one filled note form, and the dated notes of the discussion
+                   with the Head of Department. These are photographs of paper, so
+                   shoot them flat and straight rather than scanning them at an
+                   angle; blank out names that are not part of the project.
 
 If one of these does not exist, delete that page and its line in the index.
 The report deliberately claims nothing it cannot show a sheet for.

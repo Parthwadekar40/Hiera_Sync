@@ -137,7 +137,7 @@ V = {
         ("APPENDIX V", "PPT HANDOUTS"),
         ("APPENDIX VI", "USER MANUAL"),
         ("APPENDIX VII", "CERTIFICATES AND RECEIPTS"),
-        ("APPENDIX VIII", "SURVEY QUESTIONNAIRE AND RESPONSES"),
+        ("APPENDIX VIII", "NEEDS-ANALYSIS RECORD FROM THE DEPARTMENT"),
     ],
     "appendix_notes": {
         "APPENDIX I": [
@@ -175,9 +175,11 @@ V = {
             "instead of leaving it blank, and remove the matching entry from the list.",
         ],
         "APPENDIX VIII": [
-            "The questionnaire, the response sheet and the counts behind §2.4 are reproduced here. The "
-            "response sheet is the anonymised one: names were removed before the counts were taken, and the "
-            "raw file is with the guide.",
+            "The pages §2.4 is based on are reproduced here as the department gave them to us, with the "
+            "names of people who are not part of the project blanked out. Nothing in this appendix was "
+            "prepared for the report: it is the register, the sheet and the note form as they already were, "
+            "which is what makes §2.4 checkable. The one exception is the last sheet, the notes from the "
+            "discussion with the Head of Department, written afterwards by us and shown to him for correction.",
         ],
     },
     "appendix_slots": {
@@ -200,8 +202,10 @@ V = {
             "Any letter from an organisation permitting the use of its real workflow or data",
         ],
         "APPENDIX VIII": [
-            "Questionnaire as it was circulated (one side)",
-            "Response sheet, anonymised, with the counts written at the foot",
+            "Register pages for the two terms studied, all of them, in the order of the dates",
+            "The shared calendar sheet, printed with the column widths as they were",
+            "One blank copy of the room or leave note form, and one filled in",
+            "Our notes of the discussion with the Head of Department, dated, with his initials",
         ],
     },
 
