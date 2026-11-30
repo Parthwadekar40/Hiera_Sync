@@ -659,8 +659,8 @@ def cover(doc, b, V):
         write_text(box, f"[ college logo, {round(94 * PT_CM, 1)} x {round(106 * PT_CM, 1)} cm, centred here ]",
                    size=9, bold=True)
 
-    b.centred("DEPARTMENT OF COMPUTER SCIENCE ENGINEERING", 11)
-    b.centred("CSE(AI&ML)", 11, after=6)
+    b.centred("DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING", 11)
+    b.centred("(ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)", 11, after=6)
     b.centred("S. B. JAIN INSTITUTE OF TECHNOLOGY,", 12)
     b.centred("MANAGEMENT & RESEARCH, NAGPUR", 12, after=6)
     b.centred("(An Autonomous Institute, Affiliated to RTMNU, Nagpur)", 10, bold=False, italic=True)
