@@ -70,10 +70,10 @@ TODO_INK = RGBColor(0x6B, 0x4A, 0x00)
 TODO_EDGE = "9A7B1F"
 
 # the sample's text block, in pt, and the cm values Word needs
-PAGE_W, PAGE_H = 612.0, 792.0
-M_LEFT, M_RIGHT, M_TOP, M_BOT, M_FOOT = 64.0, 59.0, 57.6, 57.6, 34.0
+PAGE_W, PAGE_H = 595.3, 841.9          # A4, as the sample is set
+M_LEFT, M_RIGHT, M_TOP, M_BOT, M_FOOT = 72.0, 72.0, 72.0, 72.0, 36.0
 TEXT_W = PAGE_W - M_LEFT - M_RIGHT          # 489 pt
-TABLE_W = 451.0                              # the width every table in the sample uses
+TABLE_W = 430.0                              # the width every table in the sample uses
 PT_CM = 0.0352778                            # 1 pt in cm
 
 
@@ -82,7 +82,7 @@ def cm(pt):
 
 
 # --------------------------------------------------------------------- plumbing
-def _font(run, size=11, bold=False, italic=False, name=TNR):
+def _font(run, size=12, bold=False, italic=False, name=TNR):
     run.font.name = name
     run.font.size = Pt(size)
     run.bold = bold
@@ -226,7 +226,7 @@ def dotted_table_style(tbl):
 INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)")
 
 
-def write_text(par, text, size=11, bold=False, italic=False, name=TNR):
+def write_text(par, text, size=12, bold=False, italic=False, name=TNR):
     """Bold / italic / code spans and hard breaks; **bold** is what the sample
     uses inside the certificate and acknowledgement paragraphs."""
     for part in INLINE.split(text):
@@ -280,7 +280,7 @@ class Builder:
         self.src = 0
 
     # body paragraph: 11 pt, 1.5, justified, indent 0.51 cm / first line 1.17 cm
-    def para(self, text, size=11, bold=False, italic=False, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
+    def para(self, text, size=12, bold=False, italic=False, align=WD_ALIGN_PARAGRAPH.JUSTIFY,
              line=1.5, before=0, after=7, left=14.6, first=33.1, mark=None, name=TNR):
         p = self.doc.add_paragraph()
         p.alignment = align
@@ -313,16 +313,16 @@ class Builder:
             p.paragraph_format.tab_stops.add_tab_stop(cm(29.4 + 14.6), WD_TAB_ALIGNMENT.LEFT)
             if number:
                 run = p.add_run(f"{number}\t")
-                _font(run, 12, True, name=SANS)
-            write_text(p, title.upper(), size=12, bold=True)
+                _font(run, 14, True, name=SANS)
+            write_text(p, title.upper(), size=14, bold=True)
         else:
             _spacing(p, 1.5, 11, 0)
             p.paragraph_format.left_indent = cm(25.9)
             p.paragraph_format.tab_stops.add_tab_stop(cm(25.9 + 30.0), WD_TAB_ALIGNMENT.LEFT)
             if number:
                 run = p.add_run(f"{number}\t")
-                _font(run, 11, True, True, name=SANS)
-            write_text(p, title, size=11, bold=True, italic=True)
+                _font(run, 12, True, name=SANS)
+            write_text(p, title.upper(), size=12, bold=True)
         _outline(p, level - 1)
         p.paragraph_format.keep_with_next = True
         name = mark or (bkey("s", number) if number else "")
@@ -342,7 +342,7 @@ class Builder:
             mark = f"{idx + 1}." if numbered else "\u2022"
             run = p.add_run(mark + "\t")
             _font(run, 11, name=SANS)
-            write_text(p, it, size=11)
+            write_text(p, it, size=12)
 
     def code(self, lines, caption=""):
         if caption:
@@ -374,12 +374,12 @@ class Builder:
             _spacing(box, 1.0, 4, 0)
             _shading(box, "F2F2F2")
             _dotted_box(box)
-            write_text(box, f"[ paste the picture for Figure {number} here, then delete this box ]",
+            write_text(box, f"[ paste the picture for Fig {number} here, then delete this box ]",
                        size=10, bold=True)
         cap = self.doc.add_paragraph()
         cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
         _spacing(cap, 1.5, 3, 7)
-        write_text(cap, f"Figure {number} {caption}", size=10, italic=True)
+        write_text(cap, f"Fig {number} {caption}", size=11, italic=False)
         name = bkey("f", number)
         bookmark(cap, name)
         self.figure_rows.append((number, caption, name))
@@ -404,17 +404,18 @@ class Builder:
             bad += [f"duplicate {kind} number {k} x{v}" for k, v in seen.items() if v > 1]
         return bad
 
-    def table(self, title, header, rows, widths=None, size=9):
+    def table(self, title, header, rows, widths=None, size=10):
         tname = ""
         if title:
             cap = self.doc.add_paragraph()
             cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
             _spacing(cap, 1.5, 6, 3)
-            write_text(cap, title, size=10, bold=True)
-            cap.paragraph_format.keep_with_next = True
             m = re.match(r"Table\s*([\d.]+)", title)
             number = m.group(1) if m else ""
             label = re.sub(r"^Table\s*[\d.]+\s*", "", title)
+            write_text(cap, (f"Table {number}: {label}" if number else title),
+                         size=11, bold=True)
+            cap.paragraph_format.keep_with_next = True
             tname = bkey("t", number)
             bookmark(cap, tname)
             self.table_rows.append((number, label, tname))
@@ -521,9 +522,30 @@ def setup(section, first_page=False):
     section.bottom_margin = cm(M_BOT)
     section.footer_distance = cm(M_FOOT)
     section.different_first_page_header_footer = False
+    _page_border(section)
 
 
-def folio(section, fmt="upperRoman", start=1):
+def _page_border(section):
+    """Word's default page border: a single box, half a point, 24 pt off the edge."""
+    sectpr = section._sectPr
+    gone = sectpr.find(qn("w:pgBorders"))
+    if gone is not None:
+        sectpr.remove(gone)
+    box = OxmlElement("w:pgBorders")
+    box.set(qn("w:offsetFrom"), "page")
+    for edge in ("top", "left", "bottom", "right"):
+        el = OxmlElement(f"w:{edge}")
+        el.set(qn("w:val"), "single")
+        el.set(qn("w:sz"), "4")
+        el.set(qn("w:space"), "24")
+        el.set(qn("w:color"), "auto")
+        box.append(el)
+    sectpr.insert_element_before(box, "w:lnNumType", "w:pgNumType", "w:cols", "w:formProt",
+                                 "w:vAlign", "w:noEndnote", "w:titlePg", "w:textDirection",
+                                 "w:bidi", "w:rtlGutter", "w:docGrid", "w:printerSettings")
+
+
+def folio(section, fmt="lowerRoman", start=1):
     """A centred 10 pt folio, styled the way the sample styles it.
 
     The field itself is a plain PAGE: the format and the restart live on the
@@ -776,7 +798,7 @@ def simple_page(b, V, title, anchor, paras, keywords=None):
 # ---------------------------------------------------------------- index & lists
 def index_page(b, V, toc, anchors):
     doc = b.doc
-    b.centred("INDEX", 15, mark=anchors["index"], after=14)
+    b.centred("INDEX", 16, mark=anchors["index"], after=14)
 
     def row(text, page_field, arabic=False, indent=57.1, bold=True, extra_tab=None):
         p = doc.add_paragraph()
@@ -812,7 +834,7 @@ def index_page(b, V, toc, anchors):
     doc.add_page_break()
 
 
-def list_page(b, title, cols, rows, mark, size=15, break_after=True):
+def list_page(b, title, cols, rows, mark, size=16, break_after=True):
     doc = b.doc
     b.centred(title, size, mark=mark, after=12)
     if not rows:
@@ -849,7 +871,7 @@ def list_page(b, title, cols, rows, mark, size=15, break_after=True):
 
 def abbreviation_page(b, V, anchors):
     doc = b.doc
-    b.centred("ABBREVIATION", 15, mark=anchors["abbreviations"], after=12)
+    b.centred("ABBREVIATION", 16, mark=anchors["abbreviations"], after=12)
     rows = V["abbreviations"]
     tbl = doc.add_table(rows=len(rows) + 1, cols=2)
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -939,7 +961,7 @@ def render(b, lines, first_chapter_break=True):
             b.centred(f"CHAPTER NO. {no}", 26, before=0, after=23)
             b.centred(title, 24.5, after=7)
             doc.add_page_break()
-            b.centred(f"CHAPTER {no}", 15, after=0, mark=bkey("c", no))
+            b.centred(f"CHAPTER {no}", 16, after=0, mark=bkey("c", no))
             if b.toc is not None:
                 b.toc.append((1, no, title, bkey("c", no)))
             b.centred(title, 15, after=15)
@@ -1107,7 +1129,8 @@ def render(b, lines, first_chapter_break=True):
 def references(b, V, anchors):
     doc = b.doc
     doc.add_page_break()
-    b.centred("REFERENCES", 15, mark=anchors["references"], after=12)
+    b.centred("REFERENCES", 16, mark=anchors["references"], after=12)
+    bracketed = 0
     for group, entries in V["references"].items():
         # the sample groups the list and numbers the websites "1." rather than "[1]"
         plain = group.strip().lower().startswith("websit")
@@ -1116,13 +1139,17 @@ def references(b, V, anchors):
             _spacing(p, 1.5, 10, 4)
             p.paragraph_format.left_indent = cm(7.1 if plain else 14.6)
             write_text(p, group.rstrip(":") + ":", size=11)
-        for idx, text in enumerate(entries, start=1):
+        start = 1
+        if not plain:
+            start, bracketed = bracketed + 1, bracketed + len(entries)
+        for off, text in enumerate(entries):
+            idx = start + off
             p = doc.add_paragraph()
             _spacing(p, 1.0, 0, 4)
             p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             p.paragraph_format.left_indent = cm(35.3 if plain else 7.1)
-            run = p.add_run(f"{idx}." if plain else f"[{idx}]  ")
-            _font(run, 11.5, name=SANS)
+            run = p.add_run(f"{idx}.  " if plain else f"[{idx}]  ")
+            _font(run, 12, name=SANS)
             write_text(p, text, size=11)
 
 

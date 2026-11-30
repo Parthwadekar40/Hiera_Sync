@@ -16,9 +16,7 @@ import textwrap
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-MD = pathlib.Path("/home/user/tools/thesis/thesis_content2.md")
-if not MD.exists():
-    MD = HERE / "thesis_content2.md"
+MD = HERE / "thesis_content2.md"
 OUT = REPO / "docs" / "thesis" / "prompt.txt"
 FLOW = HERE / "make_flowcharts.py"
 W = 79
@@ -99,7 +97,7 @@ def figure_blocks():
     lines = MD.read_text().splitlines()
     out = []
     for ln in lines:
-        m = re.match(r"^\[\[FIGURE\s+(\S+)\s*\|\s*([\d.]+)\s*\|\s*([^|\]]*?)\s*\|\s*(\d+)", ln)
+        m = re.match(r"^\[\[FIGURE\s+(\S+)\s*\|\s*([\d.]+(?:\s*\([ivx]+\))?)\s*\|\s*([^|\]]*?)\s*\|\s*(\d+)", ln)
         if m:
             out.append((m.group(2), m.group(1), m.group(3)))
         m = re.match(r"^\[\[SCREENSHOT\s+([\d.]+)\]\]\s*(.*)", ln)
@@ -113,10 +111,11 @@ def main():
     rule = "-" * W
     o = []
     o.append("HIERASYNC AI - PROJECT REPORT: THE FIGURES AND THE PROMPTS FOR THEM\n" + "=" * W)
-    o.append("\nCompanion to HieraSync_Project_Report.docx. Nine drawn pictures and one photograph are\n"
-             "in the report; each drawn one has a block below saying exactly what it must carry. The\n"
-             "prompts were read out of the program or the file that produced the figure, so nothing in\n"
-             "them is a guess at what the drawing shows.\n")
+    o.append("\nCompanion to HieraSync_Project_Report.docx, which follows the department's format file\n"
+             "page for page: nine drawn pictures and five boxes for the photographs and screenshots the\n"
+             "department's own run supplies. Each drawn one has a block below saying exactly what it must\n"
+             "carry, read out of the program or the file that produced it, so nothing in them is a guess\n"
+             "at what the drawing shows.\n")
     o.append(f"{rule}\n1. THE HOUSE STYLE, PASTED IN FRONT OF WHICHEVER BLOCK YOU USE\n{rule}\n")
     o.append("\n".join(wrap(
         "One engineering diagram, black ink on white, no colour, no shading, no gradient, no shadow, no "
@@ -126,16 +125,14 @@ def main():
         "decision path per drawing. 600 dpi PNG. Each slot says what wide it is (11 to 16 cm, most about 14), so nothing inside it "
         "may be smaller than 7 pt at that width. Words to use: the desk, activity, the responsible person, "
         "marker on the record. No new nouns, and no numbers that a run did not print.")))
-    o.append(f"\n{rule}\n2. THE PROMPTS, IN THE ORDER THE REPORT SHOWS THEM\n{rule}")
+    o.append(f"\n{rule}\n2. THE PROMPTS, NUMBERED AS THE REPORT NUMBERS ITS FIGURES\n{rule}")
     for num, name, cap in figs:
-        if name.startswith("(photograph"):
-            o.append(f"\nFigure {num}  {name}\n" + "\n".join(wrap("Nothing to draw: this is a photograph of the "
-                       "department's own register pages and shared calendar sheet, one spread per shot, pasted "
-                       "into the box that number holds.", "  ")))
-            o.append("  " + "\n  ".join(wrap("Caption in the report: " + cap.strip(), "  "))
-                     if False else "")
+        if name.startswith("("):
+            o.append(f"\nFig {num}  paste box")
+            for l in wrap("Nothing to draw: " + re.sub(r"\s+", " ", cap).strip()[:300], "  "):
+                o.append(l)
             continue
-        o.append(f"\nFigure {num}  {name}")
+        o.append(f"\nFig {num}  {name}")
         o.append("\n".join(wrap("Caption under it: " + cap, "  ")))
         if name in PROSE:
             o.append("  Prompt:\n" + "\n".join(wrap(PROSE[name], "    ")))
@@ -173,14 +170,18 @@ def main():
              "  docs/thesis/report-src/compress_report.py    the figure and table set, from the keep lists\n"
              "  docs/thesis/report-src/trim_prose.py         one sentence per claim, for the page budget\n"
              "  docs/thesis/report-src/cite_mark.py          citations onto sentences, reference list out\n"
+             "  docs/thesis/report-src/restructure_exact.py  the format file's section list, the\n"
+             "      figure numbers by section, the table row caps and the citation set\n"
              "  build, in this order:\n"
-             "      python renumber.py         figure and table numbers per chapter, cross-references too\n"
-             "      python force_tables.py     one table row per line\n"
-             "      python build_campus.py     writes the .docx\n"
-             "      python make_prompt_file.py rewrites this file from the two above")
+             "      python restructure_exact.py --install    the content file, from the format spine\n"
+             "      python align_vars_exact.py              the 17 sources, six appendices, the manual\n"
+             "      python build_campus.py                  writes the .docx\n"
+             "      python make_prompt_file.py              rewrites this file from the content file\n"
+             "  The figures live in docs/thesis/figures/ (drawn by make_flowcharts.py and\n"
+             "  make_thesis_diagrams.py) and docs/figures/ (fig1, fig3, fig4, from the paper).")
     OUT.write_text("\n".join(x for x in o if x != "") + "\n")
-    n = sum(1 for x in o if x.startswith("\nFigure"))
-    print(f"prompt.txt written: {n} figure blocks, {len(OUT.read_text().splitlines())} lines")
+    n = sum(1 for x in o if x.startswith("\nFig "))
+    print(f"prompt.txt written: {n} blocks, {len(OUT.read_text().splitlines())} lines")
 
 
 main()

@@ -1,10 +1,11 @@
 HIERASYNC AI - PROJECT REPORT: THE FIGURES AND THE PROMPTS FOR THEM
 ===============================================================================
 
-Companion to HieraSync_Project_Report.docx. Nine drawn pictures and one photograph are
-in the report; each drawn one has a block below saying exactly what it must carry. The
-prompts were read out of the program or the file that produced the figure, so nothing in
-them is a guess at what the drawing shows.
+Companion to HieraSync_Project_Report.docx, which follows the department's format file
+page for page: nine drawn pictures and five boxes for the photographs and screenshots the
+department's own run supplies. Each drawn one has a block below saying exactly what it must
+carry, read out of the program or the file that produced it, so nothing in them is a guess
+at what the drawing shows.
 
 -------------------------------------------------------------------------------
 1. THE HOUSE STYLE, PASTED IN FRONT OF WHICHEVER BLOCK YOU USE
@@ -21,10 +22,10 @@ width. Words to use: the desk, activity, the responsible person, marker on the
 record. No new nouns, and no numbers that a run did not print.
 
 -------------------------------------------------------------------------------
-2. THE PROMPTS, IN THE ORDER THE REPORT SHOWS THEM
+2. THE PROMPTS, NUMBERED AS THE REPORT NUMBERS ITS FIGURES
 -------------------------------------------------------------------------------
 
-Figure 3.1  fig1-architecture.png
+Fig 3.2  fig1-architecture.png
   Caption under it: System architecture of HieraSync AI
   Prompt:
     Four stacked bands, black on white, with an arrow down through each
@@ -39,7 +40,7 @@ Figure 3.1  fig1-architecture.png
     configured. Label the one thing the drawing argues: the number on the
     screen is computed in band 2, never in band 4.
 
-Figure 3.2  fc-risk.png
+Fig 3.3  fc-risk.png
   Caption under it: Flow chart of Algorithm 1 as it is written: the early
   return, the six additive rules, then the clamp
   Title inside the drawing: "Algorithm 1: the risk score of one task,
@@ -105,11 +106,11 @@ Figure 3.2  fc-risk.png
     - "above 70 HIGH, above 40 MEDIUM, otherwise LOW" to "the score, the
     band, and the sentences under the row"
 
-Figure 3.3  flowchart.png
+Fig 3.4  flowchart.png
   Caption under it: Flow chart of creating a department activity
   Shapes, in the order the reader meets them:
 
-Figure 5.1  use-case.png
+Fig 5.1.1  use-case.png
   Caption under it: Use cases and the role boundaries between them
   Prompt:
     Actors in a column on the left: Faculty / TA, HOD (desk), Principal /
@@ -123,7 +124,7 @@ Figure 5.1  use-case.png
     preferences. Join each actor by lines only to what its role may reach;
     the desk's approvals never cross into the student representative's set.
 
-Figure 5.2  dfd-level0.png
+Fig 5.1.2 (i)  dfd-level0.png
   Caption under it: Context data flow diagram, level 0
   Prompt:
     One process in the middle, a rounded rectangle: HieraSync AI System
@@ -134,7 +135,7 @@ Figure 5.2  dfd-level0.png
     cylinder on the right, Firebase Firestore + Auth, joined to the process
     by an arrow labelled documents, tokens.
 
-Figure 5.3  dfd-level1.png
+Fig 5.1.2 (ii)  dfd-level1.png
   Caption under it: Level 1 data flow diagram, six processes and ten stores
   Prompt:
     Six numbered processes: 1.0 Authenticate and resolve role; 2.0 Register
@@ -146,7 +147,7 @@ Figure 5.3  dfd-level1.png
     carry the words the code uses: activity, task, marker on the record,
     one message per person.
 
-Figure 5.4  er-diagram.png
+Fig 5.1.2 (iii)  er-diagram.png
   Caption under it: Entity-relationship view of the coordination records
   Prompt:
     Eleven entity boxes with the key underlined: users, departments,
@@ -159,7 +160,7 @@ Figure 5.4  er-diagram.png
     goals. One dashed line marks the reference held by display name rather
     than by identifier.
 
-Figure 5.5  sequence.png
+Fig 5.1.3  sequence.png
   Caption under it: Sequence: sign in, create an activity, notify, sweep
   Prompt:
     Five lifelines: Browser, Auth router, Activity router, Store,
@@ -171,17 +172,34 @@ Figure 5.5  sequence.png
     per person; the browser refetching the feed. No arrow for a reply the
     code does not send.
 
-Figure 6.1  cf6-1-operations.png
+Fig 5.2.1  paste box
+  Nothing to draw: The calendar as the department uses it in the middle of a
+  term: the activities of one month, the filters on, the overdue ones marked.
+  Full window, add
+
+Fig 5.2.2  paste box
+  Nothing to draw: The approval queue at the desk, with one request open and
+  its comment thread showing the decision and the time it was taken.
+
+Fig 6.1  cf6-1-operations.png
   Caption under it: The eighteen modules by operations exposed, drawn from
   the same count
   Not redrawn from words. It is a plot of the run described in §6.2, so regenerate it:
     cd docs/thesis/report-src
     python measure_report_facts.py && python make_campus_figures.py
 
-Figure 6.2  (photograph)
-  Nothing to draw: this is a photograph of the department's own register
-  pages and shared calendar sheet, one spread per shot, pasted into the box
-  that number holds.
+Fig 6.2  paste box
+  Nothing to draw: The task list for one faculty member, sorted by risk, with
+  the reasons for two of the scores expanded beside the numbers.
+
+Fig 6.3  paste box
+  Nothing to draw: The same week exported and opened in another calendar: the
+  export in one window, the imported week in the next, both in one
+  photograph.
+
+Fig 6.4  paste box
+  Nothing to draw: The register pages and the shared calendar sheet from
+  §2.4, photographed as they were handed over, one spread per shot.
 
 -------------------------------------------------------------------------------
 3. WHAT THE REPORT NO LONGER CARRIES
@@ -208,8 +226,12 @@ handout pages may want them.
   docs/thesis/report-src/compress_report.py    the figure and table set, from the keep lists
   docs/thesis/report-src/trim_prose.py         one sentence per claim, for the page budget
   docs/thesis/report-src/cite_mark.py          citations onto sentences, reference list out
+  docs/thesis/report-src/restructure_exact.py  the format file's section list, the
+      figure numbers by section, the table row caps and the citation set
   build, in this order:
-      python renumber.py         figure and table numbers per chapter, cross-references too
-      python force_tables.py     one table row per line
-      python build_campus.py     writes the .docx
-      python make_prompt_file.py rewrites this file from the two above
+      python restructure_exact.py --install    the content file, from the format spine
+      python align_vars_exact.py              the 17 sources, six appendices, the manual
+      python build_campus.py                  writes the .docx
+      python make_prompt_file.py              rewrites this file from the content file
+  The figures live in docs/thesis/figures/ (drawn by make_flowcharts.py and
+  make_thesis_diagrams.py) and docs/figures/ (fig1, fig3, fig4, from the paper).
