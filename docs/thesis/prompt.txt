@@ -1,0 +1,297 @@
+HIERASYNC AI - PROJECT REPORT: THE PROMPT FOR EVERY PICTURE IN IT
+===============================================================================
+
+Companion to HieraSync_Project_Report.docx. One block per figure, numbered as the
+report numbers it, in the order the report meets them. Seventeen pictures are drawn
+from a prompt below; six are screenshots that only the team can supply, and those
+blocks say what to photograph and in what state. Each block is self-contained: paste
+the house style in front of it, and nothing else is needed to redraw the picture.
+
+
+-------------------------------------------------------------------------------
+1. THE HOUSE STYLE, PASTED IN FRONT OF WHICHEVER BLOCK YOU USE
+-------------------------------------------------------------------------------
+
+One engineering diagram, black ink on white, no colour, no shading, no gradient, no
+shadow, no 3-D, no glossy rounded boxes. ANSI symbols only: an ellipse for a start or
+end, a rectangle for a step, a diamond for a test with the branch words written on the
+arrows, a parallelogram for a message in or an answer out, a lidded box or a cylinder
+for a store that is read or written. One decision path per drawing. 600 dpi PNG. Each
+block says how wide it is to be drawn (11 to 16 cm, most about 14), so nothing inside
+it may be smaller than 7 pt at that width. Words to use: the desk, activity, the
+responsible person, marker on the record. No new nouns, and no numbers that a run did
+not print.
+
+
+-------------------------------------------------------------------------------
+2. THE PROMPTS, IN THE ORDER OF THE REPORT
+-------------------------------------------------------------------------------
+
+Fig 3.2  fig1-architecture.png  (14 cm wide, sits between two paragraphs)
+Caption: System architecture of HieraSync AI
+  Four stacked bands, black on white, with an arrow down through each boundary.
+  Band 1 BROWSER: React 19 + Vite, sixteen routed screens, FullCalendar, the auth and
+  notification contexts. Band 2 FASTAPI APP mounted at /api/v1: eighteen route modules,
+  dependencies that resolve the role, the deterministic domain layer (risk and ranking,
+  the date normaliser, the notification helper, the scheduler jobs). Band 3 PERSISTENCE:
+  the Firestore double and the in-memory double behind one interface, sixteen
+  collections. Band 4, drawn beside band 2 and marked optional: GOOGLE GEMINI, reached
+  only from ai.py, only when a key is configured. Label the one thing the drawing
+  argues: the number on the screen is computed in band 2, never in band 4.
+
+Fig 3.4  flowchart.png  (12 cm wide, portrait)
+Caption: Flow chart of creating a department activity
+  Eight shapes down the middle with two refusal boxes on the right.
+  - ellipse: the desk opens the calendar and clicks a date
+  - diamond: is the caller ADMIN or HOD?  no - parallelogram: a toast saying only the
+    desk may create an activity, nothing written
+  - diamond: is the start time earlier than the end time?  no - parallelogram: 422, the
+    end time must be later, nothing written
+  - rectangle: the record is put to events/{id} and the date is stored as ISO
+  - rectangle: notify_assignee resolves the responsible person by name
+  - rectangle: the notification is queued, deduplicated on title and message
+  - ellipse: the row is visible to the department on the next read of the calendar
+  Both refusals are part of the drawing: they are the two places where the system
+  refuses the write rather than storing something wrong.
+
+Fig 3.5  fc-perms.png  (14 cm wide)
+Caption: The rule as the code applies it, from the allow-list in the route dependencies
+  Title inside the drawing: "What every protected request passes through, in order"
+  - parallelogram: a request arrives with a bearer token
+  - rectangle: decode the token, the subject is the e-mail address
+  - lidded box: load the profile that answers to it
+  - diamond: profile found, and ACTIVE?  no - parallelogram: 401 or 403, before any
+    handler runs
+  - diamond: is this a write only the desk may do?  yes - rectangle: check_role against
+    the allow-list on the route;  no - rectangle: narrow the read to own rows, own
+    department, or everything
+  - rectangle: the handler runs, and queues any message itself
+  - diamond: did the storage answer with an error?  yes - parallelogram: 503 with one
+    readable sentence, not a stack trace
+  - ellipse: the response, and a log line naming the caller
+
+Fig 3.6  fc-dates.png  (14 cm wide)
+Caption: The forms a date arrives in, and what is stored on the record
+  Title inside the drawing: "The date normaliser both tiers call, in the order it tries"
+  - ellipse: a value arrives for a date field
+  - diamond: empty, or only spaces?  yes - rectangle: leave the field unset, not today
+  - diamond: does it match YYYY-MM-DD?  yes - parallelogram: use the string as it stands
+  - diamond: does it read as a human date, e.g. 05 August 2026?  yes - rectangle:
+    convert to ISO
+  - diamond: does it match one of the five typed patterns?  yes - rectangle: the order
+    day-first or month-first is fixed in code, then convert to ISO;  no - rectangle: use
+    today, and log that the value was unparseable
+  - ellipse: one stored shape, so a range filter can be used
+  The three exits (unset, ISO, today) all land on the last ellipse.
+
+Fig 3.7  fc-risk.png  (11 cm wide, portrait; keep it narrow, it stands beside text)
+Caption: Flow chart of Algorithm 1 as it is written, with the early return and the clamp
+  Title inside the drawing: "Algorithm 1: the risk score of one task, computed on read"
+  - ellipse: a task is about to be listed
+  - diamond: status Completed or Awaiting Approval?  yes - rectangle: score 0, band
+    LOW, one factor line, return (this branch ends here)
+  - diamond: does the deadline parse to a date?  no - rectangle: treat it as ten days out
+  - diamond: is the date earlier than today?  yes - rectangle: add 90, write the overdue
+    sentence
+  - diamond: two days left or fewer, else five or fewer?  yes - rectangle: add 50, or
+    30, naming the days
+  - diamond: under half done with three days or fewer?  yes - rectangle: add 25,
+    quoting the progress
+  - diamond: priority recorded as High, or the person holds more than three tasks?
+    yes - rectangle: add 15, and 20 for the workload
+  - rectangle: clamp the total into the range 5 to 95
+  - rectangle: above 70 HIGH, above 40 MEDIUM, otherwise LOW
+  - parallelogram: the score, the band, and the sentences under the row
+  Every diamond whose answer is no drops straight to the next test; draw those arrows
+  as the short way round.
+
+Fig 3.8  cf3-8-reminders.png  (13 cm wide)
+Caption: What a reminder does, and the marker that stops a second one
+  Title inside the drawing: "The sweep, and the two markers that make it idempotent"
+  Six boxes left to right. 1 lidded box: APScheduler, cron 08:00 and every six hours.
+  2 rectangle: read events. Two branches from it: 3a rectangle, today to plus two days,
+  not done, no reminded_at field, arrow to 4a rectangle, notify at normal priority;
+  3b rectangle, date earlier than today, no overdue_notified_at field, arrow to 4b
+  rectangle, notify at raised priority. Both 4a and 4b point down to 5 a grey-filled
+  rectangle, stamp the marker on the event document. Footnote in small type: the marker
+  lives on the record, so a restart, a re-run or a mid-cycle insert cannot produce a
+  second message for one event, and deleting the marker is the only way to ask for one
+  again.
+
+Fig 3.9  cf3-9-boundaries.png  (13 cm wide)
+Caption: What leaves the browser, and what stays inside the deployment
+  Title inside the drawing: "What leaves the deployment, and what never does"
+  Left: a large open rectangle headed "inside the system", listing in small lines:
+  profile: name, institute email, role, department, active flag / password: bcrypt hash
+  only / records: activity, task, approval, comment, attachment, goal / uploads: one
+  folder on the API host. Right, two boxes stacked: the upper one headed "out, on
+  purpose" listing auth token to the client, .ics and .csv the user exports, one
+  optional model call (only when a key is set); the lower one grey-filled and headed
+  "never" listing email to a person (helper unused), location or device id (not
+  stored), third-party analytics (none), marks, fees, attendance (the ERP's). One
+  arrow from the left box to the upper right box; a second arrow to the lower box
+  crossed through with the words "no path". Footnote: the department boundary is a
+  query filter, and no database rules ship, the API is the only client.
+
+Fig 4.3  cf4-3-stack.png  (14 cm wide)
+Caption: The stack, and what each part of it was chosen for
+  Title inside the drawing: "The stack the report was built and verified with"
+  Five rows, each a small bold name box on the left and a wide box of text on the right:
+  presentation - React 19.2 + TypeScript 6.0 + Vite 8.1 + Tailwind 4.3 + FullCalendar 6.1
+  application - FastAPI (Pydantic v2), 18 route modules, 81 operations under /api/v1
+  domain - risk and ranking, date normaliser, notification helper, APScheduler jobs
+  persistence - Cloud Firestore, 16 top-level collections, one client wrapper
+  optional - Gemini 1.5 flash, prose only, 20 s timeout, absent by default
+  Footnote: the version numbers are the resolution the suites were run against,
+  requirements.txt is unpinned.
+
+Fig 5.1.1  use-case.png  (11 cm wide, portrait)
+Caption: Use cases and the role boundaries between them
+  Actors in a column on the left: Faculty / TA, HOD (desk), Principal / Admin, Student
+  representative, Department admin. A rectangle round the ovals is the system boundary.
+  Inside it: sign in and pick up a profile; join a department by code; create an
+  activity; edit or delete an activity; mark an activity complete; record progress on a
+  task; raise a task request; raise a leave or purchase request; approve or reject at
+  the desk; view the queue; receive a reminder; open the calendar; export .ics and
+  .csv; ask the assistant; view analytics; set notification preferences. Join each
+  actor by lines only to what its role may reach; the desk's approvals never cross into
+  the student representative's set.
+
+Fig 5.1.2  dfd-level1.png  (12 cm wide)
+Caption: Level 1 data flow diagram, six processes and the ten stores they read and write
+  Six numbered processes: 1.0 Authenticate and resolve role; 2.0 Register or join a
+  department; 3.0 Write and read the calendar; 4.0 Assign, progress and close a task;
+  5.0 Decide a request or an approval; 6.0 Notify, remind and summarise. Ten stores as
+  open-ended bars: D1 users, D2 departments, D3 members, D4 events, D5 tasks, D6
+  task_requests, D7 approvals, D8 notifications, D9 comments and files, D10 goals.
+  Arrows carry the words the code uses: activity, task, marker on the record, one
+  message per person.
+
+Fig 5.1.3  sequence.png  (14 cm wide)
+Caption: Sequence: sign in, create an activity, notify, sweep
+  Five lifelines: Browser, Auth router, Activity router, Store, Scheduler. Messages in
+  order: POST /auth/login; 200 with a token and a role; POST /events carrying the
+  token; check_role on the token; PUT events/{id}; a new document; one notification row
+  for the responsible person; 200 with the record; the scheduler waking, reading the
+  window, writing the reminder marker and the overdue flag, queuing one message per
+  person; the browser refetching the feed. Draw the scheduler's own steps on a dashed
+  activation bar, and no arrow for a reply the code does not send.
+
+Fig 5.2 (i)  cf5-2-modules.png  (12 cm wide, tall)
+Caption: The nine modules as they are mounted in the application
+  Title inside the drawing: "The 18 route modules under /api/v1, by operations exposed"
+  A three-column table drawing, header row grey-filled: file in backend/app/api/v1 |
+  operations | distinct paths. Eighteen rows in this order, count by count:
+  auth.py 8, goals.py 8, notifications.py 7, join.py 7, events.py 6, approvals.py 6,
+  ai.py 6, tasks.py 5, requests.py 5, reports.py 4, attachments.py 4, files.py 3,
+  settings.py 3, departments.py 3, comments.py 3, search.py 1, analytics.py 1, test.py 1.
+  A grey total row under them: 18 modules | 81 operations over 61 paths | + / and
+  /health = 83. Footnote: the counts come from the interface description the
+  application generates, so this table and the API page agree by construction; a module
+  here is a file, not a layer.
+
+Fig 5.2 (ii)  er-diagram.png  (12 cm wide)
+Caption: Entity-relationship view of the coordination records, as the collections hold them
+  Eleven entity boxes with the key underlined: users, departments, department_members,
+  events, tasks, task_requests, approvals, notifications, comments, files, goals.
+  Cardinalities as 1 and N at each end and 0..1 where the far side is optional:
+  users 1:N department_members N:1 departments; departments 1:N events 1:N tasks;
+  users 1:N tasks as the responsible person; task_requests 1:1 approvals;
+  users 1:N approvals as requester and decider; events 1:N notifications;
+  tasks 1:N comments and 1:N files; users 1:N goals; tasks 0..1:N goals as milestones;
+  users 1:N activity logs. One dashed line marks the reference held by display name
+  rather than by identifier, on the responsible-person and notification edges.
+
+Fig 5.4  cf5-4-suites.png  (13 cm wide)
+Caption: What the two suites cover, and what each case asserts
+  Title inside the drawing: "What ships as evidence"
+  Three rows, each with the file name at the left and two bars to its right, a plain
+  outline for cases and a grey fill for assertions:
+  test_api_surface - 39 cases, 60 asserts
+  test_workflows - 43 cases, 138 asserts
+  calendar-utils.test - 9 cases, 46 asserts
+  Bar lengths are proportional across all six values. Footnote in small type: total 91
+  cases, 244 assertions, about 7 s end to end, no credentials and no network.
+
+Fig 5.5  cf5-5-defects.png  (14 cm wide)
+Caption: The defects found in use, and what each one is now
+  Title inside the drawing: "The four defects that made the system unusable, and what each one taught"
+  Four rows of four boxes. Column one is a bold name, column two what it looked like in
+  use, column three what the code does now, column four a grey box with the lesson.
+  1 project id set twice | sign-in said no such user, password was correct | the file
+  decides, a mismatch is logged | never configure an identity twice.
+  2 cold-start deadlock | nobody could approve anyone on an empty database | first
+  department may be claimed, grant_access.py repairs it | test the empty database first.
+  3 casing of the email | a capital letter locked a person out | normalise on write,
+  tolerate on every read path | the login route alone is not enough.
+  4 trailing slash on a collection | a PUT looked like a no-op, 307 dropped the body |
+  canonical bare paths answer directly | check the wire, not the algorithm.
+  Footnote: each one is pinned by a case in tests/, so the fix cannot quietly be undone.
+
+Fig 6.1  cf6-1-operations.png  (12 cm wide)
+Caption: The eighteen modules by operations exposed, drawn from the same count
+  A horizontal bar chart, bars hollow with a black outline, one bar per route module,
+  the longest at the top, the count printed at the tip of each bar:
+  auth 8, goals 8, notifications 7, join 7, events 6, approvals 6, ai 6, tasks 5,
+  requests 5, reports 4, attachments 4, files 3, settings 3, departments 3, comments 3,
+  search 1, analytics 1, test 1. Axis label: documented operations under /api/v1. No
+  gridlines. Caption line under the axis: 81 operations over 61 paths under /api/v1,
+  counted from the generated interface description.
+
+Fig 6.2  cf6-7-needs.png  (13 cm wide)
+Caption: What the desk asked for, read off the papers it keeps
+  Title inside the drawing: "What the department's papers could and could not answer"
+  Four rows of three boxes, a small arrow between each pair. Column one is what the
+  papers show, column two is grey-filled and says what they cannot answer, column three
+  is what the system made of it:
+  a row is written when an activity is held | no place for "who owes this, by when" |
+  status is a field on the record.
+  one sheet, one row per activity | the date column carries two notations | dates
+  normalised on write, in both tiers.
+  a note in a tray | cannot say what is waiting, or how long | queue ordered by waiting
+  time, with the reason.
+  nothing on any page | hours lost are not recorded | no hours-saved claim anywhere.
+  Footnote: read off the register pages, the shared sheet and the note forms reproduced
+  in Appendix VI.
+
+
+-------------------------------------------------------------------------------
+3. THE SIX PICTURES NOBODY CAN DRAW: WHAT TO PHOTOGRAPH
+-------------------------------------------------------------------------------
+
+These six slots are boxes in the .docx. Take the picture, paste it into the box at that
+page, delete the box line. Full browser window, no cropping to the interesting part,
+real data in the fields, nothing typed in for the camera.
+
+Fig 5.2.1  The calendar as the department uses it in the middle of a term: the
+  activities of one month, the filters on, the overdue ones marked.
+Fig 5.2.2  The approval queue at the desk, with one request open and its comment thread
+  showing the decision and the time it was taken.
+Fig 6.3  The dashboard with a live term on it: the calendar, the queue count and the
+  notification feed in one window.
+Fig 6.4  The task list for one faculty member sorted by risk, with the reasons for two
+  of the scores expanded.
+Fig 6.5  The same week exported and opened in another calendar: the export in one
+  window, the imported week in the next.
+Fig 6.6  The register pages and the shared calendar sheet from 2.4, photographed as they
+  were handed over.
+
+
+-------------------------------------------------------------------------------
+4. REBUILDING THE DOCUMENT AFTER A CHANGE
+-------------------------------------------------------------------------------
+
+  docs/thesis/report-src/thesis_content2.md   the eight chapters, the figure slots, the
+      tables, the one code extract. A line that starts with [[FIGURE is one picture:
+      [[FIGURE file | number | caption | width in points]]. Deleting the line takes the
+      picture out and the list renumbers itself; adding one puts it back.
+  docs/thesis/report-src/thesis_vars.py       cover names, guide, session, abstract, the
+      17 references, the user manual, the appendix boxes.
+  docs/thesis/report-src/build_campus.py      writes the .docx, and pads the sheets so
+      the page each section starts on agrees with the index.
+  The drawn pictures live in docs/thesis/figures/, except fig1-architecture.png which is
+      in docs/figures/. Same file name, same place: the build picks them up again.
+  The eight cf-*.png plots are drawn by the programs in this folder from
+      measurements.json; the blocks above are what to redraw by hand if the programs
+      are not run:
+      python measure_report_facts.py && python make_campus_figures.py

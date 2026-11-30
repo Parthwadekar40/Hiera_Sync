@@ -1,0 +1,690 @@
+{
+  "measured_at": "2026-11-29",
+  "all_operations": 83,
+  "all_paths": 63,
+  "methods_all": {
+    "post": 21,
+    "get": 37,
+    "put": 14,
+    "delete": 8,
+    "patch": 3
+  },
+  "total_operations": 81,
+  "documented_paths": 61,
+  "operations_per_module": {
+    "auth": 8,
+    "goals": 8,
+    "notifications": 7,
+    "join": 7,
+    "events": 6,
+    "approvals": 6,
+    "ai": 6,
+    "tasks": 5,
+    "requests": 5,
+    "reports": 4,
+    "attachments": 4,
+    "files": 3,
+    "settings": 3,
+    "departments": 3,
+    "comments": 3,
+    "search": 1,
+    "analytics": 1,
+    "test": 1
+  },
+  "operations_per_tag": {
+    "auth": 8,
+    "goals": 8,
+    "notifications": 7,
+    "join": 7,
+    "events": 6,
+    "approvals": 6,
+    "ai": 6,
+    "tasks": 5,
+    "requests": 5,
+    "reports": 4,
+    "attachments": 4,
+    "files": 3,
+    "settings": 3,
+    "departments": 3,
+    "comments": 3,
+    "-": 2,
+    "search": 1,
+    "analytics": 1,
+    "test": 1
+  },
+  "module_paths": {
+    "ai": [
+      "GET /api/v1/ai/dashboard-summary",
+      "GET /api/v1/ai/calendar-insights",
+      "POST /api/v1/ai/notification-summary",
+      "GET /api/v1/ai/approval-suggestions",
+      "POST /api/v1/ai/chat",
+      "POST /api/v1/ai/generate-report"
+    ],
+    "analytics": [
+      "GET /api/v1/analytics/faculty-performance"
+    ],
+    "approvals": [
+      "GET /api/v1/approvals",
+      "POST /api/v1/approvals",
+      "PUT /api/v1/approvals/{approval_id}",
+      "DELETE /api/v1/approvals/{approval_id}",
+      "PUT /api/v1/approvals/{approval_id}/approve",
+      "PUT /api/v1/approvals/{approval_id}/reject"
+    ],
+    "attachments": [
+      "GET /api/v1/attachments/{task_id}",
+      "POST /api/v1/attachments/{task_id}",
+      "GET /api/v1/attachments/{task_id}/{attachment_id}/download",
+      "DELETE /api/v1/attachments/{task_id}/{attachment_id}"
+    ],
+    "auth": [
+      "POST /api/v1/auth/register",
+      "POST /api/v1/auth/login",
+      "GET /api/v1/auth/me",
+      "POST /api/v1/auth/forgot-password",
+      "GET /api/v1/auth/employees",
+      "POST /api/v1/auth/employees",
+      "GET /api/v1/auth/employees/{employee_id}",
+      "PUT /api/v1/auth/employees/{employee_id}"
+    ],
+    "comments": [
+      "GET /api/v1/comments/{task_id}",
+      "POST /api/v1/comments/{task_id}",
+      "DELETE /api/v1/comments/{task_id}/{comment_id}"
+    ],
+    "departments": [
+      "POST /api/v1/departments",
+      "GET /api/v1/departments/me",
+      "PUT /api/v1/departments/code"
+    ],
+    "events": [
+      "GET /api/v1/events",
+      "POST /api/v1/events",
+      "GET /api/v1/events/{event_id}",
+      "PUT /api/v1/events/{event_id}",
+      "DELETE /api/v1/events/{event_id}",
+      "POST /api/v1/events/{event_id}/remind"
+    ],
+    "files": [
+      "POST /api/v1/files/upload",
+      "GET /api/v1/files",
+      "GET /api/v1/files/download/{file_id}"
+    ],
+    "goals": [
+      "GET /api/v1/goals",
+      "POST /api/v1/goals",
+      "GET /api/v1/goals/{goal_id}",
+      "PATCH /api/v1/goals/{goal_id}",
+      "DELETE /api/v1/goals/{goal_id}",
+      "POST /api/v1/goals/{goal_id}/milestones",
+      "PATCH /api/v1/goals/{goal_id}/milestones/{milestone_id}",
+      "DELETE /api/v1/goals/{goal_id}/milestones/{milestone_id}"
+    ],
+    "join": [
+      "POST /api/v1/join/request",
+      "GET /api/v1/join/status",
+      "GET /api/v1/join/pending",
+      "GET /api/v1/join/approved",
+      "GET /api/v1/join/rejected",
+      "PUT /api/v1/join/{request_id}/approve",
+      "PUT /api/v1/join/{request_id}/reject"
+    ],
+    "notifications": [
+      "GET /api/v1/notifications",
+      "POST /api/v1/notifications",
+      "GET /api/v1/notifications/unread-count",
+      "PUT /api/v1/notifications/{notification_id}/read",
+      "PUT /api/v1/notifications/{notification_id}/unread",
+      "PUT /api/v1/notifications/read-all",
+      "DELETE /api/v1/notifications/{notification_id}"
+    ],
+    "reports": [
+      "GET /api/v1/reports/dashboard-stats",
+      "GET /api/v1/reports/recent-activities",
+      "GET /api/v1/reports/summary",
+      "GET /api/v1/reports/export"
+    ],
+    "requests": [
+      "GET /api/v1/task-requests",
+      "POST /api/v1/task-requests",
+      "POST /api/v1/task-requests/{req_id}/approve",
+      "PUT /api/v1/task-requests/{req_id}",
+      "PATCH /api/v1/task-requests/{req_id}"
+    ],
+    "search": [
+      "GET /api/v1/search"
+    ],
+    "settings": [
+      "GET /api/v1/settings/me",
+      "PUT /api/v1/settings/me",
+      "GET /api/v1/settings/department"
+    ],
+    "tasks": [
+      "GET /api/v1/tasks",
+      "POST /api/v1/tasks",
+      "GET /api/v1/tasks/{task_id}",
+      "PUT /api/v1/tasks/{task_id}",
+      "DELETE /api/v1/tasks/{task_id}"
+    ],
+    "test": [
+      "GET /api/v1/test/firebase"
+    ]
+  },
+  "methods": {
+    "post": 21,
+    "get": 35,
+    "put": 14,
+    "delete": 8,
+    "patch": 3
+  },
+  "sweep": {
+    "count": 35,
+    "tally": {
+      "200": 30,
+      "404": 5
+    },
+    "rows": [
+      {
+        "path": "/api/v1/ai/approval-suggestions",
+        "status": 200,
+        "ms": 6.46,
+        "bytes": 514
+      },
+      {
+        "path": "/api/v1/ai/calendar-insights",
+        "status": 200,
+        "ms": 5.69,
+        "bytes": 157
+      },
+      {
+        "path": "/api/v1/ai/dashboard-summary",
+        "status": 200,
+        "ms": 7.85,
+        "bytes": 411
+      },
+      {
+        "path": "/api/v1/analytics/faculty-performance",
+        "status": 200,
+        "ms": 6.21,
+        "bytes": 2
+      },
+      {
+        "path": "/api/v1/approvals",
+        "status": 200,
+        "ms": 4.85,
+        "bytes": 1295
+      },
+      {
+        "path": "/api/v1/attachments/{task_id}",
+        "status": 404,
+        "ms": 4.46,
+        "bytes": 27
+      },
+      {
+        "path": "/api/v1/attachments/{task_id}/{attachment_id}/download",
+        "status": 404,
+        "ms": 4.26,
+        "bytes": 27
+      },
+      {
+        "path": "/api/v1/auth/employees",
+        "status": 200,
+        "ms": 4.22,
+        "bytes": 310
+      },
+      {
+        "path": "/api/v1/auth/employees/{employee_id}",
+        "status": 200,
+        "ms": 3.6,
+        "bytes": 308
+      },
+      {
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "ms": 3.48,
+        "bytes": 308
+      },
+      {
+        "path": "/api/v1/comments/{task_id}",
+        "status": 404,
+        "ms": 3.95,
+        "bytes": 27
+      },
+      {
+        "path": "/api/v1/departments/me",
+        "status": 200,
+        "ms": 3.59,
+        "bytes": 121
+      },
+      {
+        "path": "/api/v1/events",
+        "status": 200,
+        "ms": 4.76,
+        "bytes": 3417
+      },
+      {
+        "path": "/api/v1/events/{event_id}",
+        "status": 200,
+        "ms": 4.35,
+        "bytes": 434
+      },
+      {
+        "path": "/api/v1/files",
+        "status": 200,
+        "ms": 3.89,
+        "bytes": 2
+      },
+      {
+        "path": "/api/v1/files/download/{file_id}",
+        "status": 404,
+        "ms": 4.03,
+        "bytes": 27
+      },
+      {
+        "path": "/api/v1/goals",
+        "status": 200,
+        "ms": 4.4,
+        "bytes": 2
+      },
+      {
+        "path": "/api/v1/goals/{goal_id}",
+        "status": 404,
+        "ms": 4.08,
+        "bytes": 27
+      },
+      {
+        "path": "/api/v1/join/approved",
+        "status": 200,
+        "ms": 3.83,
+        "bytes": 2
+      },
+      {
+        "path": "/api/v1/join/pending",
+        "status": 200,
+        "ms": 3.46,
+        "bytes": 2
+      },
+      {
+        "path": "/api/v1/join/rejected",
+        "status": 200,
+        "ms": 3.63,
+        "bytes": 2
+      },
+      {
+        "path": "/api/v1/join/status",
+        "status": 200,
+        "ms": 3.74,
+        "bytes": 4
+      },
+      {
+        "path": "/api/v1/notifications",
+        "status": 200,
+        "ms": 3.81,
+        "bytes": 1457
+      },
+      {
+        "path": "/api/v1/notifications/unread-count",
+        "status": 200,
+        "ms": 3.73,
+        "bytes": 18
+      },
+      {
+        "path": "/api/v1/reports/dashboard-stats",
+        "status": 200,
+        "ms": 4.27,
+        "bytes": 161
+      },
+      {
+        "path": "/api/v1/reports/export",
+        "status": 200,
+        "ms": 3.43,
+        "bytes": 124
+      },
+      {
+        "path": "/api/v1/reports/recent-activities",
+        "status": 200,
+        "ms": 3.98,
+        "bytes": 484
+      },
+      {
+        "path": "/api/v1/reports/summary",
+        "status": 200,
+        "ms": 3.42,
+        "bytes": 104
+      },
+      {
+        "path": "/api/v1/search",
+        "status": 200,
+        "ms": 4.4,
+        "bytes": 460
+      },
+      {
+        "path": "/api/v1/settings/department",
+        "status": 200,
+        "ms": 3.33,
+        "bytes": 193
+      },
+      {
+        "path": "/api/v1/settings/me",
+        "status": 200,
+        "ms": 3.53,
+        "bytes": 126
+      },
+      {
+        "path": "/api/v1/task-requests",
+        "status": 200,
+        "ms": 4.1,
+        "bytes": 2
+      },
+      {
+        "path": "/api/v1/tasks",
+        "status": 200,
+        "ms": 3.51,
+        "bytes": 1610
+      },
+      {
+        "path": "/api/v1/tasks/{task_id}",
+        "status": 200,
+        "ms": 4.05,
+        "bytes": 554
+      },
+      {
+        "path": "/api/v1/test/firebase",
+        "status": 200,
+        "ms": 3.03,
+        "bytes": 68
+      }
+    ],
+    "median_ms": 3.98,
+    "max_ms": 7.85,
+    "total_bytes": 12787
+  },
+  "slowest": [
+    {
+      "path": "/api/v1/ai/dashboard-summary",
+      "status": 200,
+      "ms": 7.85,
+      "bytes": 411
+    },
+    {
+      "path": "/api/v1/ai/approval-suggestions",
+      "status": 200,
+      "ms": 6.46,
+      "bytes": 514
+    },
+    {
+      "path": "/api/v1/analytics/faculty-performance",
+      "status": 200,
+      "ms": 6.21,
+      "bytes": 2
+    },
+    {
+      "path": "/api/v1/ai/calendar-insights",
+      "status": 200,
+      "ms": 5.69,
+      "bytes": 157
+    },
+    {
+      "path": "/api/v1/approvals",
+      "status": 200,
+      "ms": 4.85,
+      "bytes": 1295
+    },
+    {
+      "path": "/api/v1/events",
+      "status": 200,
+      "ms": 4.76,
+      "bytes": 3417
+    },
+    {
+      "path": "/api/v1/attachments/{task_id}",
+      "status": 404,
+      "ms": 4.46,
+      "bytes": 27
+    },
+    {
+      "path": "/api/v1/goals",
+      "status": 200,
+      "ms": 4.4,
+      "bytes": 2
+    },
+    {
+      "path": "/api/v1/search",
+      "status": 200,
+      "ms": 4.4,
+      "bytes": 460
+    },
+    {
+      "path": "/api/v1/events/{event_id}",
+      "status": 200,
+      "ms": 4.35,
+      "bytes": 434
+    },
+    {
+      "path": "/api/v1/reports/dashboard-stats",
+      "status": 200,
+      "ms": 4.27,
+      "bytes": 161
+    },
+    {
+      "path": "/api/v1/attachments/{task_id}/{attachment_id}/download",
+      "status": 404,
+      "ms": 4.26,
+      "bytes": 27
+    }
+  ],
+  "risk": [
+    {
+      "label": "overdue, low progress",
+      "score": 90,
+      "level": "HIGH",
+      "factors": [
+        "Task is overdue by 4 days."
+      ]
+    },
+    {
+      "label": "2 days left, stalled",
+      "score": 75,
+      "level": "HIGH",
+      "factors": [
+        "Only 1 days remaining.",
+        "Progress is only 30%."
+      ]
+    },
+    {
+      "label": "2 days left, high priority",
+      "score": 95,
+      "level": "HIGH",
+      "factors": [
+        "Only 1 days remaining.",
+        "Progress is only 30%.",
+        "High priority task leaves less margin for error.",
+        "Faculty workload is high (5 active tasks)."
+      ]
+    },
+    {
+      "label": "5 days left, medium",
+      "score": 30,
+      "level": "LOW",
+      "factors": [
+        "4 days remaining."
+      ]
+    },
+    {
+      "label": "12 days left, on track",
+      "score": 5,
+      "level": "LOW",
+      "factors": [
+        "Sufficient time and normal workload."
+      ]
+    },
+    {
+      "label": "no deadline at all",
+      "score": 5,
+      "level": "LOW",
+      "factors": [
+        "Sufficient time and normal workload."
+      ]
+    },
+    {
+      "label": "completed",
+      "score": 0,
+      "level": "LOW",
+      "factors": [
+        "Task is already completed or awaiting approval."
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "asset": "backend/tests/test_api_surface.py",
+      "cases": 39,
+      "asserts": 60,
+      "seconds": 6.13,
+      "passed": 39,
+      "functions": 27
+    },
+    {
+      "asset": "backend/tests/test_workflows.py",
+      "cases": 43,
+      "asserts": 138,
+      "seconds": 3.83,
+      "passed": 43,
+      "functions": 40
+    },
+    {
+      "asset": "frontend/tests/calendar-utils.test.mjs",
+      "cases": 9,
+      "asserts": 46,
+      "seconds": 0.16,
+      "passed": 9,
+      "functions": 9
+    }
+  ],
+  "surface": {
+    "api_modules": 18,
+    "page_components": 16,
+    "routed_screens": 16,
+    "route_modules": 18,
+    "collections": [
+      "activity_logs",
+      "approvals",
+      "department_goals",
+      "departments",
+      "events",
+      "files",
+      "goal_milestones",
+      "join_requests",
+      "notifications",
+      "settings",
+      "task_attachments",
+      "task_comments",
+      "task_requests",
+      "tasks",
+      "test",
+      "users"
+    ],
+    "store_collections": [
+      "activity_logs",
+      "approvals",
+      "department_goals",
+      "departments",
+      "events",
+      "files",
+      "goal_milestones",
+      "join_requests",
+      "notifications",
+      "settings",
+      "task_attachments",
+      "task_comments",
+      "task_requests",
+      "tasks",
+      "users"
+    ]
+  },
+  "case_names": {
+    "tests/test_api_surface.py": [
+      "health reports persistence mode",
+      "root advertises docs and health",
+      "openapi exposes 83 operations",
+      "workflows are not public",
+      "canonical paths answer without a redirect",
+      "put updates survive to the handler",
+      "email is normalised on write and matched on read",
+      "legacy rows written in any case still sign in",
+      "duplicate registration is refused",
+      "wrong password is 401 without leaking which field",
+      "profile without password explains itself",
+      "token subject is the email and me roundtrips",
+      "self registration accepts any role and that is a finding",
+      "admin created accounts share a default password",
+      "employee listing filters by name area or designation",
+      "only the desk manages accounts and codes",
+      "notifications are scoped to the user or the department channel",
+      "read all marks shared rows for every member",
+      "the helper dedupes but the rest route does not",
+      "settings document is created lazily and persists",
+      "notification preferences are stored but never read",
+      "empty search returns the static suggestion set",
+      "search scans users tasks and events",
+      "dashboard placeholders are constants",
+      "report export advertises a file it never writes",
+      "forgot password in demo mode returns no link",
+      "files download endpoint returns metadata only"
+    ],
+    "tests/test_workflows.py": [
+      "activity writes are restricted to the desk",
+      "activity dates are normalised on both tiers",
+      "timed activity rejects an inverted range",
+      "optional activity fields can be cleared not just changed",
+      "empty collection is seeded with editable documents",
+      "activity listing filters by type person and window",
+      "assignment reminder reaches the named faculty account",
+      "reminder needs a responsible person",
+      "missing activity is 404 not 500",
+      "approval round trip notifies the requester",
+      "a second decision is idempotent",
+      "requesters may annotate their own pending request",
+      "approval listing filters and sorts",
+      "approved request becomes a task",
+      "people only see their own requests",
+      "owner may cancel but not approve",
+      "rejection stores the reason and tells the requester",
+      "risk engine covers an overdue task at 95",
+      "risk engine has a floor so nothing reads as zero risk",
+      "closed work scores no risk",
+      "the near deadline and stall rules stack",
+      "workload moves the number and the explanation",
+      "unparseable deadlines default to ten days",
+      "task creation notifies the assignee and writes the audit log",
+      "faculty task view is scoped by assignment",
+      "task risk is attached on read",
+      "milestone crud exists in the api and in nothing else",
+      "join request by unknown code is a clean 404",
+      "dashboard summary is ranked and capped",
+      "hod action center groups and ranks",
+      "calendar insights report their own source",
+      "notification digest is computed from the feed",
+      "approval queue suggestions carry a reason",
+      "chat without a key answers in simulated mode",
+      "generated report is a template",
+      "no route needs a gemini key to answer",
+      "scheduler jobs are idempotent per activity",
+      "completed activities are never reminded",
+      "overdue flag writes a high priority message",
+      "every read route stays out of 5xx"
+    ],
+    "tests/calendar-utils.test.mjs": [
+      "toISODate accepts ISO and human formats, rejects junk",
+      "formatting never renders Invalid Date",
+      "relative day labels read like English",
+      "upcoming / overdue respect the status",
+      "double-booking detection",
+      "all-day events end the next day (RFC 5545 is exclusive)",
+      "ICS output is escaped, CRLF-terminated and foldable",
+      "foldICSLine only folds what it must",
+      "CSV quotes separators and embedded quotes"
+    ]
+  }
+}
