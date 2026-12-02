@@ -1,0 +1,370 @@
+HIERASYNC AI - PROJECT REPORT: THE FIGURES AND THE PROMPTS FOR THEM
+===============================================================================
+
+Companion to HieraSync_Project_Report.docx, which follows the department's format file
+page for page: nine drawn pictures and five boxes for the photographs and screenshots the
+department's own run supplies. Each drawn one has a block below saying exactly what it must
+carry, read out of the program or the file that produced it, so nothing in them is a guess
+at what the drawing shows.
+
+-------------------------------------------------------------------------------
+1. THE HOUSE STYLE, PASTED IN FRONT OF WHICHEVER BLOCK YOU USE
+-------------------------------------------------------------------------------
+
+One engineering diagram, black ink on white, no colour, no shading, no
+gradient, no shadow, no 3-D, no glossy rounded boxes. ANSI symbols only: an
+ellipse for a start or end, a rectangle for a step, a diamond for a test with
+the branch words written on the arrows, a parallelogram for a message in or an
+answer out, a lidded box or a cylinder for a store that is read or written. One
+decision path per drawing. 600 dpi PNG. Each slot says what wide it is (11 to
+16 cm, most about 14), so nothing inside it may be smaller than 7 pt at that
+width. Words to use: the desk, activity, the responsible person, marker on the
+record. No new nouns, and no numbers that a run did not print.
+
+-------------------------------------------------------------------------------
+2. THE PROMPTS, NUMBERED AS THE REPORT NUMBERS ITS FIGURES
+-------------------------------------------------------------------------------
+
+Fig 3.2  fig1-architecture.png
+  Caption under it: System architecture of HieraSync AI
+  Prompt:
+    Four stacked bands, black on white, with an arrow down through each
+    boundary. Band 1 BROWSER: React 19 + Vite, sixteen routed screens,
+    FullCalendar, the auth and notification contexts. Band 2 FASTAPI APP
+    mounted at /api/v1: eighteen route modules, dependencies that resolve
+    the role, the deterministic domain layer (risk and ranking, the date
+    normaliser, the notification helper, the scheduler jobs). Band 3
+    PERSISTENCE: the Firestore double and the in-memory double behind one
+    interface, sixteen collections. Band 4, drawn beside band 2 and marked
+    optional: GOOGLE GEMINI, reached only from ai.py, only when a key is
+    configured. Label the one thing the drawing argues: the number on the
+    screen is computed in band 2, never in band 4.
+
+Fig 3.7  fc-risk.png
+  Caption under it: Flow chart of Algorithm 1 as it is written, with the
+  early return and the clamp
+  Title inside the drawing: "Algorithm 1: the risk score of one task,
+  computed on read"
+  Shapes, in the order the reader meets them:
+    - ellipse (start or end): a task is about to be listed
+    - diamond (a test): status Completed or Awaiting Approval?
+    - rectangle (a step): score 0, band LOW, one factor line, return
+    - diamond (a test): does the deadline parse to a date?
+    - rectangle (a step): no date: treat it as ten days out
+    - diamond (a test): is the date earlier than today?
+    - rectangle (a step): add 90, write the overdue sentence
+    - diamond (a test): two days left or fewer? else five or fewer?
+    - rectangle (a step): add 50, or 30, naming the days
+    - diamond (a test): under half done with three days or fewer?
+    - rectangle (a step): add 25, quoting the progress
+    - diamond (a test): priority recorded as High, or the person holds more
+    than three tasks?
+    - rectangle (a step): add 15, and 20 for the workload
+    - rectangle (a step): clamp the total into the range 5 to 95
+    - rectangle (a step): above 70 HIGH, above 40 MEDIUM, otherwise LOW
+    - parallelogram (a message in, or an answer out): the score, the band,
+    and the sentences under the row
+  Arrows, with the branch word where a test has two answers:
+    - "a task is about to be listed" to "status Completed or Awaiting
+    Approval?"
+    - "status Completed or Awaiting Approval?" to "score 0, band LOW, one
+    factor line, return" [yes]
+    - "status Completed or Awaiting Approval?" to "does the deadline parse
+    to a date?" [no]
+    - "does the deadline parse to a date?" to "no date: treat it as ten
+    days out" [no]
+    - "does the deadline parse to a date?" to "is the date earlier than
+    today?" [yes]
+    - "no date: treat it as ten days out" to "is the date earlier than
+    today?"
+    - "is the date earlier than today?" to "add 90, write the overdue
+    sentence" [yes]
+    - "is the date earlier than today?" to "two days left or fewer? else
+    five or fewer?" [no]
+    - "add 90, write the overdue sentence" to "two days left or fewer? else
+    five or fewer?"
+    - "two days left or fewer? else five or fewer?" to "add 50, or 30,
+    naming the days" [yes]
+    - "two days left or fewer? else five or fewer?" to "under half done
+    with three days or fewer?" [no]
+    - "add 50, or 30, naming the days" to "under half done with three days
+    or fewer?"
+    - "under half done with three days or fewer?" to "add 25, quoting the
+    progress" [yes]
+    - "under half done with three days or fewer?" to "priority recorded as
+    High, or the person holds more than three tasks?" [no]
+    - "add 25, quoting the progress" to "priority recorded as High, or the
+    person holds more than three tasks?"
+    - "priority recorded as High, or the person holds more than three
+    tasks?" to "add 15, and 20 for the workload" [yes]
+    - "priority recorded as High, or the person holds more than three
+    tasks?" to "clamp the total into the range 5 to 95" [no]
+    - "add 15, and 20 for the workload" to "clamp the total into the range
+    5 to 95"
+    - "clamp the total into the range 5 to 95" to "above 70 HIGH, above 40
+    MEDIUM, otherwise LOW"
+    - "above 70 HIGH, above 40 MEDIUM, otherwise LOW" to "the score, the
+    band, and the sentences under the row"
+
+Fig 3.4  flowchart.png
+  Caption under it: Flow chart of creating a department activity
+  Shapes, in the order the reader meets them:
+
+Fig 3.5  fc-perms.png
+  Caption under it: The rule as the code applies it, from the allow-list in
+  the route dependencies
+  Title inside the drawing: "What every protected request passes through, in
+  order"
+  Shapes, in the order the reader meets them:
+    - parallelogram (a message in, or an answer out): a request arrives
+    with a bearer token
+    - rectangle (a step): decode the token: the subject is the e-mail
+    address
+    - lidded box (a store read or written): load the profile that answers
+    to it
+    - diamond (a test): profile found, and ACTIVE?
+    - parallelogram (a message in, or an answer out): 401 or 403, before
+    any handler runs
+    - diamond (a test): is this a write only the desk may do?
+    - rectangle (a step): check_role against the allow-list on the route
+    - rectangle (a step): narrow the read: own rows, own department, or
+    everything
+    - rectangle (a step): the handler runs, and queues any message itself
+    - diamond (a test): did the storage answer with an error?
+    - parallelogram (a message in, or an answer out): 503 with one readable
+    sentence, not a stack trace
+    - ellipse (start or end): the response, and a log line naming the
+    caller
+  Arrows, with the branch word where a test has two answers:
+    - "a request arrives with a bearer token" to "decode the token: the
+    subject is the e-mail address"
+    - "decode the token: the subject is the e-mail address" to "load the
+    profile that answers to it"
+    - "load the profile that answers to it" to "profile found, and ACTIVE?"
+    - "profile found, and ACTIVE?" to "401 or 403, before any handler runs"
+    [no]
+    - "profile found, and ACTIVE?" to "is this a write only the desk may
+    do?" [yes]
+    - "is this a write only the desk may do?" to "check_role against the
+    allow-list on the route" [yes]
+    - "is this a write only the desk may do?" to "narrow the read: own
+    rows, own department, or everything" [no]
+    - "check_role against the allow-list on the route" to "narrow the read:
+    own rows, own department, or everything"
+    - "narrow the read: own rows, own department, or everything" to "the
+    handler runs, and queues any message itself"
+    - "the handler runs, and queues any message itself" to "did the storage
+    answer with an error?"
+    - "did the storage answer with an error?" to "503 with one readable
+    sentence, not a stack trace" [yes]
+    - "did the storage answer with an error?" to "the response, and a log
+    line naming the caller" [no]
+
+Fig 3.6  fc-dates.png
+  Caption under it: The forms a date arrives in, and what is stored on the
+  record
+  Title inside the drawing: "The date normaliser both tiers call, in the
+  order it tries"
+  Shapes, in the order the reader meets them:
+    - ellipse (start or end): a value arrives for a date field
+    - diamond (a test): empty, or only spaces?
+    - rectangle (a step): leave the field unset - not today
+    - diamond (a test): does it match YYYY-MM-DD?
+    - parallelogram (a message in, or an answer out): use the string as it
+    stands
+    - diamond (a test): does it read as a human date, e.g. 05 August 2026?
+    - diamond (a test): does it match one of the five typed patterns?
+    - rectangle (a step): the order day-first or month-first is fixed in
+    code
+    - rectangle (a step): use today, and log that the value was unparseable
+    - rectangle (a step): convert to ISO
+    - ellipse (start or end): one stored shape, so a range filter can be
+    used
+  Arrows, with the branch word where a test has two answers:
+    - "a value arrives for a date field" to "empty, or only spaces?"
+    - "empty, or only spaces?" to "leave the field unset - not today" [yes]
+    - "empty, or only spaces?" to "does it match YYYY-MM-DD?" [no]
+    - "does it match YYYY-MM-DD?" to "use the string as it stands" [yes]
+    - "does it match YYYY-MM-DD?" to "does it read as a human date, e.g. 05
+    August 2026?" [no]
+    - "does it read as a human date, e.g. 05 August 2026?" to "does it
+    match one of the five typed patterns?" [no]
+    - "does it read as a human date, e.g. 05 August 2026?" to "convert to
+    ISO" [yes]
+    - "does it match one of the five typed patterns?" to "use today, and
+    log that the value was unparseable" [no]
+    - "does it match one of the five typed patterns?" to "the order
+    day-first or month-first is fixed in code" [yes]
+    - "the order day-first or month-first is fixed in code" to "convert to
+    ISO"
+    - "convert to ISO" to "one stored shape, so a range filter can be used"
+    - "use today, and log that the value was unparseable" to "one stored
+    shape, so a range filter can be used"
+    - "leave the field unset - not today" to "one stored shape, so a range
+    filter can be used"
+    - "use the string as it stands" to "one stored shape, so a range filter
+    can be used"
+
+Fig 3.8  cf3-8-reminders.png
+  Caption under it: What a reminder does, and the marker that stops a second
+  one
+  Not redrawn from words. It is a plot of the run described in §6.2, so regenerate it:
+    cd docs/thesis/report-src
+    python measure_report_facts.py && python make_campus_figures.py
+
+Fig 3.9  cf3-9-boundaries.png
+  Caption under it: What leaves the browser, and what stays inside the
+  deployment
+  Not redrawn from words. It is a plot of the run described in §6.2, so regenerate it:
+    cd docs/thesis/report-src
+    python measure_report_facts.py && python make_campus_figures.py
+
+Fig 4.3  cf4-3-stack.png
+  Caption under it: The stack, and what each part of it was chosen for
+  Not redrawn from words. It is a plot of the run described in §6.2, so regenerate it:
+    cd docs/thesis/report-src
+    python measure_report_facts.py && python make_campus_figures.py
+
+Fig 5.1.1  use-case.png
+  Caption under it: Use cases and the role boundaries between them
+  Prompt:
+    Actors in a column on the left: Faculty / TA, HOD (desk), Principal /
+    Admin, Student representative, Department admin. A rectangle round the
+    ovals is the system boundary. Inside it: sign in and pick up a profile;
+    join a department by code; create an activity; edit or delete an
+    activity; mark an activity complete; record progress on a task; raise a
+    task request; raise a leave or purchase request; approve or reject at
+    the desk; view the queue; receive a reminder; open the calendar; export
+    .ics and .csv; ask the assistant; view analytics; set notification
+    preferences. Join each actor by lines only to what its role may reach;
+    the desk's approvals never cross into the student representative's set.
+
+Fig 5.1.2  dfd-level1.png
+  Caption under it: Level 1 data flow diagram, six processes and the ten
+  stores they read and write
+  Prompt:
+    Six numbered processes: 1.0 Authenticate and resolve role; 2.0 Register
+    or join a department; 3.0 Write and read the calendar; 4.0 Assign,
+    progress and close a task; 5.0 Decide a request or an approval; 6.0
+    Notify, remind and summarise. Ten stores as open-ended bars: D1 users,
+    D2 departments, D3 members, D4 events, D5 tasks, D6 task_requests, D7
+    approvals, D8 notifications, D9 comments and files, D10 goals. Arrows
+    carry the words the code uses: activity, task, marker on the record,
+    one message per person.
+
+Fig 5.1.3  sequence.png
+  Caption under it: Sequence: sign in, create an activity, notify, sweep
+  Prompt:
+    Five lifelines: Browser, Auth router, Activity router, Store,
+    Scheduler. Messages in order: POST /auth/login; 200 with a token and a
+    role; POST /events carrying the token; check_role on the token; PUT
+    events/{id}; a new document; one notification row for the responsible
+    person; 200 with the record; the scheduler waking, reading the window,
+    writing the reminder marker and the overdue flag, queuing one message
+    per person; the browser refetching the feed. No arrow for a reply the
+    code does not send.
+
+Fig 5.2.1  paste box
+  Nothing to draw: The calendar as the department uses it in the middle of a
+  term: the activities of one month, the filters on, the overdue ones marked.
+  Full window, add
+
+Fig 5.2.2  paste box
+  Nothing to draw: The approval queue at the desk, with one request open and
+  its comment thread showing the decision and the time it was taken.
+
+Fig 5.2 (i)  cf5-2-modules.png
+  Caption under it: The nine modules as they are mounted in the application
+  Not redrawn from words. It is a plot of the run described in §6.2, so regenerate it:
+    cd docs/thesis/report-src
+    python measure_report_facts.py && python make_campus_figures.py
+
+Fig 5.2 (ii)  er-diagram.png
+  Caption under it: Entity-relationship view of the coordination records, as
+  the collections hold them
+  Prompt:
+    Eleven entity boxes with the key underlined: users, departments,
+    department_members, events, tasks, task_requests, approvals,
+    notifications, comments, files, goals. Cardinalities as 1 and N at each
+    end and 0..1 where the far side is optional. users 1:N
+    department_members N:1 departments; departments 1:N events 1:N tasks;
+    users 1:N tasks as the responsible person; task_requests 1:1 approvals;
+    events 1:N notifications; tasks 1:N comments and 1:N files; users 1:N
+    goals. One dashed line marks the reference held by display name rather
+    than by identifier.
+
+Fig 5.4  cf5-4-suites.png
+  Caption under it: What the two suites cover, and what each case asserts
+  Not redrawn from words. It is a plot of the run described in §6.2, so regenerate it:
+    cd docs/thesis/report-src
+    python measure_report_facts.py && python make_campus_figures.py
+
+Fig 5.5  cf5-5-defects.png
+  Caption under it: The defects found in use, and what each one is now
+  Not redrawn from words. It is a plot of the run described in §6.2, so regenerate it:
+    cd docs/thesis/report-src
+    python measure_report_facts.py && python make_campus_figures.py
+
+Fig 6.1  cf6-1-operations.png
+  Caption under it: The eighteen modules by operations exposed, drawn from
+  the same count
+  Not redrawn from words. It is a plot of the run described in §6.2, so regenerate it:
+    cd docs/thesis/report-src
+    python measure_report_facts.py && python make_campus_figures.py
+
+Fig 6.2  cf6-7-needs.png
+  Caption under it: What the desk asked for, read off the papers it keeps
+  Not redrawn from words. It is a plot of the run described in §6.2, so regenerate it:
+    cd docs/thesis/report-src
+    python measure_report_facts.py && python make_campus_figures.py
+
+Fig 6.3  paste box
+  Nothing to draw: The dashboard with a live term on it: the calendar, the
+  queue count and the notification feed in one window.
+
+Fig 6.4  paste box
+  Nothing to draw: The task list for one faculty member sorted by risk, with
+  the reasons for two of the scores expanded.
+
+Fig 6.5  paste box
+  Nothing to draw: The same week exported and opened in another calendar: the
+  export in one window, the imported week in the next.
+
+Fig 6.6  paste box
+  Nothing to draw: The register pages and the shared calendar sheet from
+  §2.4, photographed as they were handed over.
+
+-------------------------------------------------------------------------------
+3. WHAT THE REPORT NO LONGER CARRIES
+-------------------------------------------------------------------------------
+
+The earlier draft of this report held forty-three figures: a chart for every
+table, a flow chart for every route, and sixteen drawn mock-ups of screens. All
+of that is out, because a bound report has a page budget and a drawn mock-up of
+a screen is the weakest evidence a project can offer. The programs still draw
+them; the content file simply no longer reserves a slot for them, so deleting a
+line that starts with [[FIGURE takes a picture out and renumber.py moves the
+numbers up. The figures still on disk but not in the report are in
+docs/thesis/figures/ and are left there on purpose: Appendix VIII and the
+handout pages may want them.
+
+-------------------------------------------------------------------------------
+4. REBUILDING THE DOCUMENT AFTER A CHANGE
+-------------------------------------------------------------------------------
+
+  docs/thesis/report-src/thesis_content2.md   the eight chapters, the figure slots,
+      the tables, the one code extract
+  docs/thesis/report-src/thesis_vars.py        cover names, guide, session, abstract,
+      references, the user manual, the appendix boxes
+  docs/thesis/report-src/compress_report.py    the figure and table set, from the keep lists
+  docs/thesis/report-src/trim_prose.py         one sentence per claim, for the page budget
+  docs/thesis/report-src/cite_mark.py          citations onto sentences, reference list out
+  docs/thesis/report-src/restructure_exact.py  the format file's section list, the
+      figure numbers by section, the table row caps and the citation set
+  build, in this order:
+      python restructure_exact.py --install    the content file, from the format spine
+      python align_vars_exact.py              the 17 sources, six appendices, the manual
+      python build_campus.py                  writes the .docx
+      python make_prompt_file.py              rewrites this file from the content file
+  The figures live in docs/thesis/figures/ (drawn by make_flowcharts.py and
+  make_thesis_diagrams.py) and docs/figures/ (fig1, fig3, fig4, from the paper).

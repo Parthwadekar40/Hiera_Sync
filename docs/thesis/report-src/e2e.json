@@ -1,0 +1,932 @@
+{
+ "run_at": "2026-11-29",
+ "storage": "in-memory double, no project, no key",
+ "principals": 4,
+ "requests": 106,
+ "checks": {
+  "total": 108,
+  "passed": 108,
+  "failed": 0,
+  "percent": 100.0
+ },
+ "by_area": {
+  "Authentication": {
+   "checks": 13,
+   "passed": 13,
+   "notes": []
+  },
+  "Onboarding": {
+   "checks": 9,
+   "passed": 9,
+   "notes": []
+  },
+  "Access control": {
+   "checks": 5,
+   "passed": 5,
+   "notes": []
+  },
+  "Task lifecycle": {
+   "checks": 22,
+   "passed": 22,
+   "notes": []
+  },
+  "Requests": {
+   "checks": 7,
+   "passed": 7,
+   "notes": []
+  },
+  "Approvals desk": {
+   "checks": 7,
+   "passed": 7,
+   "notes": []
+  },
+  "Calendar": {
+   "checks": 8,
+   "passed": 8,
+   "notes": []
+  },
+  "Assistant and reports": {
+   "checks": 5,
+   "passed": 5,
+   "notes": []
+  },
+  "Notifications and search": {
+   "checks": 5,
+   "passed": 5,
+   "notes": []
+  },
+  "Goals, comments, files": {
+   "checks": 13,
+   "passed": 13,
+   "notes": []
+  },
+  "Settings, employees, reports": {
+   "checks": 9,
+   "passed": 9,
+   "notes": []
+  },
+  "Assistant, no key": {
+   "checks": 5,
+   "passed": 5,
+   "notes": []
+  }
+ },
+ "latency_ms": {
+  "n": 106,
+  "median": 5.3,
+  "p95": 279.6,
+  "max": 332.3,
+  "auth_median": 274.8,
+  "data_median": 5.3,
+  "data_max": 33.1
+ },
+ "slowest": [
+  {
+   "ms": 332.3,
+   "url": "/api/v1/auth/login",
+   "method": "POST",
+   "auth": "auth"
+  },
+  {
+   "ms": 297.62,
+   "url": "/api/v1/auth/register",
+   "method": "POST",
+   "auth": "auth"
+  },
+  {
+   "ms": 295.27,
+   "url": "/api/v1/auth/register",
+   "method": "POST",
+   "auth": "auth"
+  },
+  {
+   "ms": 280.56,
+   "url": "/api/v1/auth/login",
+   "method": "POST",
+   "auth": "auth"
+  },
+  {
+   "ms": 279.89,
+   "url": "/api/v1/auth/login",
+   "method": "POST",
+   "auth": "auth"
+  }
+ ],
+ "risk_grid": {
+  "cells": 828,
+  "min": 5,
+  "max": 95,
+  "levels": {
+   "HIGH": 468,
+   "MEDIUM": 114,
+   "LOW": 246
+  },
+  "monotonicity_violations": 0,
+  "day_profile": [
+   {
+    "offset": -10,
+    "score": 95
+   },
+   {
+    "offset": -9,
+    "score": 95
+   },
+   {
+    "offset": -8,
+    "score": 95
+   },
+   {
+    "offset": -7,
+    "score": 95
+   },
+   {
+    "offset": -6,
+    "score": 95
+   },
+   {
+    "offset": -5,
+    "score": 95
+   },
+   {
+    "offset": -4,
+    "score": 95
+   },
+   {
+    "offset": -3,
+    "score": 95
+   },
+   {
+    "offset": -2,
+    "score": 95
+   },
+   {
+    "offset": -1,
+    "score": 95
+   },
+   {
+    "offset": 0,
+    "score": 95
+   },
+   {
+    "offset": 1,
+    "score": 95
+   },
+   {
+    "offset": 2,
+    "score": 95
+   },
+   {
+    "offset": 3,
+    "score": 95
+   },
+   {
+    "offset": 4,
+    "score": 90
+   },
+   {
+    "offset": 5,
+    "score": 65
+   },
+   {
+    "offset": 6,
+    "score": 65
+   },
+   {
+    "offset": 7,
+    "score": 35
+   },
+   {
+    "offset": 8,
+    "score": 35
+   },
+   {
+    "offset": 9,
+    "score": 35
+   },
+   {
+    "offset": 10,
+    "score": 35
+   },
+   {
+    "offset": 11,
+    "score": 35
+   },
+   {
+    "offset": 12,
+    "score": 35
+   }
+  ],
+  "closed_overdue_score": 0
+ },
+ "notes": {
+  "pending account status": "ACTIVE",
+  "risk on create": null,
+  "scoring on read": [
+   {
+    "title": "T1 accreditation file review",
+    "score": 90,
+    "band": "HIGH",
+    "factors": 3
+   },
+   {
+    "title": "T4 syllabus feedback consolidation",
+    "score": 5,
+    "band": "LOW",
+    "factors": 1
+   },
+   {
+    "title": "T7 examination duty roster",
+    "score": 5,
+    "band": "LOW",
+    "factors": 1
+   }
+  ],
+  "status at 40 percent": "Pending",
+  "status after rejection": "Awaiting Approval",
+  "closed task score": 0,
+  "date stored as": "2026-08-05",
+  "remind rows before/after a second manual call": [
+   9,
+   10
+  ],
+  "analytics scores": [
+   {
+    "name": "Dr. A. Tayal",
+    "score": 68.0,
+    "completion": 33.3,
+    "ontime": 100.0,
+    "avg": null
+   },
+   {
+    "name": "Dr. B. Manjre",
+    "score": 56.0,
+    "completion": 0.0,
+    "ontime": 100.0,
+    "avg": null
+   },
+   {
+    "name": "Mrs. N. Gurnani",
+    "score": 51.3,
+    "completion": 0.0,
+    "ontime": 100.0,
+    "avg": null
+   }
+  ],
+  "report export answered": {
+   "message": "Department report generated successfully.",
+   "status": "Ready",
+   "download_url": "/api/v1/files/report_aiml_2026.pdf"
+  },
+  "forgot-password answered with": 200
+ },
+ "checks_detail": [
+  {
+   "area": "Authentication",
+   "label": "register the hod account Dr. A. Deshmukh",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Authentication",
+   "label": "register the faculty account Mrs. N. Gurnani",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Authentication",
+   "label": "register the faculty account Dr. A. Tayal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Authentication",
+   "label": "register the faculty account Dr. B. Manjre",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Authentication",
+   "label": "a duplicate address is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Authentication",
+   "label": "no token is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Authentication",
+   "label": "a forged token is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Authentication",
+   "label": "a wrong password is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Authentication",
+   "label": "sign-in ignores the case of the address",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Authentication",
+   "label": "sign in as fac.one@sbjit.edu.in",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Authentication",
+   "label": "sign in as fac.two@sbjit.edu.in",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Authentication",
+   "label": "sign in as fac.three@sbjit.edu.in",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Authentication",
+   "label": "the token answers with the profile",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Onboarding",
+   "label": "the desk creates the department",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Onboarding",
+   "label": "a faculty account asks to join with the code",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Onboarding",
+   "label": "an unknown code is refused, not accepted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Onboarding",
+   "label": "the desk sees one request waiting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Onboarding",
+   "label": "the request carries its age",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Onboarding",
+   "label": "the desk approves the join",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Onboarding",
+   "label": "the account is active after approval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Onboarding",
+   "label": "the desk still holds the request it was sent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Onboarding",
+   "label": "the person who was approved is the one told about it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Access control",
+   "label": "a faculty account cannot open a department",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Access control",
+   "label": "a faculty account cannot write the calendar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Access control",
+   "label": "a faculty account cannot assign work",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Access control",
+   "label": "a faculty account cannot read the ranking",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Access control",
+   "label": "a faculty account cannot approve a join",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "create T1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "create T2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "create T3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "create T4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "create T5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "create T6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "create T7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "the desk sees all seven tasks",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "a faculty list holds only that person's rows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "each row comes back with a score and the reasons",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "the filter narrows the list without losing the score",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "a progress update to 40% is accepted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "40% does not by itself move the task out of Pending",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "100% on a task that needs approval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "the completion raised a row in the approvals desk",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "the desk rejects with a comment",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "the rejected task is back with the owner",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "resubmission returns it to the desk",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "the desk approves it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "an approved task scores no risk",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "a person cannot edit someone else's task field",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Task lifecycle",
+   "label": "a person cannot delete a task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Requests",
+   "label": "a faculty member raises a request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Requests",
+   "label": "the requester sees their own row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Requests",
+   "label": "another person's request is not in the list",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Requests",
+   "label": "a faculty account cannot approve a request",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Requests",
+   "label": "the desk approves the request into a task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Requests",
+   "label": "the request carries the task it made",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Requests",
+   "label": "approving the same request twice is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Approvals desk",
+   "label": "anyone active can raise a row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Approvals desk",
+   "label": "the owner may annotate a pending row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Approvals desk",
+   "label": "a stranger may not annotate the row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Approvals desk",
+   "label": "the desk decides it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Approvals desk",
+   "label": "a second decision changes nothing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Approvals desk",
+   "label": "the decided row keeps its history",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Approvals desk",
+   "label": "a decided row is not deleted by the desk",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Calendar",
+   "label": "an activity written with a human date",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Calendar",
+   "label": "an end before the start is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Calendar",
+   "label": "a faculty account may read the calendar",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Calendar",
+   "label": "the reminder can be asked for by hand",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Calendar",
+   "label": "the named person received one message",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Calendar",
+   "label": "the reminder can be asked for a second time",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Calendar",
+   "label": "asked by hand it is delivered again, since only the scheduler dedupes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Calendar",
+   "label": "a faculty account cannot delete an activity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Assistant and reports",
+   "label": "the summary answers with no key present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Assistant and reports",
+   "label": "the assistant answers without a model",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Assistant and reports",
+   "label": "the dashboard counts answer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Assistant and reports",
+   "label": "the activity log has the writes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Assistant and reports",
+   "label": "the ranking comes back with weights",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Notifications and search",
+   "label": "mark all read is answered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Notifications and search",
+   "label": "the unread count answers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Notifications and search",
+   "label": "a search returns something or nothing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Notifications and search",
+   "label": "health names the service and says the store is volatile",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Notifications and search",
+   "label": "there is no health route under the version prefix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Goals, comments, files",
+   "label": "the desk sets a department goal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Goals, comments, files",
+   "label": "a milestone is added to it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Goals, comments, files",
+   "label": "the goal is listed with its dates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Goals, comments, files",
+   "label": "read on its own the goal carries the milestone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Goals, comments, files",
+   "label": "and the milestone can be closed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Goals, comments, files",
+   "label": "a faculty account cannot set a department goal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Goals, comments, files",
+   "label": "the assignee comments on the task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Goals, comments, files",
+   "label": "the comment is on the thread",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Goals, comments, files",
+   "label": "a stranger cannot post into another person's thread",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Goals, comments, files",
+   "label": "a real upload is stored and answered",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "area": "Goals, comments, files",
+   "label": "the download route answers for the id it issued",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "area": "Goals, comments, files",
+   "label": "it returns the record, not the bytes - a finding, not a bug in the test",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Goals, comments, files",
+   "label": "the listing shows the upload",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Settings, employees, reports",
+   "label": "a person can change their own flags",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Settings, employees, reports",
+   "label": "and the change is read back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Settings, employees, reports",
+   "label": "the department profile answers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Settings, employees, reports",
+   "label": "the desk lists the accounts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Settings, employees, reports",
+   "label": "it is open to signed-in staff, which the write-side checks are not - a finding",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Settings, employees, reports",
+   "label": "the counts answer for a person too",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Settings, employees, reports",
+   "label": "the report route answers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Settings, employees, reports",
+   "label": "a search runs without error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Settings, employees, reports",
+   "label": "the password reminder route answers with no mail service",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Assistant, no key",
+   "label": "the calendar insight names its own source",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Assistant, no key",
+   "label": "the approval queue comes back ranked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Assistant, no key",
+   "label": "the summary is computed and labelled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Assistant, no key",
+   "label": "the digest is computed from the feed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "area": "Assistant, no key",
+   "label": "the report template answers with no key",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
