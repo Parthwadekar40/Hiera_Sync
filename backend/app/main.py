@@ -9,6 +9,7 @@ from __future__ import annotations
 import time
 import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, Request
@@ -176,6 +177,20 @@ def health_deep(request: Request = None):
         "roles_modelled": len(matrix_table()),
         "routers_mounted": len(app.routes),
     }
+
+
+@app.get("/download-paper", tags=["meta"])
+def download_paper():
+    """Download the 6-page IEEE-format research paper."""
+    paper_path = Path("/home/user/Hiera_Sync/HieraSync_AI_Research_Paper_6pages.pdf")
+    if paper_path.exists():
+        return FileResponse(
+            paper_path,
+            media_type="application/pdf",
+            filename="HieraSync_AI_Research_Paper_6pages.pdf",
+            headers={"Content-Disposition": "attachment; filename=HieraSync_AI_Research_Paper_6pages.pdf"}
+        )
+    return JSONResponse({"error": "Paper not found"}, status_code=404)
 
 
 # ----------------------------------------------------------------- SPA hosting (optional)
