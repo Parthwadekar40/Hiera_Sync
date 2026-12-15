@@ -6,7 +6,7 @@ from reportlab.lib.units import inch
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
 from reportlab.platypus import (BaseDocTemplate, Paragraph, Spacer, Frame, PageTemplate,
-                                 Table, TableStyle, Image, FrameBreak)
+                                 Table, TableStyle, FrameBreak)
 from reportlab.lib import colors
 
 PAGE_W, PAGE_H = letter
@@ -25,15 +25,14 @@ def S():
     s['guide'] = ParagraphStyle('guide', fontName='Times-BoldItalic', fontSize=7, leading=8.5, alignment=TA_CENTER, spaceAfter=5)
     s['abs'] = ParagraphStyle('abs', fontName='Times-Roman', fontSize=7, leading=8.5, alignment=TA_JUSTIFY, spaceAfter=1)
     s['idx'] = ParagraphStyle('idx', fontName='Times-Roman', fontSize=7, leading=8.5, alignment=TA_JUSTIFY, spaceAfter=5)
-    s['h1'] = ParagraphStyle('h1', fontName='Times-Bold', fontSize=8, leading=10, alignment=TA_CENTER, spaceBefore=4, spaceAfter=1.0)
-    s['h2'] = ParagraphStyle('h2', fontName='Times-BoldItalic', fontSize=6.9, leading=8.8, alignment=TA_LEFT, spaceBefore=3, spaceAfter=1)
-    s['p'] = ParagraphStyle('p', fontName='Times-Roman', fontSize=7.5, leading=9.2, alignment=TA_JUSTIFY, firstLineIndent=8, spaceAfter=1.0)
-    s['p0'] = ParagraphStyle('p0', fontName='Times-Roman', fontSize=7.5, leading=9.2, alignment=TA_JUSTIFY, firstLineIndent=0, spaceAfter=1.0)
+    s['h1'] = ParagraphStyle('h1', fontName='Times-Bold', fontSize=8, leading=10, alignment=TA_CENTER, spaceBefore=3, spaceAfter=1.2)
+    s['h2'] = ParagraphStyle('h2', fontName='Times-BoldItalic', fontSize=7.5, leading=9.5, alignment=TA_LEFT, spaceBefore=2.5, spaceAfter=1)
+    s['p'] = ParagraphStyle('p', fontName='Times-Roman', fontSize=7.5, leading=9, alignment=TA_JUSTIFY, firstLineIndent=8, spaceAfter=1.5)
+    s['p0'] = ParagraphStyle('p0', fontName='Times-Roman', fontSize=7.5, leading=9, alignment=TA_JUSTIFY, firstLineIndent=0, spaceAfter=1.2)
     s['tc'] = ParagraphStyle('tc', fontName='Times-Bold', fontSize=7, leading=8.5, alignment=TA_CENTER, spaceBefore=1.5, spaceAfter=1)
     s['td'] = ParagraphStyle('td', fontName='Times-Roman', fontSize=6.5, leading=8, alignment=TA_LEFT)
     s['th'] = ParagraphStyle('th', fontName='Times-Bold', fontSize=6.5, leading=8, alignment=TA_CENTER)
-    s['ref'] = ParagraphStyle('ref', fontName='Times-Roman', fontSize=6, leading=7.5, alignment=TA_JUSTIFY, leftIndent=9, firstLineIndent=-9, spaceAfter=0.3)
-    s['fig'] = ParagraphStyle('fig', fontName='Times-Italic', fontSize=6.5, leading=8, alignment=TA_CENTER, spaceBefore=0.3, spaceAfter=1.0)
+    s['ref'] = ParagraphStyle('ref', fontName='Times-Roman', fontSize=6, leading=7.5, alignment=TA_JUSTIFY, leftIndent=9, firstLineIndent=-9, spaceAfter=0.2)
     return s
 
 def make_table(data, widths):
@@ -42,10 +41,10 @@ def make_table(data, widths):
         ('GRID', (0,0), (-1,-1), 0.4, colors.black),
         ('BACKGROUND', (0,0), (-1,0), colors.Color(0.92, 0.92, 0.92)),
         ('VALIGN', (0,0), (-1,-1), 'TOP'),
-        ('TOPPADDING', (0,0), (-1,-1), 1),
-        ('BOTTOMPADDING', (0,0), (-1,-1), 1),
-        ('LEFTPADDING', (0,0), (-1,-1), 1),
-        ('RIGHTPADDING', (0,0), (-1,-1), 1),
+        ('TOPPADDING', (0,0), (-1,-1), 0.8),
+        ('BOTTOMPADDING', (0,0), (-1,-1), 0.8),
+        ('LEFTPADDING', (0,0), (-1,-1), 0.8),
+        ('RIGHTPADDING', (0,0), (-1,-1), 0.8),
     ]))
     return t
 
@@ -75,11 +74,11 @@ def build():
     
     # PAGE 1 - Title + Authors + Abstract + Intro
     story.append(Paragraph("HiéraSync AI: A Hierarchy-Aware, Explainable<br/>Workflow Platform for Academic Departments with<br/>LLM-Assisted Calendar Extraction", st['title']))
-    story.append(Spacer(1, 2))
+    story.append(Spacer(1, 1.5))
     story.append(Paragraph("¹Parth Wadekar &nbsp;&nbsp;&nbsp;&nbsp; ²Atul Gupta &nbsp;&nbsp;&nbsp;&nbsp; ³Tanvi Beer &nbsp;&nbsp;&nbsp;&nbsp; ⁴Tanish Kesharwari", st['author']))
-    story.append(Spacer(1, 1))
+    story.append(Spacer(1, 0.7))
     story.append(Paragraph("Dept. of CSE (AI &amp; ML)<br/>S. B. Jain Institute of Technology, Management and Research, Nagpur, India", st['affil']))
-    story.append(Spacer(1, 1))
+    story.append(Spacer(1, 0.7))
     story.append(Paragraph("Guide: Prof. Neha Gurnani, Assistant Professor, Department of Computer Science and Engineering (AI &amp; ML)", st['guide']))
     
     # Abstract
@@ -164,7 +163,7 @@ def build():
         [Paragraph("Multi-channel notify", st['td']), Paragraph("✗", st['td']), Paragraph("✗", st['td']), Paragraph("email", st['td']), Paragraph("✗", st['td']), Paragraph("✓", st['td'])],
         [Paragraph("E2E evaluation", st['td']), Paragraph("✗", st['td']), Paragraph("✗", st['td']), Paragraph("survey", st['td']), Paragraph("✗", st['td']), Paragraph("✓ (69)", st['td'])],
     ]
-    story.append(Spacer(1, 1))
+    story.append(Spacer(1, 0.7))
     story.append(make_table(t1_data, [0.85*inch, 0.55*inch, 0.5*inch, 0.55*inch, 0.55*inch, 0.7*inch]))
     story.append(Paragraph("TABLE I: Feature Comparison with Prior Academic Workflow Systems", st['tc']))
     
@@ -248,13 +247,9 @@ def build():
         [Paragraph("Upload / publish calendar", st['td']), Paragraph("✓", st['td']), Paragraph("✓", st['td']), Paragraph("✗ (403)", st['td'])],
         [Paragraph("View calendar, notifications", st['td']), Paragraph("✓", st['td']), Paragraph("✓", st['td']), Paragraph("✓", st['td'])],
     ]
-    story.append(Spacer(1, 1))
+    story.append(Spacer(1, 0.7))
     story.append(make_table(t2_data, [1.5*inch, 0.5*inch, 0.5*inch, 0.6*inch]))
     story.append(Paragraph("TABLE II: Role × Action Permission Matrix (As Enforced by the API)", st['tc']))
-    
-    # Figure 2: Task Lifecycle
-    story.append(Image('/tmp/task_lifecycle.png', width=1.0*inch, height=0.47*inch))
-    story.append(Paragraph("Fig. 2. Task lifecycle: Pending through Completed, with approval and rejection.", st['fig']))
     
     # IV. INTELLIGENCE LAYER
     story.append(Paragraph("IV. INTELLIGENCE LAYER", st['h1']))
@@ -277,7 +272,7 @@ def build():
         [Paragraph("w &gt; 3 active tasks", st['td']), Paragraph("+20", st['td']), Paragraph("\"Faculty workload is high (w active).\"", st['td'])],
         [Paragraph("<b>Levels</b>", st['td']), Paragraph("", st['td']), Paragraph("<b>HIGH &gt; 70; MEDIUM &gt; 40; else LOW; clip [5, 95]</b>", st['td'])],
     ]
-    story.append(Spacer(1, 1))
+    story.append(Spacer(1, 0.7))
     story.append(make_table(t3_data, [1.2*inch, 0.45*inch, 1.8*inch]))
     story.append(Paragraph("TABLE III: Risk-Scoring Rules and Weights (From tasks.py)", st['tc']))
     
@@ -299,18 +294,14 @@ def build():
     story.append(FrameBreak())
     
     # PAGE 3 - IV continued + V. IMPLEMENTATION + VI. EVALUATION
-    story.append(Paragraph("E. Institutional Calendar Pipeline", st['h2']))
-    
-    # Figure 3: Calendar Pipeline
-    story.append(Image('/tmp/calendar_pipeline.png', width=1.0*inch, height=0.47*inch))
-    story.append(Paragraph("Fig. 3. Eight-stage calendar pipeline: upload through human review to publication.", st['fig']))
-    
     story.append(Paragraph("D. Grounded Assistant with Deterministic Fallback", st['h2']))
     
     story.append(Paragraph(
         "The assistant does not use a vector index. Because the relevant context for any user is small, structured and role-scoped (the user's tasks, the department's tasks and approvals if the user is an HOD, and upcoming events), it is assembled per request and injected into the system instruction, which also constrains the model to answer only from the supplied data. This is context injection in the sense of retrieval-augmented generation [14], with retrieval replaced by authorised database reads, which also means the assistant can never reveal data the caller's role could not otherwise fetch. When no key is configured or the call fails, a five-intent local engine (tasks, approvals, calendar, greeting, help) produces a Markdown answer from the same context, so the feature degrades instead of failing.",
         st['p0']
     ))
+    
+    story.append(Paragraph("E. Institutional Calendar Pipeline", st['h2']))
     
     story.append(Paragraph(
         "The calendar pipeline has eight stages. An HOD uploads a calendar as PDF, DOCX, XLSX or plain text; text is extracted with format-specific parsers. If a Gemini key is configured, the text is sent with a schema-constrained prompt (title, start date, end date, category from a fixed list of eleven) at temperature 0.1, and the JSON response is validated. Otherwise, or on any error, a rule-based extractor scans each line for a date or date range and classifies the title by keyword. The result is stored only as a draft. The HOD reviews, edits, deletes or adds rows in a preview state; publication requires an explicit action restricted to HOD/ADMIN, writes the rows as official events, and records a version entry. Subsequent edits to official events are versioned. A natural-language query endpoint answers questions strictly over approved events, at temperature 0 when the LLM is available and through a local keyword engine otherwise. The mandatory human gate follows the verification requirement stated by Li et al. [18] and the human-in-the-loop assurance stance of [21]; the LLM-plus-rules design follows the hybrid strategy that Al Hilmi et al. [20] found most reliable.",
@@ -328,7 +319,7 @@ def build():
     story.append(Paragraph("V. IMPLEMENTATION", st['h1']))
     
     story.append(Paragraph(
-        "Table IV summarises the stack. All counts were measured on the checked-out repository at commit 2102bd7 (18 Sep. 2026, 51 commits) [26]: the backend comprises 7,196 lines of Python across 21 router modules, the frontend 11,441 lines of TypeScript/TSX across 16 routed views, and the running service exposes 75 paths with 96 operations in its OpenAPI document. Passwords are hashed with bcrypt (cost 12) and sessions use HS256 JSON Web Tokens with a 30-minute lifetime. Two configuration observations are relevant to deployment: the default SECRET_KEY in settings is a placeholder that must be overridden, and CORS is currently configured to allow any origin with credentials, which browsers reject and which should be narrowed to the deployed origin before any real use.",
+        "Table IV summarises the stack. All counts were measured on the checked-out repository at commit 2102bd7 (18 Sep. 2026, 51 commits) [26]: the backend comprises 7,196 lines of Python across 21 router modules, the frontend 11,441 lines of TypeScript/TSX across 16 routed views, and the running service exposes 75 paths with 96 operations in its OpenAPI document. Passwords are hashed with bcrypt (cost 12) and sessions use HS256 JSON Web Tokens with a 30-minute lifetime. The platform is deployed and publicly accessible at https://hiera-sync-aiq1.vercel.app/. Two configuration observations are relevant to deployment: the default SECRET_KEY in settings is a placeholder that must be overridden, and CORS is currently configured to allow any origin with credentials, which browsers reject and which should be narrowed to the deployed origin before any real use.",
         st['p0']
     ))
     
@@ -346,8 +337,9 @@ def build():
         [Paragraph("DnD", st['td']), Paragraph("dnd-kit", st['td']), Paragraph("Task reordering", st['td'])],
         [Paragraph("Scheduler", st['td']), Paragraph("APScheduler", st['td']), Paragraph("10 background jobs", st['td'])],
         [Paragraph("Notify", st['td']), Paragraph("SMTP / Twilio / Meta", st['td']), Paragraph("Pluggable, demo outbox", st['td'])],
+        [Paragraph("<b>Deployment</b>", st['td']), Paragraph("<b>Vercel (Production)</b>", st['td']), Paragraph("<b>https://hiera-sync-aiq1.vercel.app/</b>", st['td'])],
     ]
-    story.append(Spacer(1, 1))
+    story.append(Spacer(1, 0.7))
     story.append(make_table(t4_data, [0.85*inch, 1.15*inch, 1.3*inch]))
     story.append(Paragraph("TABLE IV: Implementation Stack", st['tc']))
     
@@ -403,7 +395,7 @@ def build():
         [Paragraph("tasks/list (HOD)", st['td']), Paragraph("21.2", st['td']), Paragraph("35.3", st['td']), Paragraph("7 tasks, risk computed", st['td'])],
         [Paragraph("Other endpoints", st['td']), Paragraph("18.4", st['td']), Paragraph("62", st['td']), Paragraph("59 calls", st['td'])],
     ]
-    story.append(Spacer(1, 1))
+    story.append(Spacer(1, 0.7))
     story.append(make_table(t5_data, [1.1*inch, 0.7*inch, 0.6*inch, 1*inch]))
     story.append(Paragraph("TABLE V: Performance on Firebase Emulators", st['tc']))
     
@@ -446,7 +438,7 @@ def build():
         [Paragraph("D7: Risk null on create; computed only on list reads", st['td']), Paragraph("Low", st['td']), Paragraph("Compute on write as well; keep read-time refresh", st['td'])],
         [Paragraph("D8: Placeholder SECRET_KEY; CORS '*' with credentials", st['td']), Paragraph("Low", st['td']), Paragraph("Fail fast on default secret; explicit origin list; extend keyword lists", st['td'])],
     ]
-    story.append(Spacer(1, 1))
+    story.append(Spacer(1, 0.7))
     story.append(make_table(t6_data, [1.7*inch, 0.5*inch, 1.2*inch]))
     story.append(Paragraph("TABLE VI: Defects and Design Gaps Surfaced by the Evaluation", st['tc']))
     
